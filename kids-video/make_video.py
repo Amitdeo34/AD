@@ -1872,7 +1872,7 @@ def build_audio(total, V, S, path):
     duck = movavg(np.clip(env / 0.06, 0, 1), int(0.35 * SR))
     mix = 0.95 * voice + 0.20 * music * (1 - 0.55 * duck) + 0.42 * fx
     mix /= np.abs(mix).max() + 1e-9
-    mix = np.tanh(1.2 * mix) / np.tanh(1.2) * 0.93
+    mix = np.tanh(1.2 * mix) / np.tanh(1.2) * 0.66  # ~ -14 LUFS integrated (YouTube reference level)
     stereo = np.repeat((mix * 32767).astype(np.int16)[:, None], 2, axis=1)
     with wave.open(path, "wb") as w:
         w.setnchannels(2)

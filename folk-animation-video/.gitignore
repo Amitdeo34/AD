@@ -1,0 +1,8 @@
+stills/
+music.wav
+music_spec.png
+video_silent.mp4
+part_*.mp4
+parts.txt
+render.log
+__pycache__/

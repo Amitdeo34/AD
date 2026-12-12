@@ -66,11 +66,13 @@ function header(t) {
 }
 
 function panel() {
-  const { x, y, w, h } = PANEL;
+  // crop is a left edge (window CROP_W wide) or [left, width] for a wide scene, which gets a shorter window
+  const c = TL.short.crop, [cx0, cw] = Array.isArray(c) ? c : [c, CROP_W];
+  const w = PANEL.w, h = Math.min(PANEL.h, w * 1080 / cw), x = PANEL.x, y = PANEL.y + (PANEL.h - h) / 2;
   ctx.save();
   ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.roundRect(x + 8, y + 12, w, h, 40); ctx.fill();
   ctx.beginPath(); ctx.roundRect(x, y, w, h, 40); ctx.clip();
-  ctx.drawImage(cv, TL.short.crop, 0, CROP_W, 1080, x, y, w, h);
+  ctx.drawImage(cv, cx0, 0, cw, 1080, x, y, w, h);
   ctx.restore();
   ctx.save(); ctx.strokeStyle = C.navy; ctx.lineWidth = 8;
   ctx.beginPath(); ctx.roundRect(x, y, w, h, 40); ctx.stroke();
@@ -104,20 +106,45 @@ function endCard(t) {
   const sh = TL.short, d = t - sh.end;
   if (d < 0) return;
   const a = ease(d / 0.35);
-  ctx.fillStyle = `rgba(42,30,130,${0.9 * a})`; ctx.fillRect(0, 0, SW, SH);
-  ctx.save(); ctx.globalAlpha = a;
+  ctx.save(); ctx.globalAlpha = a; vBg(t);              // the card covers the frame
   const p1 = easeOutBack((d - 0.15) / 0.5), p2 = easeOutBack((d - 0.35) / 0.5);
-  ctx.save(); ctx.translate(540, 330); ctx.scale(p1, p1); ctx.rotate(-0.03);
+  ctx.save(); ctx.translate(540, 290); ctx.scale(p1, p1); ctx.rotate(-0.03);
   text(`BAAKI ${sh.count - 1} SAWAAL`, 0, 0, { font: '800 112px Baloo', fill: C.yellow, stroke: C.navy, lw: 18 });
   ctx.restore();
-  ctx.save(); ctx.translate(540, 460); ctx.scale(p2, p2); ctx.rotate(-0.03);
+  ctx.save(); ctx.translate(540, 410); ctx.scale(p2, p2); ctx.rotate(-0.03);
   text('poore video mein!', 0, 0, { font: '800 84px Baloo', fill: '#FFFFFF', stroke: C.navy, lw: 15 });
   ctx.restore();
   const m = TL.env[Math.min(TL.env.length - 1, Math.round(t * TL.fps))] || 0;
-  chiku(540, 900, 1.25, t, m, { wave: 1, look: [0, 0.1] });
-  sticker(sh.series, 540, 1300, d, 0.55, { bg: C.coral, fg: '#FFFFFF', size: 54, rot: 0.02 });
-  text(sh.channel, 540, 1425, { font: '800 64px Baloo', fill: C.yellow, stroke: C.navy, lw: 12, alpha: ease((d - 0.8) / 0.4) });
+  chiku(540, 800, 1.1, t, m, { wave: 1, look: [0, 0.1] });
+  sticker(sh.series, 540, 1100, d, 0.55, { bg: C.coral, fg: '#FFFFFF', size: 50, rot: 0.02 });
+  subscribeButton(d - 0.9, sh.channel);
   ctx.restore();
+}
+
+// "<channel> ko subscribe karo!" with a red button that a hand taps
+function subscribeButton(d, channel) {
+  if (d < 0) return;
+  text(`${channel} ko`, 540, 1235, { font: '800 66px Baloo', fill: '#FFFFFF', stroke: C.navy, lw: 12, alpha: ease(d / 0.3) });
+  const pop = easeOutBack(d / 0.45);
+  const tap = d > 0.9 && d < 1.15 ? 0.93 : 1;              // pressed for a moment
+  const done = d > 1.05;                                   // then shows subscribed
+  ctx.save(); ctx.translate(540, 1370); ctx.scale(pop * tap, pop * tap);
+  ctx.font = '800 70px Baloo';
+  const lab = done ? 'SUBSCRIBED \u2714' : 'SUBSCRIBE';
+  const w = ctx.measureText(lab).width + 120, h = 116;
+  ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.roundRect(-w / 2 + 7, -h / 2 + 10, w, h, h / 2); ctx.fill();
+  ctx.fillStyle = done ? '#9AA3B5' : '#E8222B'; ctx.strokeStyle = C.navy; ctx.lineWidth = 7;
+  ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, h / 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(lab, 0, 6);
+  ctx.restore();
+  if (d > 0.9 && d < 1.6) {                                 // tap ripple
+    const r = (d - 0.9) / 0.7;
+    circle(650, 1395, 30 + 90 * r, null, `rgba(255,255,255,${0.8 * (1 - r)})`, 8);
+  }
+  // hand comes up from below, taps, and goes back down
+  const hy = d < 0.9 ? lerp(1640, 1430, easeOut(d / 0.9)) : d < 1.2 ? 1430 : lerp(1430, 1640, ease((d - 1.2) / 0.6));
+  text('\u{1F446}', 660, hy, { font: '700 110px Fredoka' });
 }
 
 function renderShort(t) {
@@ -132,7 +159,7 @@ function renderShort(t) {
     header(t);
     panel();
     const m = TL.env[Math.min(TL.env.length - 1, Math.max(0, Math.round(t * TL.fps)))] || 0;
-    if (t < sh.end) chiku(900, 330, 0.62, t, m, { look: [-0.7, 0.2], wave: t < 1.4 ? 1 : 0 });
+    if (t < sh.end) chiku(900, 330, 0.62, t + 0.5, m, { look: [-0.7, 0.2], wave: t < 1.4 ? 1 : 0 });   // +0.5: no blink on the first frame
     bigCaption(t);
     endCard(t);
   });

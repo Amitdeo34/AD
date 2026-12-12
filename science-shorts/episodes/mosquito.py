@@ -60,6 +60,8 @@ ASSETS = {
 }
 
 AZURE_VOICE = "hi-IN-MadhurNeural"
+F5_VOICE = "m1"                       # deep male narrator
+F5_SEEDS = {6: 11, 7: 23}              # seeds checked by speech recognition (seed 7 dropped/slurred a word)
 HOLD = {"magnet": 0.9, "extra": 0.3}     # extra seconds after a scene's last line
 
 

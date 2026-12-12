@@ -13,6 +13,8 @@ python3 build.py mosquito                     # video  -> out/mosquito/
 - `episodes/<slug>.py`: narration lines (scene, Hinglish caption, Devanagari voice text),
   photo list with licences, sound cues. `episodes/<slug>.js`: the scenes.
 - `engine/`: shared drawing code and OFL fonts (Anton, Poppins).
-- Voice: Azure Speech (`--voice azure`, key added by the network proxy) or the free offline
-  Piper Hindi voice (`--voice piper`, downloaded to `voices/`).
+- Voice: Azure Speech (`--voice azure`, key added by the network proxy), or the free offline
+  F5-Hindi model from IIT Madras (`--voice f5`, CC BY 4.0: credit it in the description;
+  `F5_VOICE=m1|m2|f1`), or Piper (`--voice piper`, robotic, previews only).
+  Models download to `voices/`.
 - `assets/`, `build/`, `out/`, `voices/` are not in git.

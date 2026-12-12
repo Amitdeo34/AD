@@ -4,9 +4,10 @@ Look: real public-domain / CC photos (fetch_assets.py) with camera moves, colour
 grain, HUD graphics and big word-by-word captions, drawn by engine/ + episodes/<slug>.js and
 rendered frame by frame in headless Chromium. Music and effects are synthesised (music.py).
 
-Voice: --voice azure  (Azure Speech, key injected by the network proxy; best quality)
-       --voice piper  (free offline Hindi voice "rohan"; downloaded to voices/, not in git)
-       default: azure if it answers, else piper.
+Voice: --voice azure  (Azure Speech, key injected by the network proxy)
+       --voice f5     (F5-Hindi, IIT Madras, CC BY 4.0; natural, offline, ~1 min per line on CPU)
+       --voice piper  (free offline Hindi voice "rohan"; robotic, previews only)
+       default: azure if it answers, else f5.  Models download to voices/ (not in git).
 
 Run:  python3 build.py mosquito                    full video -> out/mosquito/
       python3 build.py mosquito --preview 1,5,9    stills -> build/mosquito/preview/
@@ -104,16 +105,33 @@ def piper_tts(text, dst):
     os.remove(tmp)
 
 
+F5_VOICE = os.environ.get("F5_VOICE", getattr(EP, "F5_VOICE", "m1"))
+F5_SPEED = float(os.environ.get("F5_SPEED", getattr(EP, "F5_SPEED", 1.05)))
+
+
 def make_voices(engine):
     vdir = os.path.join(BUILD, "voice")
     os.makedirs(vdir, exist_ok=True)
-    paths = []
+    paths, todo = [], []
+    who = {"azure": AZURE_VOICE, "f5": f"{F5_VOICE}{F5_SPEED}", "piper": PIPER_VOICE}[engine]
+    seeds = getattr(EP, "F5_SEEDS", {})       # per-line seed for F5 (some seeds slur or drop a word)
     for i, (_, _, hindi) in enumerate(EP.LINES):
-        h = hashlib.md5((engine + AZURE_VOICE + hindi).encode()).hexdigest()[:8]
+        extra = f"seed{seeds[i]}" if engine == "f5" and i in seeds else ""
+        h = hashlib.md5((engine + who + hindi + extra).encode()).hexdigest()[:8]
         p = os.path.join(vdir, f"{engine}_{i:02d}_{h}.wav")
         if not os.path.exists(p):
-            (azure_tts if engine == "azure" else piper_tts)(hindi, p)
+            if engine == "f5":
+                todo.append({"text": hindi, "out": p, "seed": seeds.get(i, 7)})
+            else:
+                (azure_tts if engine == "azure" else piper_tts)(hindi, p)
         paths.append(p)
+    if todo:      # F5 loads a large model: one process for all lines
+        jobs = os.path.join(vdir, "f5_jobs.json")
+        with open(jobs, "w", encoding="utf-8") as f:
+            json.dump({"voice": F5_VOICE, "speed": F5_SPEED, "jobs": todo}, f, ensure_ascii=False)
+        r = subprocess.run([sys.executable, os.path.join(HERE, "tts_f5.py"), jobs])
+        if r.returncode:
+            raise SystemExit("F5 voice failed")
     return paths
 
 
@@ -266,8 +284,8 @@ def write_srt(tl):
 def main():
     os.makedirs(BUILD, exist_ok=True)
     os.makedirs(OUT, exist_ok=True)
-    engine = ARGS[ARGS.index("--voice") + 1] if "--voice" in ARGS else ("azure" if azure_ok() else "piper")
-    print("voice:", engine, AZURE_VOICE if engine == "azure" else PIPER_VOICE)
+    engine = ARGS[ARGS.index("--voice") + 1] if "--voice" in ARGS else ("azure" if azure_ok() else "f5")
+    print("voice:", engine, {"azure": AZURE_VOICE, "f5": F5_VOICE, "piper": PIPER_VOICE}[engine])
     voices = [trim(decode(p)) for p in make_voices(engine)]
     tl_path, tl = timeline(voices)
     print(f"total {tl['total']:.2f}s, {tl['frames']} frames")
@@ -283,7 +301,8 @@ def main():
     final = os.path.join(OUT, EP.OUT_NAME)
     run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-i", mix,
          "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000",
-         "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
+         "-c:v", "libx264", "-preset", "slow", "-crf", "22", "-pix_fmt", "yuv420p",   # grain makes crf 17 huge
+         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
          "-t", f"{tl['total']:.3f}", final])
     print("done", final)
 

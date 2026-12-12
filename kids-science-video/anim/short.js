@@ -3,7 +3,7 @@
    The episode's scene is drawn as usual on the 1920x1080 canvas, without
    Chiku, banner or caption; this file lays it out on a vertical canvas with a
    big question on top, Chiku, large captions and an end card.
-   TL.short = { sec, off, num, count, q, series, end, crop } (from build_shorts.py).
+   TL.short = { sec, off, num, count, q, series, channel, end, crop } (from build_shorts.py).
    Short time t maps to scene time u = t + off. */
 
 const SW = 1080, SH = 1920;
@@ -115,7 +115,8 @@ function endCard(t) {
   ctx.restore();
   const m = TL.env[Math.min(TL.env.length - 1, Math.round(t * TL.fps))] || 0;
   chiku(540, 900, 1.25, t, m, { wave: 1, look: [0, 0.1] });
-  sticker(sh.series, 540, 1330, d, 0.55, { bg: C.coral, fg: '#FFFFFF', size: 54, rot: 0.02 });
+  sticker(sh.series, 540, 1300, d, 0.55, { bg: C.coral, fg: '#FFFFFF', size: 54, rot: 0.02 });
+  text(sh.channel, 540, 1425, { font: '800 64px Baloo', fill: C.yellow, stroke: C.navy, lw: 12, alpha: ease((d - 0.8) / 0.4) });
   ctx.restore();
 }
 

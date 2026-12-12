@@ -12,6 +12,11 @@ canvas { display: block; }
 </head>
 <body>
 <canvas id="c" width="1920" height="1080"></canvas>
-<script src="anim.js"></script>
+<script src="core.js"></script>
+<script>
+  // episode scenes: index.html?ep=ep2 loads ep2.js (default ep1)
+  const epName = (new URLSearchParams(location.search).get('ep') || 'ep1').replace(/[^a-z0-9]/g, '');
+  document.write('<script src="' + epName + '.js"><\/script>');
+</script>
 </body>
 </html>

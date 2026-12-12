@@ -1,8 +1,10 @@
-# YouTube upload sheet: Chiku ke 7 Science Sawaal
+# YouTube upload sheet: Chiku ke 7 Science Sawaal (episode 1)
 
-File: `out/kids_science_hinglish.mp4` (1920x1080, 25 fps, 2:57, AAC 48 kHz, -14 LUFS)
-Thumbnail: `out/thumbnail.jpg` (1280x720)
-Captions: `out/captions_hinglish.srt` (Roman Hinglish, upload as language "Hindi")
+Published: https://www.youtube.com/watch?v=FY3tCPjes0M (Public). Episode 2 is in `youtube_upload_ep2.md`.
+
+File: `out/ep1/kids_science_hinglish.mp4` (1920x1080, 25 fps, 2:57, AAC 48 kHz, -14 LUFS)
+Thumbnail: `out/ep1/thumbnail.jpg` (1280x720)
+Captions: `out/ep1/captions_hinglish.srt` (Roman Hinglish, upload as language "Hindi")
 
 ## Title (used for the upload)
 

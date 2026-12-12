@@ -3,7 +3,9 @@
 Everything is synthesised here with numpy (marimba arpeggios, bass, a soft
 strum, light drums and a bell melody), so no third-party music is used.
 
-Usage: python3 make_music.py OUT.wav SECONDS
+Usage: python3 make_music.py OUT.wav SECONDS [STYLE]
+  STYLE 1 (default): episode 1 tune, C major, 112 BPM
+  STYLE 2: episode 2 tune, F major, 104 BPM, I-vi-IV-V with new bell motifs
 """
 import sys
 import wave
@@ -21,8 +23,19 @@ MOTIF_A = [(0, 76), (1, 79), (1.5, 76), (2, 74), (3, 72), (4, 74), (5, 76), (6, 
 MOTIF_B = [(0, 79), (1, 81), (1.5, 79), (2, 76), (3, 74), (4, 72), (5, 74), (5.5, 76), (6, 72)]
 
 
+TRANSPOSE = 0
+
+# style 2: C, Am, F, G (played transposed up to F major) and its own motifs
+STYLES = {
+    2: dict(BPM=104, TRANSPOSE=5,
+            CHORDS=[(48, [60, 64, 67]), (45, [57, 60, 64]), (41, [57, 60, 65]), (43, [55, 59, 62])],
+            MOTIF_A=[(0, 72), (0.5, 74), (1, 76), (2, 79), (3, 76), (4, 74), (4.5, 72), (5, 74), (6, 76), (7, 72)],
+            MOTIF_B=[(0, 76), (1, 79), (2, 81), (2.5, 79), (3, 76), (4, 79), (5, 76), (6, 74), (7, 72)]),
+}
+
+
 def midi(n):
-    return 440.0 * 2 ** ((n - 69) / 12)
+    return 440.0 * 2 ** ((n + TRANSPOSE - 69) / 12)
 
 
 def env_exp(n, decay, attack=0.004):
@@ -138,7 +151,12 @@ def make(seconds):
 
 
 def main():
+    global BEAT
     path, seconds = sys.argv[1], float(sys.argv[2])
+    style = int(sys.argv[3]) if len(sys.argv) > 3 else 1
+    if style in STYLES:
+        globals().update(STYLES[style])
+        BEAT = 60 / BPM
     out = make(seconds)
     with wave.open(path, "wb") as f:
         f.setnchannels(2)

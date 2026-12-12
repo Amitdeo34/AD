@@ -1,9 +1,14 @@
-"""Narration for "Bacchon ke 7 Mazedaar Science Sawaal".
+"""Episode 1: "Chiku ke 7 Science Sawaal" (sky, rainbow, rain, thunder, moon, leaf, ship).
 
 Each line: (section, caption in Roman Hinglish, voice text in Devanagari).
 The voice text is written in Devanagari so the Hindi voice pronounces the
 Hinglish naturally; English words are spelled the way they are spoken.
 """
+import math
+
+TITLE = "Chiku ke 7 Science Sawaal"
+OUT_NAME = "kids_science_hinglish.mp4"
+MUSIC_STYLE = 1
 
 LINES = [
     ("intro", "Namaste dosto! Main hoon Chiku, aapka science dost robot!",
@@ -92,6 +97,18 @@ QUESTIONS = {
     "leaf": (6, "Patte hare kyun hote hain?"),
     "ship": (7, "Lohe ka jahaz doobta kyun nahi?"),
 }
+
+
+def sfx(put, tl, fx):
+    """Episode sound effects, timed to the animation in anim/ep1.js."""
+    th = tl["secs"]["thunder"]
+    t0, L = th["t0"], th["L"]
+    put(fx.rumble(0.22), t0 + 0.8 + 1.6)
+    put(fx.rumble(0.18), t0 + L[1] + 0.25 + 2.2)
+    put(fx.rumble(0.34, 2.8), t0 + L[2] + 0.15 + 3.0)
+    sh = tl["secs"]["ship"]
+    put(fx.bloop(), sh["t0"] + 0.4 + math.sqrt((560 - 150) / (0.5 * 2200)))
+
 
 if __name__ == "__main__":
     v = sum(len(x[2]) for x in LINES)

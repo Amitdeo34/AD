@@ -1,16 +1,17 @@
-"""Builds "Chiku ke 7 Science Sawaal" (kids science, Hinglish, ~3 min, 1080p).
+"""Builds one episode of Chiku's kids science series (Hinglish, ~3 min, 1080p).
 
-Everything on screen is original animation (anim/anim.js, drawn on a canvas and
-rendered frame by frame with headless Chromium); the music is synthesised in
-make_music.py. The only outside input is the AI voice.
+Everything on screen is original animation (anim/core.js + anim/<ep>.js, drawn
+on a canvas and rendered frame by frame with headless Chromium); the music is
+synthesised in make_music.py. The only outside input is the AI voice.
 
+Episodes live in episodes/<ep>.py (narration, questions, sound effects).
 Inputs (not in git):
-  voice/line_NN.mp3   one AI voice file per narration line (script_lines.py)
+  voice/<ep>/line_NN.mp3   one AI voice file per narration line
 Outputs:
-  out/kids_science_hinglish.mp4, out/captions_hinglish.srt, build/ (intermediates)
+  out/<ep>/<OUT_NAME>, out/<ep>/captions_hinglish.srt, build/<ep>/ (intermediates)
 
-Run:  python3 build_video.py            (REBUILD=1 to re-render the animation)
-      python3 build_video.py --preview 3,20,45   (stills in build/preview/)
+Run:  python3 build_video.py --ep ep2                (REBUILD=1 to re-render the animation)
+      python3 build_video.py --ep ep2 --preview 3,20,45   (stills in build/<ep>/preview/)
 """
 import json
 import math
@@ -21,12 +22,17 @@ import wave
 
 import numpy as np
 
-from script_lines import LINES, QUESTIONS
+import importlib
+
+ARGS = sys.argv[1:]
+EP_NAME = ARGS[ARGS.index("--ep") + 1] if "--ep" in ARGS else "ep1"
+EPM = importlib.import_module(f"episodes.{EP_NAME}")
+LINES, QUESTIONS = EPM.LINES, EPM.QUESTIONS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VOICE = os.path.join(HERE, "voice")
-BUILD = os.path.join(HERE, "build")
-OUT = os.path.join(HERE, "out")
+VOICE = os.path.join(HERE, "voice", EP_NAME)
+BUILD = os.path.join(HERE, "build", EP_NAME)
+OUT = os.path.join(HERE, "out", EP_NAME)
 SR = 44100
 FPS = 25
 WORKERS = 3
@@ -112,7 +118,7 @@ def write_timeline(starts, ends, bounds, order, total, env):
         secs[sec] = {"t0": round(t0, 3), "t1": round(t1, 3),
                      "L": [round(starts[i] - t0, 3) for i in idx],
                      "E": [round(ends[i] - t0, 3) for i in idx]}
-    tl = {"fps": FPS, "total": round(total, 3), "frames": int(round(total * FPS)),
+    tl = {"ep": EP_NAME, "fps": FPS, "total": round(total, 3), "frames": int(round(total * FPS)),
           "lines": lines, "secs": secs, "order": order,
           "cuts": [bounds[s] for s in order[1:]],
           "questions": {k: list(v) for k, v in QUESTIONS.items()},
@@ -208,7 +214,8 @@ def build_audio(voices, starts, tl, total):
         voice[i:i + len(a)] += a[: n - i]
 
     music_path = os.path.join(BUILD, "music.wav")
-    run([sys.executable, os.path.join(HERE, "make_music.py"), music_path, f"{total + 0.5:.2f}"])
+    run([sys.executable, os.path.join(HERE, "make_music.py"), music_path, f"{total + 0.5:.2f}",
+         str(getattr(EPM, "MUSIC_STYLE", 1))])
     music = decode(music_path)[:n]
     music = np.pad(music, ((0, n - len(music)), (0, 0)))
 
@@ -230,13 +237,8 @@ def build_audio(voices, starts, tl, total):
         put(w, b - 0.4)
     for sec in QUESTIONS:
         put(c, tl["secs"][sec]["t0"] + 0.2)
-    th = tl["secs"]["thunder"]
-    t0, L = th["t0"], th["L"]
-    put(rumble(0.22), t0 + 0.8 + 1.6)
-    put(rumble(0.18), t0 + L[1] + 0.25 + 2.2)
-    put(rumble(0.34, 2.8), t0 + L[2] + 0.15 + 3.0)
-    sh = tl["secs"]["ship"]
-    put(bloop(), sh["t0"] + 0.4 + math.sqrt((560 - 150) / (0.5 * 2200)))
+    if hasattr(EPM, "sfx"):
+        EPM.sfx(put, tl, sys.modules[__name__])
 
     mix = voice + music * gain * 0.5 + fx
     mix /= max(1.0, np.abs(mix).max() / 0.95)
@@ -261,15 +263,15 @@ def main():
     for s in order:
         print(f"  {s:<8} {bounds[s]:7.2f}")
 
-    if len(sys.argv) > 2 and sys.argv[1] == "--preview":
+    if "--preview" in ARGS:
         run(["node", os.path.join(HERE, "render.cjs"), tl_path, os.path.join(BUILD, "preview"),
-             "--times", sys.argv[2]])
+             "--times", ARGS[ARGS.index("--preview") + 1]])
         return
 
     write_srt(tl)
     raw = render_video(tl_path, tl["frames"])
     mix = build_audio(voices, starts, tl, total)
-    final = os.path.join(OUT, "kids_science_hinglish.mp4")
+    final = os.path.join(OUT, EPM.OUT_NAME)
     run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-i", mix,
          "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000",
          "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",

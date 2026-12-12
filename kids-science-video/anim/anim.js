@@ -689,7 +689,7 @@ S.moon = (u, s, t) => {
   moonPhase(1350, 500, 140, p);
   text(phaseName(p), 1350, 720, { font: '800 46px Baloo', fill: C.yellow });
   ctx.restore();
-  sticker('Chaand suraj ki roshni se chamakta hai \u{2728}', 700, 250, u, L[1] + 0.6, { t1: L[2] - 0.1 });
+  sticker('Chaand suraj ki roshni se chamakta hai \u{2728}', 620, 250, u, L[1] + 0.6, { t1: L[2] - 0.1 });
   sticker('Chaand dharti ke chakkar lagata hai', 700, 250, u, L[2] + 0.5, { bg: '#BDE0FE', t1: L[3] - 0.1 });
   sticker('Amavasya \u{2192} Poornima = ~15 din', 700, 250, u, L[3] + 0.4, { bg: C.yellow });
 };

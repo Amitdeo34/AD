@@ -4,11 +4,15 @@ File: `out/kids_science_hinglish.mp4` (1920x1080, 25 fps, 2:57, AAC 48 kHz, -14 
 Thumbnail: `out/thumbnail.jpg` (1280x720)
 Captions: `out/captions_hinglish.srt` (Roman Hinglish, upload as language "Hindi")
 
-## Title (pick one)
+## Title (used for the upload)
 
-1. Aasmaan Neela Kyun Hota Hai? + 6 Science Sawaal | Chiku Robot | Kids Science in Hindi
-2. Bachon Ke 7 "Kyun?" Sawaal ka Jawab | Chiku Robot Science Cartoon (Hinglish)
-3. Indradhanush, Bijli, Chaand aur Jahaz ka Science | Kids Science Hindi Cartoon
+Aasmaan Neela Kyun Hota Hai? 🌈 + 6 Mazedaar Sawaal | Science for Kids in Hindi | Chiku Robot
+
+Chosen from vidIQ keyword research (India): "science for kids", "hindi kids videos",
+"educational videos for kids" and "kids learning videos" have the most searches.
+The title opens with the most-asked question as the hook.
+
+Best time to go public: weekend morning, about 10:00 IST, when children watch most.
 
 ## Description
 
@@ -38,11 +42,13 @@ Fonts: Baloo 2 and Fredoka (SIL Open Font License).
 
 ## Tags
 
-kids science hindi, science for kids, bachon ke liye science, aasmaan neela kyun hota hai,
-why is the sky blue hindi, indradhanush kaise banta hai, rainbow for kids, water cycle hindi,
-baarish kaise hoti hai, bijli aur garaj, thunder and lightning for kids, chaand ke phases,
-moon phases hindi, patte hare kyun hote hain, photosynthesis for kids, jahaz kyun tairta hai,
-buoyancy for kids, science cartoon hindi, chiku robot, hinglish science
+science for kids, science for kids in hindi, hindi kids videos, educational videos for kids,
+kids learning videos, aasmaan neela kyun hota hai, why is the sky blue, indradhanush kaise banta hai,
+rainbow for kids, baarish kaise hoti hai, water cycle for kids, bijli aur garaj, chaand ke phases,
+moon phases for kids, patte hare kyun hote hain, photosynthesis for kids,
+jahaz pani mein kyun tairta hai, hindi cartoon for kids, chiku robot
+
+(Under YouTube's 500-character tag limit. No other channels' names, which YouTube treats as misleading metadata.)
 
 ## Settings in YouTube Studio
 

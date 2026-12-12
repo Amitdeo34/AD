@@ -12,6 +12,7 @@ Outputs:
 
 Run:  python3 build_video.py --ep ep2                (REBUILD=1 to re-render the animation)
       python3 build_video.py --ep ep2 --preview 3,20,45   (stills in build/<ep>/preview/)
+      python3 build_video.py --ep ep3 --estimate --preview 3,20   (before the voice exists)
 """
 import json
 import math
@@ -64,11 +65,33 @@ def decode(path):
 
 
 # ---------------------------------------------------------------- timeline
+ESTIMATE = "--estimate" in ARGS     # no voice yet: guess each line's length (preview only)
+RATE = 12.3                          # Devanagari characters per second, measured on episode 2
+
+
+def line_seconds(i):
+    path = os.path.join(VOICE, f"line_{i:02d}.mp3")
+    if ESTIMATE and not os.path.exists(path):
+        txt = LINES[i][2].split("]", 1)[-1] if LINES[i][2].startswith("[") else LINES[i][2]
+        return len(txt.strip()) / RATE + 0.3
+    return duration(path)
+
+
+def fake_envelope(starts, ends, total):
+    """Mouth movement for --estimate previews: syllable-like bumps while a line plays."""
+    t = np.arange(int(math.ceil(total * FPS)) + 2) / FPS
+    env = np.zeros_like(t)
+    for s, e in zip(starts, ends):
+        k = (t >= s) & (t <= e)
+        env[k] = 0.35 + 0.65 * np.abs(np.sin((t[k] - s) * 9.5)) * (0.7 + 0.3 * np.sin((t[k] - s) * 2.3))
+    return env
+
+
 def timeline():
     starts, ends, bounds, order = [], [], {}, []
     prev = None
     for i, (sec, _, _) in enumerate(LINES):
-        d = duration(os.path.join(VOICE, f"line_{i:02d}.mp3"))
+        d = line_seconds(i)
         if i == 0:
             bounds[sec] = 0.0
             order.append(sec)
@@ -256,8 +279,13 @@ def main():
     os.makedirs(BUILD, exist_ok=True)
     os.makedirs(OUT, exist_ok=True)
     starts, ends, bounds, order, total = timeline()
-    voices = [decode(os.path.join(VOICE, f"line_{i:02d}.mp3")) for i in range(len(LINES))]
-    env = mouth_envelope(voices, starts, total)
+    if ESTIMATE:
+        if "--preview" not in ARGS:
+            raise SystemExit("--estimate works only with --preview (no voice files yet)")
+        voices, env = None, fake_envelope(starts, ends, total)
+    else:
+        voices = [decode(os.path.join(VOICE, f"line_{i:02d}.mp3")) for i in range(len(LINES))]
+        env = mouth_envelope(voices, starts, total)
     tl_path, tl = write_timeline(starts, ends, bounds, order, total, env)
     print(f"total {total:.2f}s, {tl['frames']} frames")
     for s in order:

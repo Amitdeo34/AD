@@ -74,7 +74,7 @@ def short_timeline(sec, starts, ends, voices):
         for j, p in enumerate(parts):
             d = (e - s) * len(p) / n
             ce = t + d if j + 1 < len(parts) else min(e + 0.4, nxt - 0.03)
-            lines.append({"s": round(t, 3), "ce": round(ce, 3), "cap": p})
+            lines.append({"s": round(t, 3), "e": round(t + d, 3), "ce": round(ce, 3), "cap": p})
             t += d
     vstarts = [L[k] - off for k in range(len(s_all))]
     sv = [voices[i] for i in s_all]

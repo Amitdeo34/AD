@@ -65,14 +65,18 @@ function header(t) {
   ctx.restore();
 }
 
-function panel() {
+function panel(t) {
   // crop is a left edge (window CROP_W wide) or [left, width] for a wide scene, which gets a shorter window
   const c = TL.short.crop, [cx0, cw] = Array.isArray(c) ? c : [c, CROP_W];
   const w = PANEL.w, h = Math.min(PANEL.h, w * 1080 / cw), x = PANEL.x, y = PANEL.y + (PANEL.h - h) / 2;
   ctx.save();
   ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.roundRect(x + 8, y + 12, w, h, 40); ctx.fill();
   ctx.beginPath(); ctx.roundRect(x, y, w, h, 40); ctx.clip();
-  ctx.drawImage(cv, cx0, 0, cw, 1080, x, y, w, h);
+  // slow push-in (with a small punch at the start) inside the window
+  const z = 1 + 0.035 * ease(t / Math.max(4, TL.short.end)) + 0.04 * (1 - easeOut(t / 1.1));
+  const sw = cw / z, sh = 1080 / z;
+  ctx.drawImage(cv, cx0 + (cw - sw) / 2, (1080 - sh) / 2, sw, sh, x, y, w, h);
+  vignette(x, y, w, h);
   ctx.restore();
   ctx.save(); ctx.strokeStyle = C.navy; ctx.lineWidth = 8;
   ctx.beginPath(); ctx.roundRect(x, y, w, h, 40); ctx.stroke();
@@ -92,13 +96,12 @@ function bigCaption(t) {
   ctx.font = '800 62px Baloo';
   const lines = wrap(l.cap, 820);
   const lw = Math.max(...lines.map((x) => ctx.measureText(x).width));
-  const bw = lw + 70, bh = lines.length * 76 + 34, cx = 490, by = 1490 - bh;
+  const bw = lw + 80, bh = lines.length * 76 + 34, cx = 490, by = 1490 - bh;
   ctx.translate(cx, by + bh / 2); ctx.scale(pop, pop); ctx.translate(-cx, -(by + bh / 2));
   ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.roundRect(cx - bw / 2 + 6, by + 9, bw, bh, 30); ctx.fill();
   ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = C.navy; ctx.lineWidth = 6;
   ctx.beginPath(); ctx.roundRect(cx - bw / 2, by, bw, bh, 30); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = C.navy; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  lines.forEach((x, k) => ctx.fillText(x, cx, by + 17 + 38 + k * 76 + 3));
+  karaoke(l, t, lines, cx, by + 17 + 38 + 3, 76);
   ctx.restore();
 }
 
@@ -114,8 +117,7 @@ function endCard(t) {
   ctx.save(); ctx.translate(540, 410); ctx.scale(p2, p2); ctx.rotate(-0.03);
   text('poore video mein!', 0, 0, { font: '800 84px Baloo', fill: '#FFFFFF', stroke: C.navy, lw: 15 });
   ctx.restore();
-  const m = TL.env[Math.min(TL.env.length - 1, Math.round(t * TL.fps))] || 0;
-  chiku(540, 800, 1.1, t, m, { wave: 1, look: [0, 0.1] });
+  chiku(540, 800, 1.1, t, mouthAt(t), { wave: 1, look: [0, 0.1], mood: 'happy' });
   sticker(sh.series, 540, 1100, d, 0.55, { bg: C.coral, fg: '#FFFFFF', size: 50, rot: 0.02 });
   subscribeButton(d - 0.9, sh.channel);
   ctx.restore();
@@ -157,9 +159,10 @@ function renderShort(t) {
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.setLineDash([]);
     vBg(t);
     header(t);
-    panel();
-    const m = TL.env[Math.min(TL.env.length - 1, Math.max(0, Math.round(t * TL.fps)))] || 0;
-    if (t < sh.end) chiku(900, 330, 0.62, t + 0.5, m, { look: [-0.7, 0.2], wave: t < 1.4 ? 1 : 0 });   // +0.5: no blink on the first frame
+    panel(t);
+    const s1 = TL.secs[sh.sec];
+    const mood = t < s1.E[0] - sh.off + 0.3 ? 'think' : '';
+    if (t < sh.end) chiku(900, 330, 0.62, t, mouthAt(t), { look: [-0.7, 0.2], wave: t < 1.4 ? 1 : 0, act: actAt(t), mood });
     bigCaption(t);
     endCard(t);
   });

@@ -34,7 +34,7 @@ VOICE = os.path.join(HERE, "voice", EP_NAME)
 BUILD = os.path.join(HERE, "build", EP_NAME)
 OUT = os.path.join(HERE, "out", EP_NAME)
 SR = 44100
-FPS = 25
+FPS = 60
 WORKERS = 3
 
 LEAD = 1.3          # silence before the first line (title pops in)

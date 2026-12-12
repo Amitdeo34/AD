@@ -17,6 +17,8 @@ canvas { display: block; }
   // episode scenes: index.html?ep=ep2 loads ep2.js (default ep1)
   const epName = (new URLSearchParams(location.search).get('ep') || 'ep1').replace(/[^a-z0-9]/g, '');
   document.write('<script src="' + epName + '.js"><\/script>');
+  // index.html?ep=ep2&mode=short draws one question as a vertical 1080x1920 Short
+  if (new URLSearchParams(location.search).get('mode') === 'short') document.write('<script src="short.js"><\/script>');
 </script>
 </body>
 </html>

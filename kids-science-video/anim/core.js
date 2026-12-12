@@ -4,7 +4,7 @@
 
 const W = 1920, H = 1080, TAU = Math.PI * 2;
 const cv = document.getElementById('c');
-const ctx = cv.getContext('2d');
+let ctx = cv.getContext('2d');   // let: anim/short.js points it at the vertical canvas for a moment
 let TL = null;
 
 const C = {

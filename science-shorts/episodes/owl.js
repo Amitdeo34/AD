@@ -462,7 +462,7 @@ S.blood = (u, sc, t) => {
   const q0 = ease(u / 0.35);
   glass(40, 330, W - 80, 880, q0);
   ctx.save(); ctx.globalAlpha = q0;
-  hudTag('STUDY: JOHNS HOPKINS · SCIENCE, 2013', 90, 390, u, 0.2, { col: '#FF9A9A', size: 26 });
+  hudTag('STUDY: JOHNS HOPKINS · SCIENCE, 2013', 90, 380, u, 0.2, { col: '#FF9A9A', size: 26 });
   // neck bones
   const HX = 400, HY = 560;                                   // the head (top)
   ctx.save(); ctx.fillStyle = 'rgba(150,120,90,0.22)'; ctx.strokeStyle = 'rgba(255,230,200,0.25)'; ctx.lineWidth = 3;   // the neck
@@ -495,11 +495,11 @@ S.blood = (u, sc, t) => {
   const tw = u > gh ? Math.sin(clamp((u - gh) / 2.4) * Math.PI * 1.5) * (Math.PI * 0.75) : 0;
   const glow = u > dm ? 0.5 + 0.5 * Math.sin(t * 8) : 0;
   photoDisc('face', HX, HY, 120, 0.405, 0.43, 1.6, { rot: tw, ring: glow ? `rgba(255,${120 + 100 * glow | 0},140,1)` : 'rgba(255,255,255,0.7)', lw: glow ? 10 : 5 });
-  if (u > gh) arcArrow(HX, HY, 160, 0, tw, C.yellow, 9, 14);
+  if (u > gh) arcArrow(HX, HY, 145, 0, tw, C.yellow, 9, 14);
   // tank label
   if (u > tk) {
     pointerLine(HX - 105, 715, 150, 830, clamp((u - tk - 0.2) / 0.3), '#FF8A95');
-    chip('KHOON KE TANK', 200, 880, u, tk + 0.3, { bg: '#E0142E', fg: '#fff', size: 34 });
+    chip('KHOON TANK', 170, 880, u, tk + 0.3, { bg: '#E0142E', fg: '#fff', size: 34 });
   }
   // magnifier: the hole in the bone is much bigger than the artery
   if (u > ex) {

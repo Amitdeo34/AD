@@ -48,4 +48,8 @@ human body for kids, human body in hindi, science for kids hindi, kids science v
 CATEGORY: Education
 LANGUAGE: Hindi
 CAPTIONS: Roman Hinglish captions are burned into the video.
-THUMBNAIL IDEA: the nano-submarine inside a glowing red blood vessel, big text "SHARIR KE ANDAR!"
+THUMBNAIL: out/final/thumbnail-sharir-ke-andar-safar-1280x720.jpg (1280x720 JPG, 164 KB).
+  The nano-submarine racing through a glowing red blood vessel, big text "SHARIR KE / ANDAR / SAFAR!",
+  small "Masti Lab Science" badge. Background: invideo seq-78.1 (seedream_5_5, 16:9 2K).
+  Re-render: thumbnail/thumbnail.html with node thumbnail/render_thumbnail.cjs (edit the text in the HTML).
+  Attached to the vidIQ YouTube draft, so it goes up with the video.

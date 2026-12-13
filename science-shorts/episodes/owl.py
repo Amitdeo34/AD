@@ -4,7 +4,8 @@ Each line: (scene, caption in Roman Hinglish, voice text in Devanagari).
 The voice text is in Devanagari so the Hindi voice says the Hinglish naturally.
 
 Facts used (kept simple, no shaky numbers):
-  - an owl can turn its head about 270 degrees; a person about 90 degrees each way
+  - an owl can turn its head through about 270 degrees in all (about 135 each way); a person about
+    180 degrees in all (about 90 each way): both numbers compare the full left-to-right range
   - owl eyes are tube-shaped and fixed in the skull, not round balls: an owl cannot roll its eyes,
     so it turns its whole head instead
   - people have 7 neck bones (vertebrae), owls have 14: a very flexible neck
@@ -23,8 +24,8 @@ MADE_FOR_KIDS = True        # YouTube hides the bell on made-for-kids videos: no
 LINES = [
     ("hook", "Ullu apna sir peeche tak kaise ghuma leta hai? Chalo, raaz kholte hain!",
      "उल्लू अपना सिर पीछे तक कैसे घुमा लेता है? चलो, राज़ खोलते हैं!"),
-    ("degrees", "Hum apna sir ek taraf bas nabbe degree ghuma paate hain. Par ullu? Poore do sau sattar degree!",
-     "हम अपना सिर एक तरफ़ बस नब्बे डिग्री घुमा पाते हैं। पर उल्लू? पूरे दो सौ सत्तर डिग्री!"),
+    ("degrees", "Hum apna sir dono taraf milakar lagbhag ek sau assi degree ghuma paate hain. Par ullu? Poore do sau sattar degree!",
+     "हम अपना सिर दोनों तरफ़ मिलाकर लगभग एक सौ अस्सी डिग्री घुमा पाते हैं। पर उल्लू? पूरे दो सौ सत्तर डिग्री!"),
     ("eyes", "Kyunki ullu ki aankhein gol nahi, tube jaisi hoti hain, aur khopdi mein fit rehti hain.",
      "क्योंकि उल्लू की आँखें गोल नहीं, ट्यूब जैसी होती हैं, और खोपड़ी में फ़िट रहती हैं।"),
     ("turn", "Wo aankhein ghuma hi nahi sakta. Isliye poora sir ghumata hai!",
@@ -44,7 +45,7 @@ LINES = [
 ]
 
 # words to colour in the captions (lower case, matched without punctuation)
-HIGHLIGHT = {"ullu", "sir", "nabbe", "degree", "sattar", "tube", "khopdi", "fit", "poora", "gardan", "saat",
+HIGHLIGHT = {"ullu", "sir", "assi", "degree", "sattar", "tube", "khopdi", "fit", "poora", "gardan", "saat",
              "chaudah", "haddiyan", "khoon", "tank", "dimaag", "raat", "dish", "antenna", "aawaz", "andhere",
              "sunkar", "subscribe", "mazedaar"}
 
@@ -61,7 +62,7 @@ ASSETS = {
 
 AZURE_VOICE = "hi-IN-MadhurNeural"
 F5_VOICE = "m1"                       # the series narrator
-F5_SEEDS = {1: 23, 4: 11, 6: 23, 7: 11, 8: 11, 9: 23}   # seeds checked by speech recognition (seed 7 slurred "ham", "raaz", "sir poora", "pakadta", "sirf", "aise")
+F5_SEEDS = {1: 3, 4: 11, 6: 23, 7: 11, 8: 11, 9: 23}    # seeds checked by speech recognition (seed 7 slurred "raaz", "sir poora", "pakadta", "sirf", "aise"; for line 1 seed 3 said "ek sau assi" most clearly)
 HOLD = {"degrees": 0.5, "bones": 0.5, "blood": 0.3}     # extra seconds after a scene's last line
 
 
@@ -82,8 +83,8 @@ def music_hits(tl, kw):
 def sfx(put, tl, kw, M):
     put(M.boom(0.35), 0.3)                                           # title slam
     put(M.whoosh(0.22), kw(tl, "hook", "peeche") - 0.1, pan=-0.5)    # the head swings round
-    put(M.pop(), kw(tl, "degrees", "nabbe"))
-    put(M.scan(1.2, 0.10), kw(tl, "degrees", "do") - 0.1)            # 270 degree sweep
+    put(M.pop(), kw(tl, "degrees", "assi"))
+    put(M.scan(1.2, 0.10), kw(tl, "degrees", "do", 1) - 0.1)            # 270 degree sweep
     put(M.pop(), kw(tl, "eyes", "tube"))
     put(M.click(), kw(tl, "eyes", "fit") + 0.1)                      # "locked in"
     put(M.whoosh(0.2), kw(tl, "turn", "poora"), pan=0.4)

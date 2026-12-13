@@ -287,21 +287,21 @@ S.hook = (u, sc) => {
 };
 
 S.degrees = (u, sc) => {
-  const d = dur(sc), nb = kw('degrees', 'nabbe'), ul = kw('degrees', 'ullu') - 0.15, ds = kw('degrees', 'do') - 0.05, st = kw('degrees', 'sattar');
+  const d = dur(sc), nb = kw('degrees', 'assi'), ul = kw('degrees', 'ullu') - 0.15, ds = kw('degrees', 'do', 1) - 0.05, st = kw('degrees', 'sattar');
   cam('barn', sc, u, [0.42, 0.42, 1.05], [0.42, 0.42, 1.2], { filter: 'blur(10px) brightness(0.5) saturate(0.9)' });
   grade(1);
   const q = ease(u / 0.35);
   glass(40, 330, W - 80, 820, q);
   ctx.save(); ctx.globalAlpha = q;
   text('SIR KITNA GHOOMTA HAI?', W / 2, 400, { font: '900 44px Poppins', ls: '2px', fill: 'rgba(255,255,255,0.9)' });
-  // you: 90 degrees
+  // you: about 180 degrees in all (90 each way)
   const hs = ease((u - nb + 0.1) / 0.6);
-  dial(285, 700, 185, hs * Math.PI / 2, '#FFFFFF', 'rgba(255,255,255,0.16)');
+  dial(285, 700, 185, hs * Math.PI, '#FFFFFF', 'rgba(255,255,255,0.16)');
   person(285, 712, 1.25);
   text('TUM', 285, 470, { font: '900 48px Poppins', fill: '#fff' });
-  if (u > nb - 0.1) text(Math.round(hs * 90) + '°', 285, 1000, { font: '400 120px Anton', fill: '#fff', stroke: '#000', lw: 10 });
+  if (u > nb - 0.1) text(Math.round(hs * 180) + '°', 285, 1000, { font: '400 120px Anton', fill: '#fff', stroke: '#000', lw: 10 });
   ctx.restore();
-  // owl: 270 degrees
+  // owl: about 270 degrees in all
   if (u > ul) {
     const k = easeOutBack((u - ul) / 0.4), os = ease((u - ds) / 1.3);
     ctx.save(); ctx.translate(795, 700); ctx.scale(k, k); ctx.translate(-795, -700);

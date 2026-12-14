@@ -248,6 +248,7 @@ function flow(pts, t, n, speed, colA, colB, r = 6, a = 1) {
 // the see-through octopus with its three hearts and two gills.
 // st: hearts [k1, k2, k3] (0..1 pop), gillHi, mainHi, flowG (to the gills), flowB (to the body), o2 (bubbles)
 function insideOcto(x, y, s, t, st) {
+  ctx.save(); ctx.beginPath(); ctx.roundRect(40, 400, W - 80, 820, 28); ctx.clip();
   octo(x, y, s, t, { xray: true, arm: 0.72, wave: 0.6 });
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
   // gills (upper sides of the head)
@@ -270,11 +271,12 @@ function insideOcto(x, y, s, t, st) {
   // oxygen bubbles drifting in from the water to the gills
   if ((st.o2 || 0) > 0.01) {
     for (let k = 0; k < 8; k++) {
-      const sd = k % 2 ? 1 : -1, f = ((t * 0.45 + k * 0.23) % 1);
-      const bx = lerp(sd * 230, sd * 66, f), by = lerp(-210 + (k % 4) * 30, -126, f);
+      const sd = k % 2 ? 1 : -1, n = Math.floor(k / 2), f = ((t * 0.45 + n * 0.25 + (sd > 0 ? 0.12 : 0)) % 1);
+      const bx = lerp(sd * 230, sd * 66, f), by = lerp(-230 + n * 34, -126, f);
       ctx.save(); ctx.globalAlpha *= st.o2 * Math.sin(Math.PI * f);
-      circle(bx, by, 15, 'rgba(160,235,255,0.25)', 'rgba(200,245,255,0.95)', 3);
-      text('O₂', bx, by + 1, { font: '800 15px Poppins', fill: '#E8FBFF' });
+      circle(bx, by, 16, 'rgba(160,235,255,0.25)', 'rgba(200,245,255,0.95)', 3);
+      text('O', bx - 3, by + 1, { font: '800 16px Poppins', fill: '#E8FBFF' });
+      text('2', bx + 7, by + 6, { font: '800 9px Poppins', fill: '#E8FBFF' });
       ctx.restore();
     }
   }
@@ -286,6 +288,7 @@ function insideOcto(x, y, s, t, st) {
     const pop = easeOutBack(H[k]), b = beat(t + k * 0.11, 1.3, 0.12 + 0.12 * (hi || 0));
     heartShape(hx, hy, r * pop * b, k === 2 ? '#FF4D6D' : '#FF6F91', { glow: 10 + 30 * (hi || 0), glowCol: '#FF8FA8', lw: 4 });
   });
+  ctx.restore();
   ctx.restore();
 }
 // a protein blob (bumpy ball) with its metal atom glowing in the middle
@@ -368,12 +371,13 @@ function touchRipple(x, y, u, a, col = AQUA) {
 
 // ======================================================================= scenes
 // photo measurements (0..1 image coordinates), filled in from the Commons photos
-const HOOK = { a: [0.5, 0.5, 1.0], b: [0.5, 0.5, 1.08], eye: [0.5, 0.5] };
-const BG = { key: 'hook', cx: 0.5, cy: 0.5, z: 1.1 };      // blurred backdrop for the diagram scenes
-const BLUEP = { key: 'hook', a: [0.5, 0.5, 1.15], b: [0.5, 0.5, 1.3] };
-const ARM = { a: [0.5, 0.5, 1.0], b: [0.5, 0.5, 1.12], sucker: [0.5, 0.5] };
-const HIDE = { a: [0.5, 0.5, 1.0], b: [0.5, 0.5, 1.2], oct: [0.5, 0.5], r: 0.15 };
-const INK = { key: 'hook', a: [0.5, 0.5, 1.0], b: [0.5, 0.5, 1.1], src: [0.5, 0.5] };
+const HOOK = { a: [0.5, 0.36, 1.3], b: [0.49, 0.34, 1.38], eye: [0.48, 0.26] };      // octopus on black: eye at screen y ~650, under the title
+const BG = { key: 'arms', cx: 0.38, cy: 0.4, z: 1.1 };                               // blurred backdrop for the diagram scenes
+const BLUEP = { key: 'reef', a: [0.45, 0.4, 1.0], b: [0.42, 0.37, 1.1] };            // red octopus in the coral, eye at (0.39, 0.34)
+const ARMS = { a: [0.36, 0.45, 1.0], b: [0.37, 0.4, 1.12] };                         // whole octopus, arms spread, head at (0.38, 0.2)
+const SUCK = { a: [0.5, 0.5, 1.0], b: [0.52, 0.48, 1.15], sucker: [0.516, 0.459] };  // sucker close-up
+const HIDE = { a: [0.39, 0.5, 1.0], b: [0.38, 0.46, 1.12], oct: [0.385, 0.48], rx: 0.21, ry: 0.25, eye: [0.35, 0.425] };
+const INK = { key: 'swim', a: [0.3, 0.4, 1.0], b: [0.3, 0.38, 1.1], src: [0.36, 0.43] };   // octopus swimming, its siphon at src
 
 function backdrop(dim = 0.3) {
   ctx.drawImage(blurCache(BG.key, BG.cx, BG.cy, BG.z, `blur(28px) brightness(${dim}) saturate(1.0)`), 0, 0);
@@ -388,18 +392,18 @@ S.hook = (u, sc, t) => {
   const v = photo('hook', lerp(HOOK.a[0], HOOK.eye[0], zin), lerp(HOOK.a[1], HOOK.eye[1], zin), lerp(HOOK.a[2], HOOK.b[2], k) * (1 + 0.9 * zin), undefined,
     { filter: 'saturate(1.15) contrast(1.06)' });
   grade(0.8);
-  scrim(0, 900, 0.85);
+  scrim(0, 560, 0.8);
   ctx.save(); shake(u, te + 0.1);
   slam('OCTOPUS', W / 2, 360, u, 0.05, { font: '400 230px Anton', fill: CORAL_L, ls: '8px', until: j + 0.2 });
   if (u < j + 0.4) {
     ctx.save(); ctx.globalAlpha *= 1 - ease((u - j) / 0.3);
-    pillBox('3 DIL?', 330, 590, u, te, 100, -0.04);
+    pillBox('3 DIL?', 330, 930, u, te, 100, -0.04);
     if (u > te + 0.15) for (let i = 0; i < 3; i++) {
       const kk = easeOutBack((u - te - 0.15 - i * 0.12) / 0.3);
-      if (kk > 0) heartShape(560 + i * 92, 590, 40 * kk * beat(t + i * 0.1), '#FF4D6D', { glow: 16 });
+      if (kk > 0) heartShape(560 + i * 92, 930, 40 * kk * beat(t + i * 0.1), '#FF4D6D', { glow: 16 });
     }
-    pillBox('NEELA KHOON?', 600, 760, u, ne, 100, 0.03, '#1E7BFF');
-    if (u > ne + 0.15) drop(170, 770, 80 * easeOutBack((u - ne - 0.15) / 0.35), BLUE, { dark: '#0B4FB3', glow: 20, face: true });
+    pillBox('NEELA KHOON?', 600, 1100, u, ne, 100, 0.03, '#1E7BFF');
+    if (u > ne + 0.15) drop(170, 1110, 80 * easeOutBack((u - ne - 0.15) / 0.35), BLUE, { dark: '#0B4FB3', glow: 20, face: true });
     ctx.restore();
   }
   ctx.restore();
@@ -438,12 +442,12 @@ S.gills = (u, sc, t) => {
     ctx.beginPath(); ctx.arc(540 + sd * 148, 830, 62, 0, TAU); ctx.stroke(); ctx.restore();
   }
   if (u > gi) {
-    chip('GILLS', 160, 560, u, gi + 0.05, { bg: AQUA, fg: C.ink, size: 40 });
-    chip('GILLS', 920, 560, u, gi + 0.15, { bg: AQUA, fg: C.ink, size: 40 });
+    chip('GILLS', 400, 505, u, gi + 0.05, { bg: AQUA, fg: C.ink, size: 40 });
+    chip('GILLS', 680, 505, u, gi + 0.15, { bg: AQUA, fg: C.ink, size: 40 });
   }
   if (u > ox) chip('OXYGEN MILA!', W / 2, 1140, u, ox + 0.1, { bg: BLUE, fg: '#FFFFFF', size: 50 });
   slam('DO DIL → GILLS', W / 2, 300, u, 0.05, { font: '400 120px Anton', fill: '#FF8FA8' });
-  hudTag('GILL HEARTS', 70, 460, u, d2 + 0.2, { col: '#FF8FA8' });
+  hudTag('GILL HEARTS', 70, 440, u, d2 + 0.2, { col: '#FF8FA8' });
 };
 
 S.body = (u, sc, t) => {
@@ -459,7 +463,7 @@ S.body = (u, sc, t) => {
   }
   if (u > po) chip('POORE SHAREER MEIN!', W / 2, 1150, u, po + 0.1, { bg: BLUE, fg: '#FFFFFF', size: 46 });
   slam('TEESRA DIL', W / 2, 300, u, 0.05, { font: '400 140px Anton', fill: '#FF4D6D', ls: '3px' });
-  hudTag('MAIN HEART', 70, 460, u, te + 0.2, { col: '#FF8FA8' });
+  hudTag('MAIN HEART', 70, 440, u, te + 0.2, { col: '#FF8FA8' });
 };
 
 S.blue = (u, sc, t) => {
@@ -539,20 +543,33 @@ function kidIcon(x, y, s, t) {
 }
 
 S.suckers = (u, sc, t) => {
-  const aa = kw('suckers', 'aath') - 0.1, su = kw('suckers', 'suckers') - 0.1;
-  const ch = kwl('suckers', 1, 'chhookar') - 0.1, sw = kwl('suckers', 1, 'swaad') - 0.1;
-  const v = cam('arm', sc, u, ARM.a, ARM.b, { filter: 'saturate(1.1) contrast(1.06)' });
+  const aa = kw('suckers', 'aath') - 0.1, su = kw('suckers', 'suckers') - 0.25;
+  const ch = kw('suckers', 'chhookar') - 0.1, sw = kw('suckers', 'swaad') - 0.1;
+  // the whole octopus with its arms spread, then (at "suckers") a close-up of the suckers
+  const close = ease((u - su) / 0.3);
+  let v = null;
+  if (close < 1) {
+    const k = ease(u / Math.max(0.6, su));
+    photo('arms', lerp(ARMS.a[0], ARMS.b[0], k), lerp(ARMS.a[1], ARMS.b[1], k), lerp(ARMS.a[2], ARMS.b[2], k) * (1 + 0.5 * close), undefined,
+      { filter: 'saturate(1.12) contrast(1.05)' });
+  }
+  if (close > 0) {
+    const k = ease((u - su) / Math.max(0.6, dur(sc) - su));
+    v = photo('suckers', lerp(SUCK.a[0], SUCK.b[0], k), lerp(SUCK.a[1], SUCK.b[1], k), lerp(SUCK.a[2], SUCK.b[2], k), undefined,
+      { filter: 'saturate(1.1) contrast(1.06)', alpha: close });
+  }
   grade(0.7);
   scrim(0, 620, 0.85);
-  slam('8 HAATH!', W / 2, 330, u, aa, { font: '400 150px Anton', fill: CORAL_L, ls: '4px', until: ch - 0.1 });
-  if (u > su && v) {
-    const [x, y] = v.pt(ARM.sucker[0], ARM.sucker[1]);
-    reticle(x, y, u, su, AQUA, 90);
-    chip('SUCKERS', x, y + 150, u, su + 0.15, { bg: AQUA, fg: C.ink, size: 44, until: ch });
+  slam('8 HAATH!', W / 2, 330, u, aa, { font: '400 160px Anton', fill: CORAL_L, ls: '4px', until: su - 0.15 });
+  if (u > aa && u < su + 0.3) hudTag('ARMS = HAATH', 70, 470, u, aa + 0.2, { col: CORAL_L, until: su });
+  if (u > su + 0.15) slam('GOL GOL SUCKERS', W / 2, 330, u, su + 0.15, { font: '400 120px Anton', fill: AQUA, until: ch - 0.1 });
+  if (u > su + 0.2 && v) {
+    const [x, y] = v.pt(SUCK.sucker[0], SUCK.sucker[1]);
+    reticle(x, y, u, su + 0.2, AQUA, 110);
   }
   if (u > ch) {
     slam('CHHOOKAR SWAAD!', W / 2, 330, u, ch, { font: '400 130px Anton', fill: C.yellow });
-    if (v) { const [x, y] = v.pt(ARM.sucker[0], ARM.sucker[1]); touchRipple(x, y, u, ch, AQUA); }
+    if (v) { const [x, y] = v.pt(SUCK.sucker[0], SUCK.sucker[1]); touchRipple(x, y, u, ch, AQUA); }
     glass(300, 1010, 480, 150, ease((u - sw + 0.1) / 0.3), 75);
     if (u > sw) {
       ctx.save(); const k = easeOutBack((u - sw) / 0.35); ctx.translate(390, 1085); ctx.scale(k, k); tongueIcon(0, 0, 0.95); ctx.restore();
@@ -569,9 +586,16 @@ S.hide = (u, sc, t) => {
   slam('KAHAN HAI OCTOPUS?', W / 2, 330, u, 0.05, { font: '400 110px Anton', until: pt - 0.1 });
   hudTag('CAMOUFLAGE', 70, 470, u, ra, { col: C.yellow });
   if (u > pt && v) {
-    const [x, y] = v.pt(HIDE.oct[0], HIDE.oct[1]);
-    reticle(x, y, u, pt, C.yellow, HIDE.r * W);
-    chip('YAHAN HAI!', x, y - HIDE.r * W - 70, u, pt + 0.25, { bg: C.yellow, fg: C.ink, size: 48 });
+    // reveal: the octopus brightens inside a dashed outline
+    const k = ease((u - pt) / 0.4);
+    const [x, y] = v.pt(HIDE.oct[0], HIDE.oct[1]), rx = HIDE.rx * v.im.width * v.s, ry = HIDE.ry * v.im.height * v.s;
+    const cx = lerp(HIDE.a[0], HIDE.b[0], ease(u / dur(sc))), cy = lerp(HIDE.a[1], HIDE.b[1], ease(u / dur(sc))), z = lerp(HIDE.a[2], HIDE.b[2], ease(u / dur(sc)));
+    ctx.save(); ctx.globalAlpha *= k; ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, TAU); ctx.clip();
+    photo('hide', cx, cy, z, undefined, { filter: 'brightness(1.45) saturate(1.5) contrast(1.1)' });
+    ctx.restore();
+    ctx.save(); ctx.globalAlpha *= k; ctx.strokeStyle = C.yellow; ctx.lineWidth = 7; ctx.setLineDash([18, 12]); ctx.lineDashOffset = -t * 40;
+    ctx.shadowColor = C.yellow; ctx.shadowBlur = 16; ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, TAU); ctx.stroke(); ctx.restore();
+    chip('YAHAN HAI!', W / 2, Math.max(560, y - ry - 60), u, pt + 0.25, { bg: C.yellow, fg: C.ink, size: 50 });
     slam('PATTHAR JAISA!', W / 2, 330, u, pt, { font: '400 140px Anton', fill: C.yellow });
   }
 };
@@ -583,11 +607,12 @@ S.ink = (u, sc, t) => {
   scrim(0, 620, 0.85);
   const [sx, sy] = v ? v.pt(INK.src[0], INK.src[1]) : [W / 2, 800];
   inkCloud(sx, sy, ease((u - ka) / 1.1), t, 340);
-  // the octopus darts away to the right out of the ink
+  inkCloud(sx - 60, sy - 40, ease((u - jh + 0.3) / 0.8), t, 460, 11);
+  // the octopus shoots out of the ink, up and to the right
   if (u > jh) {
-    const k = easeIn((u - jh) / 0.7), x = lerp(sx, W + 300, k), y = lerp(sy, sy - 260, k);
-    octo(x, y, 0.75, t, { rot: Math.PI / 2 + 0.35, arm: 1.1, curl: 0.3, wave: 2 });
-    speedLines(x - 120, y, clamp((u - jh) * 5) * (1 - k * 0.5));
+    const k = easeIn((u - jh) / 1.0), x = lerp(sx + 40, W + 260, k), y = lerp(sy, sy - 380, k);
+    octo(x, y, 0.8, t, { rot: Math.PI / 2 - 0.45, arm: 1.1, curl: 0.3, wave: 2 });
+    ctx.save(); ctx.translate(x, y); ctx.rotate(-0.45); speedLines(-110, 0, clamp((u - jh) * 5) * (1 - k * 0.5)); ctx.restore();
   }
   slam('KHATRA?', W / 2, 330, u, 0.05, { font: '400 150px Anton', fill: '#FF6B6B', until: ka - 0.1 });
   slam('KAALI SYAAHI!', W / 2, 330, u, ka, { font: '400 140px Anton', until: jh - 0.05 });
@@ -595,8 +620,8 @@ S.ink = (u, sc, t) => {
 };
 
 S.squeeze = (u, sc, t) => {
-  const ha = kw('squeeze', 'haddi') - 0.1, l2 = kwl('squeeze', 1, 'jahan') - 0.1, cn = kwl('squeeze', 1, 'chonch') - 0.1;
-  const gh = kwl('squeeze', 1, 'ghus') - 0.1, po = kwl('squeeze', 1, 'poora') - 0.1, ni = kwl('squeeze', 1, 'nikal') - 0.1;
+  const ha = kw('squeeze', 'haddi') - 0.1, l2 = kw('squeeze', 'jahan') - 0.1, cn = kw('squeeze', 'chonch') - 0.1;
+  const gh = kw('squeeze', 'ghus') - 0.1, po = kw('squeeze', 'poora') - 0.1, ni = kw('squeeze', 'nikal') - 0.1;
   backdrop(0.28);
   glass(40, 400, W - 80, 820, ease(u / 0.35));
   const HY = 820, WX = 600, HR = 46;       // the hole in the wall: centre y, wall x, hole radius
@@ -606,12 +631,16 @@ S.squeeze = (u, sc, t) => {
   const sq = clamp(d / 240);
   const sy = lerp(0.22, 1, sq), sx = lerp(1.6, 1, sq);
   const wob = u < l2 ? 1 + 0.07 * Math.sin(t * 9) * ease((u - ha) / 0.3) : 1;
-  octo(x, HY + 120 * sy * 0.62, 0.62 * sx * wob, t, { sy: sy / sx / wob * wob, arm: 0.8, look: [1, 0] });
-  // beak revealed in a lens on the octopus mouth
-  if (u > cn) {
-    const k = easeOutBack((u - cn) / 0.35);
-    beak(x + 40 * sq, HY + 20 * sy, 0.85 * k * Math.max(0.6, sy + 0.2));
-    if (u < po + 0.3) chip('CHONCH: SIRF YE SAKHT!', W / 2, 1120, u, cn + 0.15, { bg: C.yellow, fg: C.ink, size: 40, until: po + 0.3 });
+  const oy = HY + 120 * sy * 0.62;
+  octo(x, oy, 0.62 * sx * wob, t, { sy: sy / sx / wob * wob, arm: 0.8, look: [1, 0] });
+  // the beak, at the mouth where the arms meet, in a yellow lens
+  const bk = u > cn ? easeOutBack((u - cn) / 0.35) : 0;
+  if (bk > 0) {
+    const bx = x + 4, by = oy + 70 * 0.62 * sy;
+    ctx.save(); ctx.globalAlpha *= clamp(bk);
+    circle(bx, by, 42 * bk, 'rgba(20,16,30,0.55)', C.yellow, 5);
+    ctx.restore();
+    beak(bx, by, 0.55 * bk);
   }
   // the wall with its hole, drawn over the octopus
   ctx.save();
@@ -626,14 +655,15 @@ S.squeeze = (u, sc, t) => {
   if (u > ha && u < l2 + 0.3) {
     ctx.save(); ctx.globalAlpha *= 1 - ease((u - l2) / 0.3);
     const k = easeOutBack((u - ha) / 0.35);
-    ctx.save(); ctx.translate(830, 600); ctx.scale(k, k); bone(0, 0, 0.9); ctx.restore();
-    if (u > ha + 0.3) cross(830, 600, easeOutBack((u - ha - 0.3) / 0.3) * 2.2);
+    ctx.save(); ctx.translate(830, 620); ctx.scale(k, k); bone(0, 0, 1.25); ctx.restore();
+    if (u > ha + 0.3) cross(830, 620, easeOutBack((u - ha - 0.3) / 0.3) * 1.7);
     ctx.restore();
   }
   if (u > ni) for (let i = 0; i < 8; i++) {
     const a = i * TAU / 8, r = 120 + 80 * easeOut((u - ni) / 0.6);
     sparkle(860 + Math.cos(a) * r * 0.8, HY + Math.sin(a) * r * 0.8, 0.5, clamp(1.5 - (u - ni) * 1.2));
   }
+  if (u > cn && u < po + 0.6) chip('CHONCH: SIRF YE SAKHT!', W / 2, 1140, u, cn + 0.15, { bg: C.yellow, fg: C.ink, size: 40, until: po + 0.3 });
   slam('HADDI? NAHI!', W / 2, 300, u, 0.05, { font: '400 130px Anton', until: l2 - 0.05 });
   slam('CHONCH JITNA CHHED', W / 2, 300, u, l2, { font: '400 108px Anton', fill: C.yellow, until: ni - 0.05 });
   if (u > ni) slam('POORA PAAR!', W / 2, 300, u, ni, { font: '400 150px Anton', fill: '#2EE67A' });

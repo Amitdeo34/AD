@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+@font-face{font-family:"PopXB";src:url("../engine/fonts/Poppins-ExtraBold.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000;}
+/* the giant Pacific octopus on black: its eye sits under the title, the sucker arms fill the bottom */
+#photo{position:absolute;left:-804px;top:345px;width:2800px;height:1826px;background:url("../assets/octopus/hook.jpg") 0 0/100% 100%;
+  filter:saturate(1.2) contrast(1.08);}
+#shadeTop{position:absolute;left:0;right:0;top:0;height:900px;
+  background:linear-gradient(180deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.45) 66%,rgba(0,0,0,0) 100%);}
+#shadeBot{position:absolute;left:0;right:0;bottom:0;height:700px;
+  background:linear-gradient(0deg,rgba(0,0,0,.75),rgba(0,0,0,0));}
+.brand{position:absolute;left:64px;top:70px;font-family:"PopBlack";font-size:34px;letter-spacing:3px;color:#fff;
+  border-left:8px solid #FFD60A;padding-left:16px;line-height:1.05;}
+.brand small{display:block;font-family:"PopXB";font-size:18px;letter-spacing:4px;color:#d6dde6;}
+.head{position:absolute;left:0;right:0;top:165px;text-align:center;font-family:"Anton";line-height:1.0;}
+.l{display:block;paint-order:stroke fill;-webkit-text-stroke:14px #000;text-shadow:0 10px 0 rgba(0,0,0,.5);}
+.l1{font-size:250px;color:#FFB199;letter-spacing:6px;}
+.l3{display:inline-block;font-size:92px;color:#fff;background:#E0201B;padding:6px 34px 14px;margin-top:16px;
+  -webkit-text-stroke:0;text-shadow:0 6px 0 rgba(0,0,0,.35);border-radius:14px;transform:rotate(-2deg);
+  box-shadow:0 10px 0 rgba(0,0,0,.45);}
+.pill{position:absolute;left:50%;transform:translateX(-50%);top:1700px;white-space:nowrap;
+  font-family:"PopBlack";font-size:50px;color:#111;background:#8FD3FF;border:6px solid #000;border-radius:80px;
+  padding:14px 38px 10px;box-shadow:0 10px 0 rgba(0,0,0,.55);}
+.pill b{color:#B3470F;}
+.tag{position:absolute;font-family:"PopBlack";font-size:44px;color:#111;background:#FFD60A;border:5px solid #000;border-radius:16px;
+  padding:4px 22px 0;box-shadow:0 7px 0 rgba(0,0,0,.5);white-space:nowrap;}
+.card{position:absolute;border-radius:40px;background:rgba(10,16,28,.62);border:4px solid rgba(255,255,255,.35);
+  box-shadow:0 18px 30px rgba(0,0,0,.5);}
+svg{position:absolute;overflow:visible;}
+</style></head>
+<body><div id="t">
+<div id="photo"></div>
+<div id="shadeTop"></div>
+<div id="shadeBot"></div>
+<!-- three hearts -->
+<div class="card" style="left:50px;top:1250px;width:520px;height:330px;"></div>
+<svg style="left:50px;top:1250px;" width="520" height="330" viewBox="0 0 520 330">
+  <defs>
+    <path id="h" d="M0 30 C -10 -10 -70 -10 -70 35 C -70 70 -20 95 0 120 C 20 95 70 70 70 35 C 70 -10 10 -10 0 30 Z"/>
+    <filter id="gl"><feGaussianBlur stdDeviation="7"/></filter>
+  </defs>
+  <g transform="translate(100 95)"><use href="#h" fill="#FF4D6D" filter="url(#gl)" opacity=".8"/><use href="#h" fill="#FF4D6D" stroke="#000" stroke-width="8"/></g>
+  <g transform="translate(260 70) scale(1.15)"><use href="#h" fill="#FF4D6D" filter="url(#gl)" opacity=".8"/><use href="#h" fill="#FF4D6D" stroke="#000" stroke-width="7"/></g>
+  <g transform="translate(420 95)"><use href="#h" fill="#FF4D6D" filter="url(#gl)" opacity=".8"/><use href="#h" fill="#FF4D6D" stroke="#000" stroke-width="8"/></g>
+</svg>
+<div class="tag" style="left:175px;top:1500px;">3 DIL!</div>
+<!-- the blue drop with a happy face -->
+<div class="card" style="left:610px;top:1110px;width:420px;height:470px;"></div>
+<svg style="left:610px;top:1110px;" width="420" height="470" viewBox="0 0 420 470">
+  <defs>
+    <radialGradient id="dg" cx=".38" cy=".55" r=".7"><stop offset="0" stop-color="#8FD3FF"/><stop offset=".55" stop-color="#2E9BFF"/><stop offset="1" stop-color="#0B4FB3"/></radialGradient>
+    <filter id="gb"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+  <path d="M210 40 C 260 120 330 190 330 270 C 330 340 276 390 210 390 C 144 390 90 340 90 270 C 90 190 160 120 210 40 Z" fill="#2E9BFF" filter="url(#gb)" opacity=".9"/>
+  <path d="M210 40 C 260 120 330 190 330 270 C 330 340 276 390 210 390 C 144 390 90 340 90 270 C 90 190 160 120 210 40 Z" fill="url(#dg)" stroke="#000" stroke-width="9"/>
+  <ellipse cx="150" cy="225" rx="18" ry="38" fill="#fff" opacity=".55" transform="rotate(20 150 225)"/>
+  <ellipse cx="178" cy="285" rx="13" ry="18" fill="#0B1A33"/><ellipse cx="242" cy="285" rx="13" ry="18" fill="#0B1A33"/>
+  <circle cx="183" cy="279" r="5" fill="#fff"/><circle cx="247" cy="279" r="5" fill="#fff"/>
+  <path d="M182 322 Q 210 348 238 322" fill="none" stroke="#0B1A33" stroke-width="9" stroke-linecap="round"/>
+</svg>
+<div class="tag" style="left:640px;top:1500px;background:#2E9BFF;color:#fff;">NEELA KHOON!</div>
+<div class="brand">MASTI LAB<small>SCIENCE EXPLAINED</small></div>
+<div class="head">
+  <span class="l l1">OCTOPUS</span>
+  <span class="l l3">3 DIL + NEELA KHOON!</span>
+</div>
+<div class="pill">Raaz: khoon mein <b>copper!</b></div>
+</div></body></html>

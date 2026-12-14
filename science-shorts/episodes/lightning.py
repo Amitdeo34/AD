@@ -76,10 +76,74 @@ HIGHLIGHT = {"bijli", "chamakti", "baadal", "garajta", "toofani", "barf", "tukde
 
 # photos from Wikimedia Commons: key -> (file title, licence, author). Only public domain, CC0 and CC BY.
 # (never use the key "hand": fetch_assets.py makes a thermal copy for that key)
-ASSETS = {}
+ASSETS = {
+    "hook": ("File:A great flash thunderstorm picture.jpg", "CC0", "FelixMittermeier (via Pixabay)"),
+    "cloud": ("File:Lightning in Dallas 2015.jpg", "Public domain",
+              "Mitchel Coombs, NOAA Weather in Focus Photo Contest 2015 (NOAA Photo Library con00033)"),
+    "bolt": ("File:Multiple cloud-to-cloud and cloud-to-ground lightning strokes - NOAA.jpg", "Public domain",
+             "NOAA Photo Library, OAR/ERL/National Severe Storms Laboratory (nssl0012)"),
+    "city": ("File:FEMA - 2714 - Photograph by NOAA News Photo.jpg", "Public domain", "NOAA News Photo (FEMA Photo Library)"),
+}
 
 AZURE_VOICE = "hi-IN-MadhurNeural"
 F5_VOICE = "m1"                       # the series narrator
-F5_SEEDS = {11: 23}                   # per-line seeds, chosen by speech-recognition checks (11: the series end line)
-F5_SPEEDS = {}
+F5_SEEDS = {1: 23, 3: 23, 6: 23, 7: 23, 8: 7, 9: 23, 10: 23, 11: 23}   # per-line seeds, chosen by speech-recognition checks (11: the series end line)
+F5_SPEEDS = {1: 0.9, 8: 0.9, 9: 0.9}    # 1 dropped the "t" of udti, 8 merged "dikhe toh second", 9 lost "yaad rakhna" at 1.05
 HOLD = {}                             # extra seconds after a scene's last line
+
+
+def kwl(tl, scene, li, word, which=0):
+    """Absolute time of a caption word in the scene's li-th line (kw only reads a scene's first line)."""
+    l = tl["lines"][tl["scenes"][scene]["line"] + li]
+    n = 0
+    for w in l["words"]:
+        if "".join(c for c in w["w"].lower() if c.isalnum()).startswith(word):
+            if n == which:
+                return w["s"]
+            n += 1
+    return l["s"]
+
+
+def music_hits(tl, kw):
+    """Times for a riser + sub boom in the music: the big reveals."""
+    return [kw(tl, "spark", "zabardast") + 0.15, kw(tl, "boom", "garaj")]
+
+
+def sfx(put, tl, kw, M):
+    put(M.boom(0.35), 0.3)                                           # title slam
+    put(M.whoosh(0.2), kw(tl, "hook", "baadal") - 0.1, pan=-0.3)
+    put(M.boom(0.25), kw(tl, "hook", "garajta"))                     # a soft rumble, not a crack
+    put(M.whoosh(0.2), kw(tl, "hook", "chalo") - 0.1)                # zoom in
+    put(M.scan(0.8, 0.08), kw(tl, "cloud", "barf") - 0.2)            # the lens opens
+    put(M.pop(), kw(tl, "cloud", "boondein"), pan=0.4)
+    put(M.whoosh(0.16), kw(tl, "cloud", "upar") - 0.1, pan=-0.3)
+    put(M.pop(), kw(tl, "charge", "takkar"), pan=-0.3)
+    put(M.pop(), kw(tl, "charge", "takkar") + 0.25, pan=0.3)
+    put(M.pop(), kw(tl, "charge", "ragad"), pan=-0.2)
+    put(M.scan(1.0, 0.08), kw(tl, "charge", "electric") - 0.1)       # the charges gather
+    put(M.ding(0.12), kw(tl, "charge", "charge"))
+    put(M.scan(0.9, 0.08), kw(tl, "spark", "bahut"))                 # the meter fills
+    put(M.boom(0.3), kw(tl, "spark", "zabardast") + 0.15)            # the strike
+    put(M.ding(0.14), kw(tl, "spark", "yahi"))
+    put(M.click(), kw(tl, "sweater", "chat"), pan=-0.4)
+    put(M.click(), kw(tl, "sweater", "chat") + 0.25, pan=0.4)
+    put(M.pop(), kw(tl, "sweater", "nanha"), pan=0.4)
+    put(M.whoosh(0.18), kw(tl, "sweater", "bijli") - 0.1)
+    put(M.ding(0.14), kw(tl, "sweater", "bhai"))
+    put(M.pop(), kw(tl, "hot", "suraj"), pan=0.4)
+    for i in range(5):                                               # five little suns pop in
+        put(M.pop(0.1), kw(tl, "hot", "paanch") + 0.12 * i, pan=-0.4 + 0.2 * i)
+    put(M.ding(0.14), kw(tl, "hot", "garam"))
+    put(M.whoosh(0.2), kw(tl, "boom", "phailti") - 0.1)              # the air pushes out
+    put(M.boom(0.3), kw(tl, "boom", "aawaz"))
+    put(M.ding(0.12), kw(tl, "race", "chamak") + 0.05, pan=0.4)       # the light arrives at once
+    put(M.boom(0.18), kw(tl, "race", "garaj") + 0.2, pan=0.4)        # the sound arrives later
+    put(M.scan(1.0, 0.08), kw(tl, "race", "laakhon") - 0.1)
+    put(M.ding(0.1), kw(tl, "count", "chamak"))
+    for i in range(3):                                               # one, two, three
+        put(M.click(), kw(tl, "count", "gino") + 0.15 + 0.5 * i)
+    put(M.ding(0.14), kw(tl, "count", "kilometre"))
+    put(M.ding(0.14), kw(tl, "safe", "ghar"))
+    put(M.click(), kwl(tl, "safe", 1, "ped") + 0.25, pan=-0.4)
+    put(M.click(), kwl(tl, "safe", 1, "paani") + 0.25, pan=0.4)
+    put(M.click(), kw(tl, "cta", "subscribe") + 0.55)

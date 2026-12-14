@@ -28,8 +28,8 @@ and in the description. A YouTube description must not contain `<` or `>` (write
 | solar | Long | Hamare Solar System ki sair | 2026-12-15 18:00 IST |
 | gecko | Short | Chhipkali deewar par ulti kaise chalti hai? | 2026-12-15 19:00 IST |
 | water_cycle | Long | Paani ka safar: baadal se nal tak | 2026-12-16 18:00 IST |
-| lightning | Short | Bijli kaise chamakti hai? (building) | 2026-12-16 17:00 IST |
-| octopus | Short | Octopus ke 3 dil aur neela khoon (building) | 2026-12-16 19:00 IST |
+| lightning | Short | Bijli kaise chamakti hai? | 2026-12-16 17:00 IST |
+| octopus | Short | Octopus ke 3 dil aur neela khoon | 2026-12-16 19:00 IST |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).

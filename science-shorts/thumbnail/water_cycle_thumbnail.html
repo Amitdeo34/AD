@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- YouTube thumbnail (1280x720) for the long video "Paani ka safar: baadal se nal tak".
+     node render_thumbnail.cjs water_cycle_thumbnail.html out.png 1280 720
+     Sky-and-sea photo behind, a cartoon water drop (SVG) going round the water cycle, a Knight dinosaur painting. -->
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+@font-face{font-family:"PopXB";src:url("../engine/fonts/Poppins-ExtraBold.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1280px;height:720px;overflow:hidden;background:#0b3d6b;}
+#bg{position:absolute;inset:0;background:url("../assets/water_cycle/ocean.jpg") 50% 60%/cover;filter:saturate(1.25) contrast(1.05);}
+#shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,14,34,.82) 0%,rgba(3,14,34,.55) 42%,rgba(3,14,34,0) 70%);}
+#glow{position:absolute;left:760px;top:60px;width:560px;height:560px;border-radius:50%;
+  background:radial-gradient(circle,rgba(120,220,255,.55) 0%,rgba(60,170,255,.22) 45%,transparent 70%);}
+#drop{position:absolute;left:820px;top:96px;width:400px;height:470px;}
+#dino{position:absolute;left:52px;top:468px;width:380px;height:206px;border:6px solid #000;border-radius:22px;
+  background:url("../assets/water_cycle/dino.jpg") 62% 50%/auto 100%;box-shadow:0 8px 0 rgba(0,0,0,.5);transform:rotate(-2deg);}
+.brand{position:absolute;right:34px;bottom:22px;font-family:"PopBlack";font-size:28px;letter-spacing:3px;color:#fff;
+  border-left:7px solid #FFD60A;padding-left:14px;line-height:1.05;text-shadow:0 3px 6px rgba(0,0,0,.6);}
+.brand small{display:block;font-family:"PopXB";font-size:14px;letter-spacing:4px;color:#e3ecff;}
+.head{position:absolute;left:46px;top:20px;font-family:"Anton";line-height:.98;}
+.l{display:block;paint-order:stroke fill;-webkit-text-stroke:12px #000;text-shadow:0 8px 0 rgba(0,0,0,.5);}
+.l1{font-size:112px;color:#fff;}
+.l2{font-size:178px;color:#FFD60A;margin-top:-4px;}
+.pill{position:absolute;left:52px;top:356px;white-space:nowrap;font-family:"PopBlack";font-size:40px;color:#fff;
+  background:#E0201B;border:5px solid #000;border-radius:16px;padding:8px 26px 4px;transform:rotate(-2deg);
+  box-shadow:0 8px 0 rgba(0,0,0,.5);}
+.bubble{position:absolute;left:470px;top:592px;white-space:nowrap;font-family:"PopBlack";font-size:32px;color:#111;
+  background:#fff;border:5px solid #000;border-radius:40px;padding:8px 24px 4px;box-shadow:0 7px 0 rgba(0,0,0,.5);}
+.bubble b{color:#0A84D6;}
+.bubble:after{content:"";position:absolute;left:-30px;top:22px;border:14px solid transparent;border-right:22px solid #000;}
+</style></head>
+<body><div id="t">
+<div id="bg"></div>
+<div id="shade"></div>
+<div id="glow"></div>
+<svg id="drop" viewBox="0 0 400 470">
+  <defs>
+    <linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FE3FF"/><stop offset="1" stop-color="#1C8CF0"/></linearGradient>
+  </defs>
+  <!-- round arrow: the water cycle -->
+  <g fill="none" stroke="#FFD60A" stroke-width="22" stroke-linecap="round">
+    <path d="M 52 300 A 170 170 0 0 1 200 92" />
+    <path d="M 348 220 A 170 170 0 0 1 200 432" />
+  </g>
+  <polygon points="200,58 238,100 186,126" fill="#FFD60A" stroke="#000" stroke-width="0"/>
+  <polygon points="200,466 162,424 214,398" fill="#FFD60A"/>
+  <!-- the drop -->
+  <path d="M200 96 C 232 156, 300 220, 300 292 A 100 100 0 0 1 100 292 C 100 220, 168 156, 200 96 Z"
+        fill="url(#dg)" stroke="#000" stroke-width="10" stroke-linejoin="round"/>
+  <ellipse cx="160" cy="250" rx="16" ry="30" fill="#fff" opacity=".65" transform="rotate(20 160 250)"/>
+  <!-- face -->
+  <circle cx="168" cy="300" r="15" fill="#111"/><circle cx="232" cy="300" r="15" fill="#111"/>
+  <circle cx="173" cy="294" r="5" fill="#fff"/><circle cx="237" cy="294" r="5" fill="#fff"/>
+  <path d="M170 336 Q 200 364 230 336" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="146" cy="330" r="11" fill="#FF8FA3" opacity=".8"/><circle cx="254" cy="330" r="11" fill="#FF8FA3" opacity=".8"/>
+</svg>
+<div class="head">
+  <span class="l l1">PAANI KA</span>
+  <span class="l l2">SAFAR!</span>
+</div>
+<div class="pill">BAADAL SE NAL TAK</div>
+<div id="dino"></div>
+<div class="bubble">Ye <b>paani</b> dinosaur ne bhi piya?!</div>
+<div class="brand">MASTI LAB<small>SCIENCE EXPLAINED</small></div>
+</div></body></html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+@font-face{font-family:"PopXB";src:url("../engine/fonts/Poppins-ExtraBold.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0a2a55;}
+/* the blue sky over the corn field fills the frame */
+#photo{position:absolute;left:-880px;top:0;width:2560px;height:1920px;background:url("../assets/blue_sky/hook.jpg") 0 0/100% 100%;
+  filter:saturate(1.35) contrast(1.06);}
+#shadeTop{position:absolute;left:0;right:0;top:0;height:900px;
+  background:linear-gradient(180deg,rgba(0,10,30,.78) 0%,rgba(0,10,30,.45) 60%,rgba(0,0,0,0) 100%);}
+#shadeBot{position:absolute;left:0;right:0;bottom:0;height:560px;
+  background:linear-gradient(0deg,rgba(0,0,0,.65),rgba(0,0,0,0));}
+.brand{position:absolute;left:64px;top:70px;font-family:"PopBlack";font-size:34px;letter-spacing:3px;color:#fff;
+  border-left:8px solid #FFD60A;padding-left:16px;line-height:1.05;}
+.brand small{display:block;font-family:"PopXB";font-size:18px;letter-spacing:4px;color:#d6dde6;}
+.head{position:absolute;left:0;right:0;top:160px;text-align:center;font-family:"Anton";line-height:1.0;}
+.l{display:block;paint-order:stroke fill;-webkit-text-stroke:14px #000;text-shadow:0 10px 0 rgba(0,0,0,.5);}
+.l1{font-size:160px;color:#fff;}
+.l2{font-size:290px;color:#7FD8FF;margin-top:-6px;}
+.l3{display:inline-block;font-size:104px;color:#fff;background:#E0201B;padding:6px 34px 14px;margin-top:14px;
+  -webkit-text-stroke:0;text-shadow:0 6px 0 rgba(0,0,0,.35);border-radius:14px;transform:rotate(-2deg);
+  box-shadow:0 10px 0 rgba(0,0,0,.45);}
+/* the prism splitting white light into colours, in a ring */
+.bubble{position:absolute;left:600px;top:1010px;width:420px;height:420px;border-radius:50%;overflow:hidden;
+  border:12px solid #FFD60A;box-shadow:0 0 0 6px rgba(0,0,0,.55),0 18px 30px rgba(0,0,0,.5);background:#000;}
+.bubble div{position:absolute;left:-300px;top:-120px;width:780px;height:780px;background:url("../assets/blue_sky/prism.jpg") 0 0/100% 100%;
+  filter:saturate(1.6) contrast(1.15) brightness(1.15);}
+.tag{position:absolute;font-family:"PopBlack";font-size:44px;color:#111;background:#FFD60A;border:5px solid #000;border-radius:16px;
+  padding:4px 22px 0;box-shadow:0 7px 0 rgba(0,0,0,.5);white-space:nowrap;}
+.arrow{position:absolute;left:330px;top:1160px;width:250px;height:150px;}
+.pill{position:absolute;left:50%;transform:translateX(-50%);top:1580px;white-space:nowrap;
+  font-family:"PopBlack";font-size:52px;color:#111;background:#FFD60A;border:6px solid #000;border-radius:80px;
+  padding:14px 42px 10px;box-shadow:0 10px 0 rgba(0,0,0,.55);}
+.pill b{color:#1565C0;}
+</style></head>
+<body><div id="t">
+<div id="photo"></div>
+<div id="shadeTop"></div>
+<div id="shadeBot"></div>
+<div class="bubble"><div></div></div>
+<div class="tag" style="left:90px;top:1110px">ASLI RAAZ!</div>
+<svg class="arrow" viewBox="0 0 250 150"><path d="M15 25 Q 120 150 220 80" fill="none" stroke="#000" stroke-width="22" stroke-linecap="round"/>
+  <path d="M15 25 Q 120 150 220 80" fill="none" stroke="#FFD60A" stroke-width="12" stroke-linecap="round"/>
+  <path d="M192 46 L 238 70 L 210 112 Z" fill="#FFD60A" stroke="#000" stroke-width="6" stroke-linejoin="round"/></svg>
+<div class="brand">MASTI LAB<small>SCIENCE EXPLAINED</small></div>
+<div class="head">
+  <span class="l l1">AASMAAN</span>
+  <span class="l l2">NEELA</span>
+  <span class="l l3">KYUN HOTA HAI?</span>
+</div>
+<div class="pill">🌈 Dhoop mein chhupe <b>SAARE RANG!</b></div>
+</div></body></html>

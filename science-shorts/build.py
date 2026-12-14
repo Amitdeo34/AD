@@ -12,6 +12,9 @@ Voice: --voice azure  (Azure Speech, key injected by the network proxy)
 Run:  python3 build.py mosquito                    full video -> out/mosquito/
       python3 build.py mosquito --preview 1,5,9    stills -> build/mosquito/preview/
       REBUILD=1 python3 build.py mosquito          re-render the frames even if cached
+
+Long videos: an episode with FORMAT = "long" is a 16:9 1920x1080, 30 fps explainer built from data-driven
+scene templates (longform.py, engine/long.js); everything else here works the same way.
 """
 import hashlib
 import importlib
@@ -30,12 +33,15 @@ import music as M
 ARGS = sys.argv[1:]
 SLUG = next((a for a in ARGS if not a.startswith("-") and not a[0].isdigit()), "mosquito")
 EP = importlib.import_module(f"episodes.{SLUG}")
+LONG = getattr(EP, "FORMAT", "short") == "long"      # 16:9 long video: see longform.py
+if LONG:
+    import longform as LF
 HERE = os.path.dirname(os.path.abspath(__file__))
 BUILD = os.path.join(HERE, "build", SLUG)
 OUT = os.path.join(HERE, "out", SLUG)
 ASSETS = os.path.join(HERE, "assets", SLUG)
 SR = M.SR
-FPS = 60
+FPS = getattr(EP, "FPS", LF.FPS) if LONG else 60
 WORKERS = 4
 
 LEAD = 0.15         # the hook starts almost at once
@@ -43,6 +49,9 @@ GAP = 0.14          # between lines of one scene
 SCENE_GAP = 0.22    # before the first line of a new scene
 CUT_BEFORE = 0.12   # the picture cuts this long before the new scene's first line
 TAIL = 1.9          # end card after the last line
+if LONG:            # long videos breathe a little more (an episode may override each of these)
+    LEAD, GAP, SCENE_GAP, CUT_BEFORE, TAIL = (getattr(EP, k, LF.TIMING[k])
+                                              for k in ("LEAD", "GAP", "SCENE_GAP", "CUT_BEFORE", "TAIL"))
 
 AZURE_HOST = "centralindia.tts.speech.microsoft.com"
 AZURE_VOICE = getattr(EP, "AZURE_VOICE", "hi-IN-MadhurNeural")
@@ -164,6 +173,7 @@ def word_times(a, words, t0):
 def timeline(voices):
     lines, scenes, order = [], {}, []
     t, prev = LEAD, None
+    pauses = getattr(EP, "PAUSE", {}) if LONG else {}     # long videos: extra silence after a line
     for i, (scene, cap, _) in enumerate(EP.LINES):
         a = voices[i]
         if i and scene != prev:
@@ -177,6 +187,8 @@ def timeline(voices):
         lines.append({"s": round(t, 3), "e": round(t + d, 3), "cap": cap, "scene": scene,
                       "words": word_times(a, cap.split(), t)})
         t += d
+        if i in pauses:
+            t += pauses[i]
         last_of_scene = i + 1 == len(EP.LINES) or EP.LINES[i + 1][0] != scene
         if last_of_scene:
             t += getattr(EP, "HOLD", {}).get(scene, 0.0)     # let a scene's graphic stay a moment longer
@@ -189,6 +201,8 @@ def timeline(voices):
     tl = {"slug": SLUG, "fps": FPS, "total": round(total, 3), "frames": int(round(total * FPS)),
           "channel": EP.CHANNEL, "highlight": sorted(EP.HIGHLIGHT), "assets": assets,
           "lines": lines, "scenes": scenes, "order": order}
+    if LONG:
+        LF.extend(tl, EP)     # size, scene specs with cues in seconds, chapters
     path = os.path.join(BUILD, "timeline.json")
     with open(path, "w", encoding="utf-8") as f:
         json.dump(tl, f, ensure_ascii=False)
@@ -238,9 +252,10 @@ def build_audio(voices, tl):
         m = min(len(a), n - i)
         voice[i:i + m] += a[:m, None]
 
-    hits = getattr(EP, "music_hits", lambda tl, kw: [])(tl, kw)
+    KW = LF.kw if LONG else kw
+    hits = getattr(EP, "music_hits", lambda tl, kw: [])(tl, KW)
     mus = np.zeros((n, 2))
-    m = M.music(total, hits)
+    m = LF.music(total, tl, hits) if LONG else M.music(total, hits)
     mus[: len(m)] = m
 
     hop = SR // 100
@@ -251,9 +266,11 @@ def build_audio(voices, tl):
 
     fx = np.zeros((n, 2))
     for s in tl["order"][1:]:
-        M.put(fx, M.whoosh(), tl["scenes"][s]["t0"] - 0.35, pan=0.2)
+        M.put(fx, M.whoosh(), tl["scenes"][s]["t0"] - 0.35, pan=0.2, gain=LF.CUT_WHOOSH if LONG else 1.0)
+    if LONG:
+        LF.sfx(lambda sig, t, pan=0.0, gain=1.0: M.put(fx, sig, t, pan, gain), tl)
     if hasattr(EP, "sfx"):
-        EP.sfx(lambda sig, t, pan=0.0, gain=1.0: M.put(fx, sig, t, pan, gain), tl, kw, M)
+        EP.sfx(lambda sig, t, pan=0.0, gain=1.0: M.put(fx, sig, t, pan, gain), tl, KW, M)
 
     mix = voice * 1.0 + mus * gain * 0.55 + fx
     mix /= max(1.0, np.abs(mix).max() / 0.95)
@@ -296,12 +313,14 @@ def main():
              "--times", ARGS[ARGS.index("--preview") + 1]])
         return
     write_srt(tl)
+    if LONG:
+        print("chapters ->", LF.write_chapters(tl, OUT))
     raw = render_video(tl_path, tl["frames"])
     mix = build_audio(voices, tl)
     final = os.path.join(OUT, EP.OUT_NAME)
     run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-i", mix,
          "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000",
-         "-c:v", "libx264", "-preset", "slow", "-crf", "22", "-pix_fmt", "yuv420p",   # grain makes crf 17 huge
+         "-c:v", "libx264", *(LF.ENCODE if LONG else ["-preset", "slow", "-crf", "22"]), "-pix_fmt", "yuv420p",   # grain makes crf 17 huge
          "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
          "-t", f"{tl['total']:.3f}", final])
     print("done", final)

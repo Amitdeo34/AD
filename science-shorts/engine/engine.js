@@ -2,10 +2,12 @@
 /* Science Shorts engine: a vertical 1080x1920 frame drawn by render(t).
    Real photos with slow camera moves and colour grading, film grain, HUD labels,
    big word-by-word captions and punchy cuts. Deterministic: same t, same frame.
-   The Short's own scenes live in episodes/<slug>.js (S[scene] = (u, sc, t) => ...). */
-const W = 1080, H = 1920, TAU = Math.PI * 2;
+   The Short's own scenes live in episodes/<slug>.js (S[scene] = (u, sc, t) => ...).
+   Long videos (16:9, index.html?fmt=long) use the same helpers with a 1920x1080 canvas;
+   engine/long.js adds their frame layout and scene templates. */
 const cv = document.getElementById('c');
 const ctx = cv.getContext('2d');
+const W = cv.width, H = cv.height, TAU = Math.PI * 2;   // set by index.html: 1080x1920, or 1920x1080 in long mode
 let TL = null;
 const IMG = {};
 const S = {};

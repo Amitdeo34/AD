@@ -14,10 +14,16 @@ canvas { display: block; }
 </head>
 <body>
 <canvas id="c" width="1080" height="1920"></canvas>
+<script>
+  // index.html?ep=<slug>&fmt=long : a 16:9 long video (1920x1080); engine/long.js adds its layout and templates
+  window.FMT = new URLSearchParams(location.search).get('fmt') === 'long' ? 'long' : 'short';
+  if (window.FMT === 'long') { document.getElementById('c').width = 1920; document.getElementById('c').height = 1080; }
+</script>
 <script src="engine.js"></script>
 <script>
   // index.html?ep=mosquito loads episodes/mosquito.js (scene drawing for that Short)
   const epName = (new URLSearchParams(location.search).get('ep') || 'mosquito').replace(/[^a-z0-9_]/g, '');
+  if (window.FMT === 'long') document.write('<script src="long.js"><\/script>');
   document.write('<script src="../episodes/' + epName + '.js"><\/script>');
 </script>
 </body>

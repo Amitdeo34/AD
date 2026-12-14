@@ -351,18 +351,20 @@ S.hook = (u, sc, t) => {
 S.beetle = (u, sc, t) => {
   const be = kw('beetle', 'beetle') - 0.1, lb = kw('beetle', 'ladybug') - 0.1, ta = kw('beetle', 'tarah');
   photo('macro', 0.5, 0.5, 1.3, undefined, { filter: 'blur(28px) brightness(0.5) saturate(1.1)' });
-  const v = photo('macro', MACRO.cx, MACRO.cy, lerp(MACRO.z, MACRO.z * 1.06, ease(u / dur(sc))), [0, 470, W, 860], { filter: 'saturate(1.1) contrast(1.05)' });
+  photo('macro', MACRO.cx, MACRO.cy, lerp(MACRO.z, MACRO.z * 1.06, ease(u / dur(sc))), [0, 470, W, 860], { filter: 'saturate(1.1) contrast(1.05)' });
   // soft edges of the band
   let e = ctx.createLinearGradient(0, 470, 0, 560); e.addColorStop(0, 'rgba(10,20,8,1)'); e.addColorStop(1, 'rgba(10,20,8,0)');
   ctx.fillStyle = e; ctx.fillRect(0, 470, W, 90);
+  e = ctx.createLinearGradient(0, 380, 0, 470); e.addColorStop(0, 'rgba(10,20,8,0)'); e.addColorStop(1, 'rgba(10,20,8,1)');
+  ctx.fillStyle = e; ctx.fillRect(0, 380, W, 90);
   e = ctx.createLinearGradient(0, 1240, 0, 1330); e.addColorStop(0, 'rgba(10,20,8,0)'); e.addColorStop(1, 'rgba(10,20,8,1)');
   ctx.fillStyle = e; ctx.fillRect(0, 1240, W, 92);
+  e = ctx.createLinearGradient(0, 1330, 0, 1480); e.addColorStop(0, 'rgba(10,20,8,1)'); e.addColorStop(1, 'rgba(10,20,8,0)');
+  ctx.fillStyle = e; ctx.fillRect(0, 1328, W, 152);
   grade(0.9);
   scrim(0, 520, 0.7);
   hudTag('PEHLE YE JAANO', 70, 300, u, 0.1, { col: LIME, until: be });
   if (u > be) {
-    const [x0, y0] = v.pt(MACRO.box[0], MACRO.box[1]), [x1, y1] = v.pt(MACRO.box[2], MACRO.box[3]);
-    brackets(x0, y0, x1 - x0, y1 - y0, clamp((u - be) * 4), C.yellow, 60, 7);
     slam('BEETLE!', lerp(W / 2, 330, ease((u - lb) / 0.4)), 330, u, be, { font: '400 190px Anton', fill: C.yellow, ls: '3px' });
   }
   if (u > lb) {
@@ -464,7 +466,7 @@ S.cold = (u, sc, t) => {
   if (heat > 0.05) heatWaves(215, 480, u, heat);
   thermo(420, 820, 330, lerp(0.1, 0.95, heat), heat > 0.5 ? '#FF4A2E' : '#FF9A3C');
   ctx.restore();
-  if (u > ga) chip('GARAM!', 290, 1000, u, ga + 0.4, { bg: '#FF4A2E', fg: '#fff', size: 56 });
+  if (u > ga && u < th + 0.3) chip('GARAM!', 290, 1000, u, ga + 0.4, { bg: '#FF4A2E', fg: '#fff', size: 56, until: th });
   // the firefly stays cool
   if (u > ju) {
     const k = easeOutBack((u - ju) / 0.4);
@@ -532,8 +534,8 @@ S.code = (u, sc, t) => {
       for (let i = 0; i < 3; i++) { const v = flashOn(CODES[1], (u - ba) * 1.2 + i * 0.12); circle(-70 + i * 70, 0, 22, v > 0.5 ? '#9BE000' : '#C9CFD8'); }
       ctx.restore();
     }
-    slam('BAAT KARNE KA', W / 2, 260, u, 0.1, { font: '400 100px Anton' });
-    slam('TARIKA!', W / 2, 390, u, 0.35, { font: '400 130px Anton', fill: LIME });
+    slam('BAAT KARNE KA', W / 2, 300, u, 0.1, { font: '400 100px Anton' });
+    slam('TARIKA!', W / 2, 425, u, 0.35, { font: '400 130px Anton', fill: LIME });
     ctx.restore();
   }
   if (u > ha) {

@@ -97,6 +97,9 @@ const LK = (() => {
   // ---------------------------------------------------------------- objects on black (planets, the Sun...)
   // The photo's black background made transparent, cropped to the bright object, at most 1100 px.
   // round: the object is a disc (a planet): everything inside the disc stays opaque, dark side included.
+  // SOLID[key] = [cx, cy, rx, ry] (photo fractions): an ellipse kept opaque in a non-round object (Saturn's
+  // body inside its rings), set by the episode script.
+  const SOLID = {};
   function cut(key, round = true) {
     const id = 'cut|' + key + '|' + round;
     if (CACHE[id]) return CACHE[id];
@@ -123,10 +126,15 @@ const LK = (() => {
     g.drawImage(im, bx, by, bw, bh, 0, 0, w, h);
     const d = g.getImageData(0, 0, w, h), p = d.data;
     const ccx = (cx0 + cw / 2 - bx) * k, ccy = (cy0 + chh / 2 - by) * k, R = (cw + chh) / 4 * k;
+    const so = !round && SOLID[key], sol = so && [(so[0] * im.width - bx) * k, (so[1] * im.height - by) * k, so[2] * im.width * k, so[3] * im.height * k];
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       const i = (y * w + x) * 4, mx = Math.max(p[i], p[i + 1], p[i + 2]);
       let a = clamp((mx - 14) / 46);
-      if (round) a = Math.max(a, clamp(R - Math.hypot(x + 0.5 - ccx, y + 0.5 - ccy) + 0.5));
+      if (round) {   // opaque disc; nothing far outside it (captions printed in a photo's corner)
+        const dd = Math.hypot(x + 0.5 - ccx, y + 0.5 - ccy);
+        a = Math.min(Math.max(a, clamp(R - dd + 0.5)), clamp((R * 1.06 - dd) / 3));
+      }
+      if (sol) a = Math.max(a, clamp((1 - Math.hypot((x + 0.5 - sol[0]) / sol[2], (y + 0.5 - sol[1]) / sol[3])) * Math.min(sol[2], sol[3]) + 0.5));
       p[i + 3] = Math.round(a * 255);
     }
     g.putImageData(d, 0, 0);
@@ -304,7 +312,7 @@ const LK = (() => {
     }
     return TL.lines[sc.line].s - sc.t0;
   }
-  return { CAP_Y, dur, spec, num, pop, fin, fout, rgba, mk, viewOf, drawSrc, soft, backdrop, camera, disc, framed, cut, cutDraw, glow,
+  return { CAP_Y, SOLID, dur, spec, num, pop, fin, fout, rgba, mk, viewOf, drawSrc, soft, backdrop, camera, disc, framed, cut, cutDraw, glow,
            space, wrap, fit, slam, panel, lower, tickMark, crossMark, fmtNum, rays, flask, hand, bgFor, cue };
 })();
 
@@ -352,20 +360,20 @@ TPL.title = (u, sc, p, t) => {
 };
 
 /* photo with a slow camera move + HUD. p: photo, cam, filter, grade (0..1.2), fit 'space' (a cut-out object on
-   stars: obj_x, size, orbit {at, label, col}: a spacecraft circling it), label {text, sub, at, until, col},
-   headline {text, at, until, col},
+   stars: obj_x, obj_y, size, orbit {at, label, col}: a spacecraft circling it), label {text, sub, at, until, col},
+   (label may be a list: one after another, each with its own at/until), headline {text, at, until, col},
    tags [{text, x, y (0..1 photo coords), at, until, dx, dy, col}] */
 TPL.photo = (u, sc, p, t) => {
   const d = LK.dur(sc);
   let pt = null;
   if (p.fit === 'space') {
     LK.space(t, { tint: p.tint });
-    const k = easeOut(u / 1.0), size = (p.size || 760) * lerp(0.92, 1.06, ease(u / d)), ox = p.obj_x || W / 2;
-    LK.glow(ox, 470, size * 0.75, p.glow || '#7FB3FF', 0.3 * k);
+    const k = easeOut(u / 1.0), size = (p.size || 760) * lerp(0.92, 1.06, ease(u / d)), ox = p.obj_x || W / 2, oy = p.obj_y || 470;
+    LK.glow(ox, oy, size * 0.75, p.glow || '#7FB3FF', 0.3 * k);
     const ob = p.orbit, oa = ob ? LK.num(ob.at, 0.5) : 1e9;
-    if (u > oa) orbiter(ox, 470, size, u - oa, false, ob);
-    const o = LK.cutDraw(p.photo, ox, 470, size, { round: p.round, alpha: k });
-    if (u > oa) orbiter(ox, 470, size, u - oa, true, ob);
+    if (u > oa) orbiter(ox, oy, size, u - oa, false, ob);
+    const o = LK.cutDraw(p.photo, ox, oy, size, { round: p.round, alpha: k });
+    if (u > oa) orbiter(ox, oy, size, u - oa, true, ob);
     pt = o && o.pt;
   } else {
     const v = LK.camera(p.photo, u, d, p.cam, undefined, { filter: p.filter || 'saturate(1.08) contrast(1.05)' });
@@ -387,7 +395,7 @@ TPL.photo = (u, sc, p, t) => {
     chip(tg.text, x1, y1, u, a + 0.2, { bg: tg.col || C.yellow, fg: C.ink, size: tg.size || 40 });
     ctx.restore();
   }
-  if (p.label) LK.lower(p.label.text, p.label.sub, u, LK.num(p.label.at, 0.4), { col: p.label.col, until: p.label.until });
+  for (const lb of [].concat(p.label || [])) LK.lower(lb.text, lb.sub, u, LK.num(lb.at, 0.4), { col: lb.col, until: lb.until });
 };
 
 // a spacecraft circling an object on a tilted orbit (back half drawn before the object, front half after)
@@ -566,7 +574,7 @@ TPL.compare = (u, sc, p, t) => {
   }
 };
 
-/* bullet list. p: title, items [{text, at, col, obj (cut-out icon)}], numbered (default true), obj (big cut-out on
+/* bullet list. p: title, items [{text, at, col, obj (cut-out icon), obj_size}], numbered (default true), obj (big cut-out on
    the right), obj_size, photo/bg_photo, col */
 TPL.list = (u, sc, p, t) => {
   const d = LK.dur(sc), col = p.col || C.yellow;
@@ -591,7 +599,7 @@ TPL.list = (u, sc, p, t) => {
     if (p.numbered !== false) { circle(170, y, 34, c); text(String(i + 1), 170, y + 3, { font: '400 46px Anton', fill: C.ink }); }
     else circle(170, y, 16, c);
     let tx = 230;
-    if (it.obj) { LK.cutDraw(it.obj, tx + 34, y, 72, { round: it.round !== false }); tx += 90; }
+    if (it.obj) { LK.cutDraw(it.obj, tx + 34, y, it.obj_size || 72, { round: it.round !== false }); tx += 90; }
     text(it.text, tx, y + 2, { font: LK.fit(it.text, '800 Poppins', 46, tw - (tx - 110) - 30, '0px', 26), align: 'left', fill: '#fff' });
     ctx.restore();
   });
@@ -652,7 +660,7 @@ TPL.chapter = (u, sc, p, t) => {
   ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(-200 + 1500 * k, 1080); ctx.lineTo(-180 + 1500 * k, 1080); ctx.lineTo(120 + 1500 * k, 0); ctx.lineTo(100 + 1500 * k, 0); ctx.closePath(); ctx.fill();
   ctx.restore();
   if (p.photo) {
-    const q = easeOut((u - 0.15) / 0.9), x = 1450 + (1 - q) * 300, y = 470 + Math.sin(t * 0.8) * 8;
+    const q = easeOut((u - 0.15) / 0.9), x = 1500 + (1 - q) * 300, y = 470 + Math.sin(t * 0.8) * 8;
     if (p.obj_fit === 'photo') LK.disc(p.photo, x, y, 260 * (0.8 + 0.2 * q), p.cx ?? 0.5, p.cy ?? 0.5, p.z ?? 1.1, { ring: col, lw: 8 });
     else { LK.glow(x, y, 430, col, 0.3 * q); LK.cutDraw(p.photo, x, y, (p.size || 560) * (0.8 + 0.2 * q + 0.05 * ease(u / d)), { round: p.round !== false, alpha: clamp(u / 0.3) }); }
   }
@@ -664,10 +672,12 @@ TPL.chapter = (u, sc, p, t) => {
     ctx.restore();
   }
   const tx = p.num !== undefined ? 440 : 140;
+  // title and sub stop short of the object on the right
+  const tw = p.photo ? Math.min(880, 1500 - (p.obj_fit === 'photo' ? 260 : (p.size || 560) * 0.53) - 60 - tx) : 880;
   text('CHAPTER' + (p.num !== undefined ? ' ' + p.num : ''), tx + 4, 345, { font: '800 34px Poppins', align: 'left', ls: '8px', fill: col, alpha: LK.fin(u, 0.35) });
-  LK.slam(p.title || '', tx, 455, u, 0.45, { font: LK.fit(p.title || '', '400 Anton', 136, 880, '2px'), align: 'left', ls: '2px', fill: '#fff' });
+  LK.slam(p.title || '', tx, 455, u, 0.45, { font: LK.fit(p.title || '', '400 Anton', 136, tw, '2px'), align: 'left', ls: '2px', fill: '#fff' });
   if (p.sub) {
-    const sl = LK.wrap(p.sub, '600 38px Poppins', 860, '1px');
+    const sl = LK.wrap(p.sub, '600 38px Poppins', tw, '1px');
     sl.forEach((s, i) => text(s, tx + 4, 560 + i * 50, { font: '600 38px Poppins', align: 'left', ls: '1px', fill: 'rgba(255,255,255,0.88)', alpha: LK.fin(u, 0.8 + i * 0.1) }));
   }
 };
@@ -720,7 +730,7 @@ TPL.end = (u, sc, p, t) => {
     const groups = l._chunksL || (l._chunksL = chunksL(l.words));
     let g = groups[0];
     for (const c of groups) if (t >= c[0].s - 0.04) g = c;
-    const font = '900 66px Poppins', space = 24, words = g.map((w) => w.w.toUpperCase());
+    const font = '900 66px Poppins', space = 30, words = g.map((w) => w.w.toUpperCase());
     const widths = words.map((w) => textW(w, font));
     const total = widths.reduce((a, b) => a + b, 0) + space * (words.length - 1);
     const pop = easeOutBack((t - g[0].s + 0.04) / 0.16), scale = Math.min(1, 1600 / total) * (0.88 + 0.12 * pop);
@@ -730,7 +740,7 @@ TPL.end = (u, sc, p, t) => {
     g.forEach((w, k) => {
       const on = t >= w.s - 0.03 && (k === g.length - 1 || t < g[k + 1].s - 0.03);
       const key = w.w.toLowerCase().replace(/[^a-z0-9]/g, '');
-      const sc = on ? 1.08 : 1;
+      const sc = on ? 1 + Math.min(0.08, 36 / widths[k]) : 1;    // the spoken word grows, never into its neighbours
       ctx.save(); ctx.translate(x + widths[k] / 2, 0); ctx.scale(sc, sc);
       text(words[k], 0, 0, { font, fill: on ? C.yellow : (hl.has(key) ? '#7CF2D8' : C.white), stroke: '#000000', lw: 15, shadow: 18 });
       ctx.restore();

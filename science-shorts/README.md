@@ -47,4 +47,10 @@ REBUILD=1 python3 build.py solar --voice f5               # after changing a .js
   (see `S.map` and `S.float` in `episodes/solar.js`); `LK` has the helpers (`LK.cue`,
   `LK.cutDraw`, `LK.space`, ...).
 - Photos on black (planets, objects) can be cut out: `fit: "space"` or the `spotlight`,
-  `compare` size and `bignum` templates remove the black background.
+  `compare` size and `bignum` templates remove the black background. A round object keeps its
+  whole disc, and anything printed outside it (a caption in the photo's corner) is cleared. For
+  an object that is not round but has a dark side (Saturn), set `LK.SOLID[key] = [cx, cy, rx, ry]`
+  (fractions of the photo) in the episode's .js to keep that ellipse opaque.
+- Placing things: `photo` with `fit: "space"` takes `obj_x`, `obj_y`, `size`; `label` may be a
+  list of labels, each with its own `at`/`until`; a `compare` badge takes `x`, `y`. Check every
+  scene with `--preview` stills before the final build.

@@ -69,10 +69,15 @@ function pointerLine(x0, y0, x1, y1, q, col = 'rgba(255,255,255,0.9)') {
   ctx.restore();
 }
 // a glowing dot of light
+function rgba(hex, a) {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`;
+}
 function glowDot(x, y, r, col, a = 1) {
+  if (a <= 0.01) return;
   ctx.save(); ctx.globalAlpha *= a;
   const g = ctx.createRadialGradient(x, y, 0, x, y, r * 3);
-  g.addColorStop(0, col); g.addColorStop(0.35, col); g.addColorStop(1, 'rgba(0,0,0,0)');
+  g.addColorStop(0, rgba(col, 1)); g.addColorStop(0.3, rgba(col, 0.85)); g.addColorStop(1, rgba(col, 0));
   ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 3, 0, TAU); ctx.fill();
   circle(x, y, r * 0.6, '#FFFFFF');
   ctx.restore();
@@ -97,7 +102,7 @@ function span(x0, x1, y, col, q = 1) {
   ctx.beginPath(); ctx.moveTo(x0 + 8, y); ctx.lineTo(x1 - 8, y); ctx.stroke();
   for (const [x, d] of [[x0, 1], [x1, -1]]) {
     ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + d * 22, y - 13); ctx.lineTo(x + d * 22, y + 13); ctx.closePath(); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(x, y - 26); ctx.lineTo(x, y + 26); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x, y - 18); ctx.lineTo(x, y + 18); ctx.stroke();
   }
   ctx.restore();
 }
@@ -172,6 +177,18 @@ function safetyTag(x, y, u, a, o = {}) {
   ctx.restore();
 }
 
+// a blurred full-frame copy of a photo, drawn once and reused (blur is slow)
+const BLUR = {};
+function blurCache(key, cx, cy, z, filter) {
+  if (!BLUR[key]) {
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d'), v = view(key, cx, cy, z);
+    g.filter = filter; g.drawImage(v.im, v.sx, v.sy, v.vw, v.vh, -40, -40, W + 80, H + 80);
+    BLUR[key] = c;
+  }
+  return BLUR[key];
+}
+
 // ======================================================================= scenes
 S.hook = (u, sc, t) => {
   const jb = kw('hook', 'jabki') - 0.1, sf = kw('hook', 'safed') - 0.1;
@@ -182,15 +199,15 @@ S.hook = (u, sc, t) => {
   if (u > jb) {
     const k = easeOut((u - jb) / 0.5);
     const x0 = W + 60, y0 = 610, x1 = lerp(x0, 330, k), y1 = lerp(y0, 1180, k);
-    ctx.save(); ctx.globalCompositeOperation = 'screen';
-    const g = ctx.createLinearGradient(x0, y0, 330, 1180); g.addColorStop(0, 'rgba(255,255,255,0.95)'); g.addColorStop(1, 'rgba(255,255,255,0.35)');
-    ctx.strokeStyle = g; ctx.lineCap = 'round';
-    ctx.lineWidth = 120; ctx.globalAlpha = 0.25; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
-    ctx.lineWidth = 46; ctx.globalAlpha = 0.85; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+    ctx.save(); ctx.lineCap = 'round'; ctx.shadowColor = '#FFFFFF'; ctx.shadowBlur = 40;
+    const g = ctx.createLinearGradient(x0, y0, 330, 1180); g.addColorStop(0, 'rgba(255,255,250,1)'); g.addColorStop(1, 'rgba(255,255,250,0.55)');
+    ctx.strokeStyle = g;
+    ctx.lineWidth = 150; ctx.globalAlpha = 0.3; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+    ctx.lineWidth = 64; ctx.globalAlpha = 0.9; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
     ctx.restore();
     for (let i = 0; i < 6; i++) {                       // sparkles running down the beam
       const p = ((u - jb) * 0.9 + i / 6) % 1;
-      if (p < k) glowDot(lerp(x0, 330, p), lerp(y0, 1180, p), 7, 'rgba(255,255,240,0.9)', Math.sin(p * Math.PI));
+      if (p < k) glowDot(lerp(x0, 330, p), lerp(y0, 1180, p), 9, '#FFF6C8', Math.sin(p * Math.PI));
     }
   }
   ctx.save(); shake(u, 0.3);
@@ -212,7 +229,9 @@ S.rainbow = (u, sc, t) => {
   }
   if (u > sa) {
     const k = clamp((u - sa) / 0.7), bw = 760, bx = W / 2 - bw / 2, by = 450;
-    text('=', W / 2, 395, { font: '400 90px Anton', fill: '#fff', stroke: '#000', lw: 10, alpha: clamp((u - sa) * 5) });
+    ctx.save(); ctx.globalAlpha = clamp((u - sa) * 5); ctx.fillStyle = '#fff'; ctx.strokeStyle = '#000'; ctx.lineWidth = 5;
+    for (const yy of [382, 408]) { ctx.beginPath(); ctx.roundRect(W / 2 - 42, yy - 8, 84, 16, 8); ctx.fill(); ctx.stroke(); }
+    ctx.restore();
     ctx.save(); ctx.beginPath(); ctx.roundRect(bx, by, bw, 92, 20); ctx.clip();
     for (let i = 0; i < 7; i++) {
       const q = clamp(k * 7 - i);
@@ -225,7 +244,7 @@ S.rainbow = (u, sc, t) => {
   }
   // the rainbow in the photo
   if (u > ind) {
-    const [ax, ay] = v.pt(0.58, 0.45), q = clamp((u - ind) / 0.35);
+    const [ax, ay] = v.pt(0.64, 0.50), q = clamp((u - ind) / 0.35);
     ctx.save(); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 6; ctx.shadowColor = '#fff'; ctx.shadowBlur = 16; ctx.globalAlpha = q;
     ctx.beginPath(); ctx.arc(ax, ay, lerp(160, 70, easeOut(q)), 0, TAU); ctx.stroke(); ctx.restore();
     pointerLine(ax - 70, ay + 60, 360, 1050, clamp((u - ind - 0.1) / 0.25));
@@ -237,20 +256,39 @@ S.prism = (u, sc, t) => {
   const pr = kw('prism', 'prism') - 0.05, gz = kw('prism', 'guzarkar') - 0.1, al = kw('prism', 'alagalag') - 0.1;
   const v = cam('prism', sc, u, [0.58, 0.44, 1.0], [0.6, 0.47, 1.1], { filter: 'contrast(1.12) saturate(1.5) brightness(1.15)' });
   grade(0.5);
-  const [px, py] = v.pt(0.47, 0.31), [bx, by] = v.pt(0.8, 0.14), [rx, ry] = v.pt(0.74, 0.82);
-  // white light going in (top right)
-  pointerLine(bx - 30, by + 30, 760, 250, clamp((u - pr) / 0.25));
-  chip('SAFED ROSHNI', 560, 245, u, pr + 0.1, { bg: '#FFFFFF', fg: C.ink, size: 44 });
-  // the prism
-  if (u > gz) {
-    ctx.save(); ctx.strokeStyle = C.yellow; ctx.lineWidth = 6; ctx.shadowColor = C.yellow; ctx.shadowBlur = 18; ctx.globalAlpha = clamp((u - gz) * 3);
-    ctx.beginPath(); ctx.ellipse(px, py, 230, 150, -0.35, 0, TAU); ctx.stroke(); ctx.restore();
-    chip('PRISM', 230, 960, u, gz + 0.1, { bg: C.yellow, size: 60 });
+  const [px, py] = v.pt(0.5, 0.31), [rx, ry] = v.pt(0.74, 0.82);
+  // the prism in the photo
+  if (u > pr) {
+    ctx.save(); ctx.strokeStyle = C.yellow; ctx.lineWidth = 6; ctx.shadowColor = C.yellow; ctx.shadowBlur = 18; ctx.globalAlpha = clamp((u - pr) * 3);
+    ctx.beginPath(); ctx.ellipse(px, py, 330, 190, -0.3, 0, TAU); ctx.stroke(); ctx.restore();
+    chip('PRISM', 250, 960, u, pr + 0.1, { bg: C.yellow, size: 60 });
   }
-  // the colours coming out
+  // a small drawing: white light in, colours out
+  const dq = ease((u - gz) / 0.35);
+  if (dq > 0.01) {
+    glass(40, 1440, 560, 360, dq);
+    ctx.save(); ctx.globalAlpha = dq;
+    const TX = 300, TY = 1640, Ts = 92;
+    const fk = clamp((u - al + 0.1) / 0.5), lk = clamp((u - gz) / 0.4);
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 12; ctx.shadowColor = '#fff'; ctx.shadowBlur = 16;
+    ctx.beginPath(); ctx.moveTo(70, 1700); ctx.lineTo(lerp(70, TX - 42, lk), lerp(1700, TY + 6, lk)); ctx.stroke();
+    ctx.shadowBlur = 0;
+    for (let i = 0; i < 7 && fk > 0; i++) {
+      const ey2 = lerp(1560, 1770, i / 6);
+      ctx.strokeStyle = RB[i]; ctx.lineWidth = 9;
+      ctx.beginPath(); ctx.moveTo(TX + 30, TY + 6); ctx.lineTo(lerp(TX + 30, 580, fk), lerp(TY + 6, ey2, fk)); ctx.stroke();
+    }
+    ctx.fillStyle = 'rgba(200,235,255,0.35)'; ctx.strokeStyle = '#E8F6FF'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(TX, TY - Ts); ctx.lineTo(TX + Ts * 0.9, TY + Ts * 0.6); ctx.lineTo(TX - Ts * 0.9, TY + Ts * 0.6); ctx.closePath(); ctx.fill(); ctx.stroke();
+    text('SAFED', 120, 1500, { font: '900 36px Poppins', fill: '#fff' });
+    if (fk > 0.5) text('SAARE RANG', 470, 1500, { font: '900 36px Poppins', fill: C.yellow });
+    ctx.restore();
+  }
+  // the colours coming out in the photo
   if (u > al) {
     brackets(rx - 150, ry - 200, 300, 400, clamp((u - al) * 3), C.yellow);
-    chip('RANG ALAG-ALAG!', 380, 1590, u, al + 0.15, { bg: C.yellow, size: 52 });
+    chip('RANG ALAG-ALAG!', 320, 1395, u, al + 0.15, { bg: C.yellow, size: 48 });
   }
 };
 
@@ -283,8 +321,8 @@ S.waves = (u, sc, t) => {
     const k = clamp((u - ne) / 0.6);
     chip('NEELA', 185, 860, u, ne, { bg: BLUE, fg: '#fff', size: 44 });
     wave(90, 990, 975, 72, 120, sh, BLUE, 12, k);
-    span(480, 600, 1088, '#AEDBFF', clamp((u - ch) / 0.3));
-    if (u > ch) text('CHHOTI LEHAR', 540, 1140, { font: '900 44px Poppins', fill: '#AEDBFF', alpha: clamp((u - ch) * 4) });
+    span(480, 600, 1078, '#AEDBFF', clamp((u - ch) / 0.3));
+    if (u > ch) text('CHHOTI LEHAR', 540, 1135, { font: '900 44px Poppins', fill: '#AEDBFF', alpha: clamp((u - ch) * 4) });
   }
   ctx.restore();
 };
@@ -328,7 +366,7 @@ S.scatter = (u, sc, t) => {
     ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = 0.35; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 44;
     ctx.beginPath(); ctx.moveTo(0, BY); ctx.lineTo(front, BY); ctx.stroke();
     ctx.restore();
-    text('DHOOP', 70, BY - 70, { font: '900 38px Poppins', align: 'left', fill: '#fff', stroke: '#000', lw: 8, alpha: clamp((u - bs) * 3) });
+    text('DHOOP', 50, BY - 110, { font: '900 38px Poppins', align: 'left', fill: '#fff', stroke: '#000', lw: 8, alpha: clamp((u - bs) * 3) });
   }
   // light scattered by each molecule: lots of blue, in every direction; red only now and then
   MOLS.forEach(([mx, my], i) => {
@@ -366,14 +404,14 @@ S.sky = (u, sc, t) => {
   grade(0.6);
   const EX = 540, EY = 1040;
   // blue light arriving at the eye from every part of the sky
-  for (let k = 0; k < 70; k++) {
-    const R = rng(k * 13 + 5), a = -Math.PI * (0.06 + 0.88 * R()), te = 0.1 + k * 0.07, life = 1.3, age = u - te;
+  for (let k = 0; k < 120; k++) {
+    const R = rng(k * 13 + 5), a = -Math.PI * (0.04 + 0.92 * R()), te = 0.05 + k * 0.045, life = 1.3, age = u - te;
     if (age < 0 || age > life) continue;
     const p = easeIn(age / life) * 0.5 + (age / life) * 0.5, r0 = 900;
     const x = EX + Math.cos(a) * r0 * (1 - p), y = EY + Math.sin(a) * r0 * (1 - p);
     ctx.save(); ctx.strokeStyle = 'rgba(120,200,255,0.75)'; ctx.lineWidth = 6; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * 60, y + Math.sin(a) * 60); ctx.stroke(); ctx.restore();
-    glowDot(x, y, 9, BLUE, 1);
+    glowDot(x, y, 11, '#5CC2FF', 1);
   }
   const ek = easeOutBack(u / 0.4), glow = u > ak ? 0.6 + 0.4 * Math.sin(t * 6) : 0;
   ctx.save(); ctx.translate(EX, EY); ctx.scale(ek, ek); eyeIcon(0, 0, 1.15, glow); ctx.restore();
@@ -393,10 +431,12 @@ S.path = (u, sc, t) => {
   for (let i = 0; i < 60; i++) { const x = R0() * W, y = R0() * 900; circle(x, y, 1.5 + R0() * 2, `rgba(255,255,255,${0.3 + 0.5 * R0()})`); }
   // the air around the Earth (drawn much thicker than it really is)
   const ag = ctx.createRadialGradient(CX, CY, RE, CX, CY, RA);
-  ag.addColorStop(0, 'rgba(90,180,255,0.75)'); ag.addColorStop(1, 'rgba(90,180,255,0.05)');
+  ag.addColorStop(0, 'rgba(110,195,255,0.8)'); ag.addColorStop(1, 'rgba(110,195,255,0.28)');
   ctx.fillStyle = ag; ctx.beginPath(); ctx.arc(CX, CY, RA, 0, TAU); ctx.fill();
+  ctx.save(); ctx.setLineDash([16, 12]); ctx.strokeStyle = 'rgba(190,230,255,0.9)'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.arc(CX, CY, RA, 0, TAU); ctx.stroke(); ctx.restore();
   const eg = ctx.createRadialGradient(CX - 200, CY - 400, 100, CX, CY, RE);
-  eg.addColorStop(0, '#2F8F5B'); eg.addColorStop(0.6, '#1D5E8C'); eg.addColorStop(1, '#0E2F52');
+  eg.addColorStop(0, '#3E8F4A'); eg.addColorStop(0.55, '#215C3A'); eg.addColorStop(1, '#0F2A22');
   ctx.fillStyle = eg; ctx.beginPath(); ctx.arc(CX, CY, RE, 0, TAU); ctx.fill();
   text('HAWA KI PARAT', 880, 1060, { font: '900 30px Poppins', fill: '#BFE6FF', alpha: 0.9 });
   // the Sun: overhead (noon), then low (morning / evening)
@@ -422,7 +462,7 @@ S.path = (u, sc, t) => {
   pin(OX, OY + 6, 1.0);
   text('TUM', OX + 70, OY - 50, { font: '900 40px Poppins', fill: C.yellow, stroke: '#000', lw: 8 });
   // labels
-  if (mv < 0.3) chip('DOPAHAR: THODI HAWA', 805, 1000, u, 0.2, { bg: '#FFFFFF', fg: C.ink, size: 32 });
+  if (mv < 0.3) chip('DOPAHAR: THODI HAWA', 805, 880, u, 0.2, { bg: '#FFFFFF', fg: C.ink, size: 32 });
   if (mv > 0.6) chip('SUBAH / SHAAM', Math.max(220, sx + 150), sy - 110, u, nc + 0.4, { bg: C.yellow, size: 40 });
   if (u > ba) {
     // the long path through the air: blue scattered away along it
@@ -432,7 +472,7 @@ S.path = (u, sc, t) => {
       const bx = lerp(ex, OX, p), by = lerp(ey, OY, p), a = R() * TAU, sp = 220 + R() * 120;
       glowDot(bx + Math.cos(a) * sp * age, by + Math.sin(a) * sp * age, 7, BLUE, 1 - age / 1.6);
     }
-    chip('BAHUT ZYADA HAWA!', 560, 830, u, ba + 0.1, { bg: '#FF8C1A', fg: '#fff', size: 52 });
+    chip('BAHUT ZYADA HAWA!', 560, 745, u, ba + 0.1, { bg: '#FF8C1A', fg: '#fff', size: 52 });
   }
   slam('SUBAH-SHAAM', W / 2, 330, u, sb, { font: '400 130px Anton', fill: C.yellow });
   safetyTag(W / 2, 1560, u, 0.3);
@@ -442,8 +482,15 @@ S.sunset = (u, sc, t) => {
   const ne = kw('sunset', 'neela') - 0.1, na = kw('sunset', 'narangi') - 0.1, la = kw('sunset', 'laal') - 0.1;
   const l2 = kwl('sunset', 1, 'par') - 0.1, sj = kwl('sunset', 1, 'suraj') - 0.1;
   const d = dur(sc), band = [0, 340, W, 860];
-  photo('sunset', 0.3, 0.45, 1.0, undefined, { filter: 'blur(30px) brightness(0.55) saturate(1.1)' });
+  const bgc = blurCache('sunset', 0.3, 0.45, 1.0, 'blur(30px) brightness(0.55) saturate(1.1)');
+  ctx.drawImage(bgc, 0, 0);
   const v = cam('sunset', sc, u, [0.33, 0.5, 1.0], [0.3, 0.48, 1.08], { filter: 'saturate(1.15) contrast(1.05)' }, band);
+  for (let i = 0; i < 16; i++) {                       // feather the band's top and bottom edges
+    ctx.save(); ctx.globalAlpha = 1 - (i + 0.5) / 16;
+    ctx.drawImage(bgc, 0, 340 + i * 8, W, 8, 0, 340 + i * 8, W, 8);
+    ctx.drawImage(bgc, 0, 1192 - i * 8, W, 8, 0, 1192 - i * 8, W, 8);
+    ctx.restore();
+  }
   grade(0.6);
   const [sx, sy] = v.pt(0.25, 0.4);
   // blue light leaving, scattered away on the long way through the air
@@ -464,7 +511,7 @@ S.sunset = (u, sc, t) => {
     const k = easeOutBack((u - l2) / 0.45);
     ctx.save(); ctx.fillStyle = `rgba(0,0,0,${0.45 * clamp((u - l2) * 3)})`; ctx.fillRect(0, 0, W, H); ctx.restore();
     ctx.save(); ctx.translate(W / 2, 760); ctx.scale(k, k);
-    ctx.fillStyle = 'rgba(8,14,26,0.9)'; ctx.beginPath(); ctx.roundRect(-450, -330, 900, 660, 40); ctx.fill();
+    ctx.fillStyle = 'rgba(8,14,26,0.97)'; ctx.beginPath(); ctx.roundRect(-450, -330, 900, 660, 40); ctx.fill();
     ctx.strokeStyle = '#FFD23F'; ctx.lineWidth = 10; ctx.stroke();
     warnIcon(0, -205, 1.8);
     // an eye crossed out
@@ -503,12 +550,12 @@ S.moon = (u, sc, t) => {
     const k = easeOutBack((u - ka - 0.3) / 0.4);
     if (k > 0) {
       ctx.save(); ctx.translate(W / 2, 1640); ctx.scale(k, k);
-      glass(-440, -110, 880, 220, 1);
-      const sg = ctx.createLinearGradient(0, -70, 0, 70); sg.addColorStop(0, '#1F7DE0'); sg.addColorStop(1, '#9FD8FF');
-      ctx.fillStyle = sg; ctx.beginPath(); ctx.roundRect(-410, -70, 150, 140, 20); ctx.fill();
-      text('DHARTI: NEELA', -235, 4, { font: '900 38px Poppins', align: 'left', fill: '#9FD8FF' });
-      ctx.fillStyle = '#000'; ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(30, -70, 150, 140, 20); ctx.fill(); ctx.stroke();
-      text('CHAAND: KAALA', 205, 4, { font: '900 38px Poppins', align: 'left', fill: '#fff' });
+      glass(-490, -100, 980, 200, 1);
+      const sg = ctx.createLinearGradient(0, -60, 0, 60); sg.addColorStop(0, '#1F7DE0'); sg.addColorStop(1, '#9FD8FF');
+      ctx.fillStyle = sg; ctx.beginPath(); ctx.roundRect(-465, -60, 96, 120, 18); ctx.fill();
+      text('DHARTI: NEELA', -350, 4, { font: '900 34px Poppins', align: 'left', fill: '#9FD8FF' });
+      ctx.fillStyle = '#000'; ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(15, -60, 96, 120, 18); ctx.fill(); ctx.stroke();
+      text('CHAAND: KAALA', 130, 4, { font: '900 34px Poppins', align: 'left', fill: '#fff' });
       ctx.restore();
     }
   }

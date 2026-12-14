@@ -2,6 +2,9 @@
 /* Long video: "Hamare Solar System ki sair" — hand-drawn scenes for engine/long.js (all other scenes are
    templates: see SCENES in episodes/solar.py). S[scene](u, sc, t): u = seconds since the scene started. */
 
+// Saturn's body stays opaque inside its rings (its night side is dark in the Cassini photo)
+LK.SOLID.saturn = [0.495, 0.49, 0.178, 0.32];
+
 // the eight planets in order (display sizes in px, not to scale), with their names on screen
 const SOLAR_PLANETS = [
   ['mercury', 'BUDH', 400, 44, 'budh'], ['venus', 'SHUKRA', 510, 66, 'shukra'], ['earth', 'PRITHVI', 630, 70, 'prithvi'],
@@ -40,7 +43,7 @@ S.map = (u, sc, t) => {
     const below = i % 2 === 0 || size > 150, ly = below ? py + (key === 'saturn' ? 70 : size / 2) + 42 : py - size / 2 - 40;
     text(name, px, ly, { font: '400 36px Anton', fill: '#fff', ls: '2px', stroke: '#000', lw: 8, alpha: LK.fin(u, a + 0.1) });
   });
-  text('SIZE AUR DOORI SCALE PAR NAHI HAIN', W - 70, 862, { font: '600 22px Poppins', align: 'right', ls: '2px', fill: 'rgba(255,255,255,0.6)', alpha: LK.fin(u, LK.cue('map', 'budh')) });
+  text('SIZE AUR DOORI SCALE PAR NAHI HAIN', W - 64, 862, { font: '600 26px Poppins', align: 'right', ls: '2px', fill: 'rgba(255,255,255,0.7)', alpha: LK.fin(u, LK.cue('map', 'budh')) });
 };
 
 // Saturn would float in a (giant) bathtub
@@ -105,7 +108,7 @@ S.float = (u, sc, t) => {
     ctx.save(); ctx.translate(CX, 300); ctx.scale(q, q); text('?', 0, 0, { font: '400 260px Anton', fill: C.yellow, stroke: '#000', lw: 14 }); ctx.restore();
   }
   chip('SHANI!', CX, 150, u, sh, { bg: '#FFE082', fg: C.ink, size: 64, until: tr - 0.2 });
-  if (u > tb) text('ITNA BADA TUB SIRF KALPANA HAI!', W - 70, 862, { font: '600 22px Poppins', align: 'right', ls: '2px', fill: 'rgba(255,255,255,0.65)', alpha: LK.fin(u, tb) });
+  if (u > tb) text('ITNA BADA TUB SIRF KALPANA HAI!', W - 64, 118, { font: '600 26px Poppins', align: 'right', ls: '2px', fill: 'rgba(255,255,255,0.75)', alpha: LK.fin(u, tb) });
   chip('SHANI TAIR JAAYEGA!', CX, 150, u, tr, { bg: '#2EE6C5', fg: C.ink, size: 64 });
   chip('PAANI SE KAM GHANA', CX, 255, u, tr + 0.6, { bg: '#fff', fg: C.ink, size: 36 });
 };

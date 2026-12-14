@@ -71,7 +71,7 @@ ASSETS = {
 
 AZURE_VOICE = "hi-IN-MadhurNeural"
 F5_VOICE = "m1"                       # the series narrator
-F5_SEEDS = {10: 23}                   # per-line seeds, chosen by speech-recognition checks of each line
+F5_SEEDS = {4: 11, 5: 11, 6: 11, 7: 11, 8: 11, 10: 23}   # per-line seeds, chosen by speech-recognition checks of each line
 HOLD = {}                             # extra seconds after a scene's last line
 
 

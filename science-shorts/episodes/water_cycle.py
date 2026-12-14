@@ -138,7 +138,7 @@ LINES = [
      "गंदे पानी से बीमारी हो सकती है। इसलिए हमेशा साफ़ पानी ही पियो, और पानी के बर्तन ढककर रखो!"),
     # ---- chapter 6: save water
     ("ch6", "Aur ab, sabse zaroori baat: paani bachao!",
-     "और अब, सबसे ज़रूरी बात: पानी बचाओ!"),
+     "और अब, सबसे ज़रूरी बात, पानी बचाओ!"),
     ("save", "Paani ghoomta toh rehta hai, par saaf meetha paani bahut kam hai. Isliye har boond keemti hai!",
      "पानी घूमता तो रहता है, पर साफ़ मीठा पानी बहुत कम है। इसलिए हर बूँद क़ीमती है!"),
     ("save", "Brush karte waqt nal band rakho. Aur koi nal tapak raha ho, toh bade logon ko batao.",
@@ -148,12 +148,12 @@ LINES = [
     # ---- quiz, recap, end
     ("quiz", "Quiz time! Batao, baadal kis cheez se bante hain? Dhuein se, rui se, ya paani ki nanhi boondon se?",
      "क्विज़ टाइम! बताओ, बादल किस चीज़ से बनते हैं? धुएँ से, रुई से, या पानी की नन्ही बूँदों से?"),
-    ("quiz", "Sahi jawab: paani ki nanhi boondon se! Thandi hokar bhaap boondein ban jaati hai, aur boondon se baadal banta hai.",
-     "सही जवाब: पानी की नन्ही बूँदों से! ठंडी होकर भाप बूँदें बन जाती है, और बूँदों से बादल बनता है।"),
+    ("quiz", "Sahi jawab: paani ki nanhi boondon se! Bhaap thandi hokar nanhi boondein ban jaati hai, aur boondon se baadal banta hai.",
+     "सही जवाब, पानी की नन्ही बूँदों से! भाप ठंडी होकर नन्ही बूँदें बन जाती है, और बूँदों से बादल बनता है।"),
     ("quiz2", "Ek aur sawaal! Prithvi ka zyaadatar paani kahaan hai? Nadiyon mein, samundar mein, ya baadalon mein?",
      "एक और सवाल! पृथ्वी का ज़्यादातर पानी कहाँ है? नदियों में, समुंदर में, या बादलों में?"),
     ("quiz2", "Sahi jawab: samundar mein! Prithvi ka lagbhag sattaanve pratishat paani, samundar ka khaara paani hai.",
-     "सही जवाब: समुंदर में! पृथ्वी का लगभग सत्तानवे प्रतिशत पानी, समुंदर का खारा पानी है।"),
+     "सही जवाब, समुंदर में! पृथ्वी का लगभग सत्तानवे प्रतिशत पानी, समुंदर का खारा पानी है।"),
     ("recap", "Toh yaad rakho! Suraj se bhaap, bhaap se baadal, aur baadal se baarish.",
      "तो याद रखो! सूरज से भाप, भाप से बादल, और बादल से बारिश।"),
     ("recap", "Nadiyaan paani ko phir samundar tak le jaati hain. Aur har boond keemti hai, isliye paani bachao!",
@@ -193,7 +193,7 @@ ASSETS = {
 AZURE_VOICE = "hi-IN-MadhurNeural"
 F5_VOICE = "m1"                       # the series narrator
 # per-line seeds and speeds, chosen by faster-whisper checks of every line (others: seed 7, speed 1.05).
-F5_SEEDS = {}
+F5_SEEDS = {0: 23, 4: 11}
 F5_SPEEDS = {2: 0.9, 10: 0.9, 46: 0.9, 48: 0.9, 50: 0.85}
 PAUSE = {[l[0] for l in LINES].index(q): 3.4 for q in ("quiz", "quiz2")}   # quiz: thinking time (a countdown) after the question
 GAP, SCENE_GAP = 0.3, 0.5             # a little more air between lines than longform.TIMING (kids 5-10)

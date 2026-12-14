@@ -29,7 +29,7 @@ LINES = [
     ("rainbow", "Raaz ye hai: safed dhoop mein indradhanush ke saare rang chhupe hote hain!",
      "राज़ ये है: सफ़ेद धूप में इंद्रधनुष के सारे रंग छुपे होते हैं!"),
     ("prism", "Prism se guzarkar ye rang alag-alag dikhne lagte hain!",
-     "प्रिज़्म से गुज़रकर ये रंग अलग-अलग दिखने लगते हैं!"),
+     "प्रिज़्म से गुज़रकर ये रंग अलग अलग दिखने लगते हैं!"),
     ("waves", "Har rang ki roshni lehar jaisi chalti hai. Laal ki lehrein lambi, neele ki chhoti!",
      "हर रंग की रोशनी लहर जैसी चलती है। लाल की लहरें लंबी, नीले की छोटी!"),
     ("scatter", "Hawa ke nanhe kan neeli roshni ko laal se kahin zyada, har taraf bikher dete hain.",
@@ -71,8 +71,8 @@ ASSETS = {
 
 AZURE_VOICE = "hi-IN-MadhurNeural"
 F5_VOICE = "m1"                       # the series narrator
-F5_SEEDS = {4: 11, 5: 11, 6: 11, 7: 11, 8: 11, 10: 23}   # per-line seeds, chosen by speech-recognition checks of each line
-HOLD = {}                             # extra seconds after a scene's last line
+F5_SEEDS = {2: 11, 4: 11, 5: 11, 6: 11, 7: 11, 8: 42, 10: 23}   # per-line seeds, chosen by speech-recognition checks of each line
+HOLD = {"sky": 0.5, "path": 0.4, "moon": 1.3}   # extra seconds after a scene's last line
 
 
 def kwl(tl, scene, li, word):

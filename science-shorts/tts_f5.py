@@ -1,6 +1,7 @@
 """Hindi voice with F5-Hindi-24KHz (SPRING Lab, IIT Madras; CC BY 4.0 — credit it in the description).
 
 Run by build.py:  python3 tts_f5.py JOBS.json      JOBS = {"voice": "m1", "speed": 1.0, "jobs": [{"text", "out"}]}
+(a job may carry its own "seed" and "speed")
 The model, vocab and reference clips download to voices/f5/ (not in git) on first use.
 The reference clips are the model's own published samples; the voice follows the reference.
 """
@@ -43,7 +44,7 @@ def main():
     ref, ref_text = REFS[cfg.get("voice", "m1")]
     for job in cfg["jobs"]:
         tts.infer(ref_file=os.path.join(DIR, ref), ref_text=ref_text, gen_text=job["text"], file_wave=job["out"],
-                  speed=cfg.get("speed", 1.0), nfe_step=32, remove_silence=False, seed=job.get("seed", 7))
+                  speed=job.get("speed", cfg.get("speed", 1.0)), nfe_step=32, remove_silence=False, seed=job.get("seed", 7))
         print("voice", os.path.basename(job["out"]), flush=True)
 
 

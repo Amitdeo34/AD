@@ -25,10 +25,10 @@ CHANNEL = "Masti Lab"
 MADE_FOR_KIDS = True        # YouTube hides the bell on made-for-kids videos: no bell in the voice or end card
 
 LINES = [
-    ("hook", "Na battery, na bulb... phir bhi jugnu chamakta kaise hai? Chalo dekhte hain!",
-     "न बैटरी, न बल्ब... फिर भी जुगनू चमकता कैसे है? चलो देखते हैं!"),
-    ("beetle", "Pehle ye jaano: jugnu asal mein ek beetle hai, ladybug ki tarah!",
-     "पहले ये जानो: जुगनू असल में एक बीटल है, लेडीबग की तरह!"),
+    ("hook", "Na battery, na bulb! Phir bhi jugnu chamakta kaise hai? Chalo dekhte hain!",
+     "ना बैटरी, ना बल्ब! फिर भी जुगनू चमकता कैसे है? चलो देखते हैं!"),
+    ("beetle", "Pehle ye jaano ki jugnu asal mein ek beetle hai, ladybug ki tarah!",
+     "पहले ये जानो कि जुगनू असल में एक बीटल है, लेडीबग की तरह!"),
     ("lantern", "Iske pet ke aakhri hisse mein ek chhoti si laaltain hoti hai.",
      "इसके पेट के आख़िरी हिस्से में एक छोटी सी लालटेन होती है।"),
     ("chem", "Wahan luciferin naam ka ek chemical hota hai, aur luciferase naam ka ek helper.",
@@ -72,7 +72,7 @@ ASSETS = {
 
 AZURE_VOICE = "hi-IN-MadhurNeural"
 F5_VOICE = "m1"                       # the series narrator
-F5_SEEDS = {}
+F5_SEEDS = {0: 11, 2: 23, 3: 23, 6: 23, 7: 23, 8: 23, 11: 23}   # picked by faster-whisper checks (others: default 7)
 HOLD = {}                             # extra seconds after a scene's last line
 
 

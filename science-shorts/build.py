@@ -124,13 +124,16 @@ def make_voices(engine):
     paths, todo = [], []
     who = {"azure": AZURE_VOICE, "f5": f"{F5_VOICE}{F5_SPEED}", "piper": PIPER_VOICE}[engine]
     seeds = getattr(EP, "F5_SEEDS", {})       # per-line seed for F5 (some seeds slur or drop a word)
+    speeds = getattr(EP, "F5_SPEEDS", {})     # per-line F5 speed: a line with many pauses needs more time
     for i, (_, _, hindi) in enumerate(EP.LINES):
         extra = f"seed{seeds[i]}" if engine == "f5" and i in seeds else ""
+        if engine == "f5" and i in speeds:
+            extra += f"speed{speeds[i]}"
         h = hashlib.md5((engine + who + hindi + extra).encode()).hexdigest()[:8]
         p = os.path.join(vdir, f"{engine}_{i:02d}_{h}.wav")
         if not os.path.exists(p):
             if engine == "f5":
-                todo.append({"text": hindi, "out": p, "seed": seeds.get(i, 7)})
+                todo.append({"text": hindi, "out": p, "seed": seeds.get(i, 7), **({"speed": speeds[i]} if i in speeds else {})})
             else:
                 (azure_tts if engine == "azure" else piper_tts)(hindi, p)
         paths.append(p)

@@ -16,7 +16,10 @@ python3 build.py mosquito                     # video  -> out/mosquito/
 - Voice: Azure Speech (`--voice azure`, key added by the network proxy), or the free offline
   F5-Hindi model from IIT Madras (`--voice f5`, CC BY 4.0: credit it in the description;
   `F5_VOICE=m1|m2|f1`), or Piper (`--voice piper`, robotic, previews only).
-  Models download to `voices/`.
+  Models download to `voices/`. Per line, an episode can set `F5_SEEDS = {line: seed}` (another
+  take when a word is slurred or dropped) and `F5_SPEEDS = {line: speed}` (below the default 1.05
+  for a line with many pauses: F5 gives a line time by its text length, so a list of names can
+  lose its first words). Check every F5 line with speech recognition (faster-whisper).
 - `assets/`, `build/`, `out/`, `voices/` are not in git.
 
 ## Long videos (16:9)

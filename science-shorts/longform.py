@@ -158,8 +158,9 @@ def sfx(put, tl):
             put(M.whoosh(0.22), t0 + 0.02, pan=-0.4)
             put(M.boom(0.22), t0 + 0.45)
         elif tpl == "photo":
-            if sp.get("label"):
-                put(M.click(0.22), A(sp["label"].get("at"), 0.4))
+            labels = sp.get("label") or []
+            for lb in (labels if isinstance(labels, list) else [labels]):     # one label or a list of them
+                put(M.click(0.22), A(lb.get("at"), 0.4))
             if sp.get("headline"):
                 put(M.pop(0.16), A(sp["headline"].get("at"), 0.3))
             for tg in sp.get("tags", []):

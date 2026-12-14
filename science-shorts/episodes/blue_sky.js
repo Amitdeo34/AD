@@ -366,7 +366,6 @@ S.scatter = (u, sc, t) => {
     ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = 0.35; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 44;
     ctx.beginPath(); ctx.moveTo(0, BY); ctx.lineTo(front, BY); ctx.stroke();
     ctx.restore();
-    text('DHOOP', 50, BY - 110, { font: '900 38px Poppins', align: 'left', fill: '#fff', stroke: '#000', lw: 8, alpha: clamp((u - bs) * 3) });
   }
   // light scattered by each molecule: lots of blue, in every direction; red only now and then
   MOLS.forEach(([mx, my], i) => {
@@ -390,6 +389,12 @@ S.scatter = (u, sc, t) => {
   for (let k = 0; k < 8; k++) {
     const p = ((u - bs) * 0.55 + k / 8) % 1, x = p * (W + 40) - 20;
     if (x < front && u > bs + 0.6) glowDot(x, BY + 18, 7, RED, 0.9);
+  }
+  if (front > 0) {     // the 'sunlight' label, drawn after the dots so they never cover it
+    const la2 = clamp((u - bs) * 3);
+    ctx.save(); ctx.globalAlpha = la2; ctx.fillStyle = 'rgba(4,10,24,0.88)';
+    ctx.beginPath(); ctx.roundRect(30, BY - 143, 180, 62, 31); ctx.fill(); ctx.restore();
+    text('DHOOP', 50, BY - 110, { font: '900 38px Poppins', align: 'left', fill: '#fff', stroke: '#000', lw: 8, alpha: la2 });
   }
   scrim(0, 560, 0.7);
   hudTag('DHARTI KI HAWA (NASA PHOTO)', 70, 300, u, 0.1, { col: '#9FD4FF' });

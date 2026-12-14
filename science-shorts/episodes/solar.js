@@ -108,7 +108,7 @@ S.float = (u, sc, t) => {
     ctx.save(); ctx.translate(CX, 300); ctx.scale(q, q); text('?', 0, 0, { font: '400 260px Anton', fill: C.yellow, stroke: '#000', lw: 14 }); ctx.restore();
   }
   chip('SHANI!', CX, 150, u, sh, { bg: '#FFE082', fg: C.ink, size: 64, until: tr - 0.2 });
-  if (u > tb) text('ITNA BADA TUB SIRF KALPANA HAI!', W - 64, 118, { font: '600 26px Poppins', align: 'right', ls: '2px', fill: 'rgba(255,255,255,0.75)', alpha: LK.fin(u, tb) });
+  if (u > tb) text('ITNA BADA TUB SIRF KALPANA HAI!', W / 2, 335, { font: '600 26px Poppins', align: 'center', ls: '2px', fill: 'rgba(255,255,255,0.75)', alpha: LK.fin(u, tb) });
   chip('SHANI TAIR JAAYEGA!', CX, 150, u, tr, { bg: '#2EE6C5', fg: C.ink, size: 64 });
   chip('PAANI SE KAM GHANA', CX, 255, u, tr + 0.6, { bg: '#fff', fg: C.ink, size: 36 });
 };

@@ -173,7 +173,13 @@ ASSETS = {
 
 AZURE_VOICE = "hi-IN-MadhurNeural"
 F5_VOICE = "m1"                       # the series narrator
-F5_SEEDS = {}                         # per-line seeds checked by speech recognition
+# per-line seeds and speeds, chosen by faster-whisper checks of every line (others: seed 7, speed 1.05).
+# Seed 7 dropped "aur jaante" (22) and blurred "padaav" (4), "ek sau painsath" (36), "Suraj ki roshni" (45)
+# and "Masti Lab" (48). Lines with many pauses lost their first words at every seed ("toh chalo" in 1,
+# "Budh, Shukra" in 3, "toh yaad rakho" in 47) or ran words together ("aath minute" in 46): F5 gives a
+# line time by its text length, so these are slower.
+F5_SEEDS = {4: 3, 22: 23, 36: 3, 45: 3, 48: 23}
+F5_SPEEDS = {1: 0.9, 3: 0.8, 10: 0.9, 46: 0.85, 47: 0.9}
 PAUSE = {[l[0] for l in LINES].index(q): 3.4 for q in ("quiz", "quiz2")}   # quiz: thinking time (a countdown) after the question
 GAP, SCENE_GAP = 0.3, 0.5             # a little more air between lines than longform.TIMING (kids 5-10)
 HOLD = {"sun_big": 0.4, "jup_size": 0.4, "float": 0.4, "pluto_moon": 0.4, "recap": 0.3}

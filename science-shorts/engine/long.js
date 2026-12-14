@@ -416,7 +416,7 @@ function orbiter(x, y, size, v, front, ob) {
   if (front && ob.label && v > 0.4) {
     const cx = x + Math.cos(phi) * rx * Math.cos(rot) - Math.sin(phi) * ry * Math.sin(rot);
     const cy = y + Math.cos(phi) * rx * Math.sin(rot) + Math.sin(phi) * ry * Math.cos(rot);
-    text(ob.label, cx, cy - 46, { font: '800 30px Poppins', fill: col, stroke: '#000', lw: 8, ls: '2px', alpha: (behind ? 0.55 : 1) * LK.fin(v, 0.4) });
+    text(ob.label, cx, cy - 46, { font: '800 30px Poppins', fill: col, stroke: '#000', lw: 8, ls: '2px', alpha: clamp(Math.sin(phi) * 4 + 1) * LK.fin(v, 0.4) });   // fades out behind the object
   }
 }
 

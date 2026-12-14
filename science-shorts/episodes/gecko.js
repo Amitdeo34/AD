@@ -361,8 +361,8 @@ S.gecko = (u, sc, t) => {
   grade(0.8);
   scrim(0, 640, 0.8);
   // line 1: the house lizard is a gecko
-  if (u < l2 + 0.3) {
-    ctx.save(); ctx.globalAlpha *= 1 - ease((u - l2) / 0.3);
+  if (u < l2 + 0.1) {
+    ctx.save(); ctx.globalAlpha *= 1 - ease((u - l2 + 0.15) / 0.25);
     slam('GHAR KI CHHIPKALI', W / 2, 310, u, 0.1, { font: '400 110px Anton' });
     if (u > ga) {
       slam('= GECKO!', W / 2, 460, u, ga, { font: '400 170px Anton', fill: LIME, ls: '3px' });
@@ -373,7 +373,7 @@ S.gecko = (u, sc, t) => {
   // line 2: no glue, no suction cup
   if (u > l2) {
     const q = ease((u - l2) / 0.35);
-    slam('PAIRON MEIN...', W / 2, 330, u, l2, { font: '400 120px Anton' });
+    slam('PAIRON MEIN...', W / 2, 330, u, l2 + 0.12, { font: '400 120px Anton' });
     for (const [x, a, draw, lab] of [[290, go, (s) => glueIcon(0, 10, s * 1.2), 'GOND'], [790, su, (s) => suctionIcon(0, 20, s * 1.15), 'SUCTION CUP']]) {
       ctx.save(); ctx.globalAlpha *= q; ctx.translate(x, 760);
       circle(0, 0, 180, 'rgba(8,14,26,0.78)', 'rgba(255,255,255,0.3)', 4);
@@ -449,6 +449,7 @@ S.tips = (u, sc, t) => {
     semDisc(2, 860, 560, 150 * k, 1.0, 0.5, 0.4, { ring: LIME, lw: 6 });
     if (u > sa + 0.3) text('ASLI PHOTO', 860, 740, { font: '800 26px Poppins', ls: '3px', fill: 'rgba(255,255,255,0.9)', alpha: clamp((u - sa - 0.3) * 4) });
   }
+  slam('HAR BAAL KA SIRA', W / 2, 310, u, 0.1, { font: '400 120px Anton', until: sa - 0.15 });
   slam('SAINKDON SIRE!', W / 2, 310, u, sa, { font: '400 130px Anton', fill: C.yellow });
   if (u > si) chip('SPATULAE', 300, 520, u, si, { bg: LIME, fg: C.ink, size: 50 });
 };
@@ -516,6 +517,7 @@ S.team = (u, sc, t) => {
     if (u < la + 0.3) pull(W / 2, 520, W / 2, 476, 0.9 * clamp((u - ek) * 3) * (1 - many), C.yellow);
     ctx.restore();
     meter(140, 1080, W - 280, lerp(0.04, 1, ease((u - la - 0.1) / 0.55)), many > 0.5 ? '#2EE67A' : '#FF9A3C', many > 0.5 ? 'LAAKHON BAAL = MAZBOOT!' : '1 BAAL = BAHUT HALKA', clamp((u - ek) * 3));
+    slam('SIRF EK BAAL?', W / 2, 300, u, 0.1, { font: '400 120px Anton', until: la - 0.15 });
     slam('MILKAR TAAKAT!', W / 2, 300, u, la, { font: '400 130px Anton', fill: LIME });
   }
   if (last > 0) {
@@ -567,10 +569,10 @@ S.peel = (u, sc, t) => {
   ctx.restore();
   text('UNGLI', 190, SY - 150, { font: '900 38px Poppins', align: 'left', ls: '3px', fill: PEACH, stroke: '#000', lw: 8 });
   // sticker on the right side, lifted at its corner
-  if (u > st && u < ch + 0.4) {
-    const k = easeOutBack((u - st) / 0.35) * (1 - ease((u - ch) / 0.3));
+  if (u > st) {
+    const k = easeOutBack((u - st) / 0.35);
     ctx.save(); ctx.translate(830, 600); ctx.scale(k, k); stickerIcon(0, 0, 1.3, ease((u - st - 0.2) / 0.6)); ctx.restore();
-    chip('STICKER KI TARAH', 830, 760, u, st + 0.15, { bg: C.yellow, fg: C.ink, size: 34, until: ch });
+    chip('STICKER KI TARAH', 830, 760, u, st + 0.15, { bg: C.yellow, fg: C.ink, size: 34 });
   }
   if (u > mo && u < ch) {     // curved arrow: up from the tip
     const [ex, ey] = pts[N];
@@ -608,6 +610,7 @@ S.robot = (u, sc, t) => {
     const k = ease((u - 0.2) / (dur(sc) - 0.5)), y = lerp(1060, 640, k), sw = ease((u - ro) / 0.3);
     const pop = u > ro ? 1 + 0.25 * Math.sin(Math.PI * clamp((u - ro) / 0.35)) : 1;
     ctx.save(); ctx.globalAlpha *= ease((u - 0.2) / 0.3);
+    ctx.beginPath(); ctx.roundRect(570, 440, 470, 700, 28); ctx.clip();
     if (sw < 1) { ctx.save(); ctx.globalAlpha *= 1 - sw; geckoIcon(805, y, 1.2, t, { walk: (u - 0.2) * 9 }); ctx.restore(); }
     if (sw > 0) { ctx.save(); ctx.globalAlpha *= sw; ctx.translate(805, y); ctx.scale(pop, pop); geckoIcon(0, 0, 1.2, t, { robot: true, walk: (u - 0.2) * 9 }); ctx.restore(); }
     ctx.restore();

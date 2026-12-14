@@ -51,8 +51,8 @@ LINES = [
      "जो पानी तुम आज पी रहे हो, हो सकता है उसे कभी एक डायनासोर ने भी पिया हो!"),
     ("hook", "Kyunki Prithvi ka paani kahin nahi jaata. Wahi paani, baar baar ghoomta rehta hai!",
      "क्योंकि पृथ्वी का पानी कहीं नहीं जाता। वही पानी, बार बार घूमता रहता है!"),
-    ("title", "Toh chalo, aaj chalte hain paani ke saath ek mazedaar safar par: baadal se lekar hamare nal tak!",
-     "तो चलो, आज चलते हैं पानी के साथ एक मज़ेदार सफ़र पर: बादल से लेकर हमारे नल तक!"),
+    ("title", "Chalo, aaj chalte hain paani ke saath ek mazedaar safar par: baadal se lekar hamare nal tak!",
+     "चलो, आज चलते हैं पानी के साथ एक मज़ेदार सफ़र पर, बादल से लेकर हमारे नल तक!"),
     ("sea", "Prithvi ka lagbhag sattaanve pratishat paani samundar mein hai, aur wo khaara hai!",
      "पृथ्वी का लगभग सत्तानवे प्रतिशत पानी समुंदर में है, और वो खारा है!"),
     ("fresh", "Agar Prithvi ka saara paani sau boondein ho, toh meetha paani teen boond se bhi kam hoga!",
@@ -63,13 +63,13 @@ LINES = [
      "ये पानी घूमता कैसे है? सूरज पानी को भाप बनाता है, और भाप से बादल बनते हैं।"),
     ("cycle", "Baadal se baarish hoti hai, aur nadiyaan paani ko wapas samundar tak le jaati hain!",
      "बादल से बारिश होती है, और नदियाँ पानी को वापस समुंदर तक ले जाती हैं!"),
-    ("cycle", "Isi safar ko kehte hain jal chakra, yaani water cycle!",
-     "इसी सफ़र को कहते हैं जल चक्र, यानी वॉटर साइकिल!"),
+    ("cycle", "Isi safar ko kehte hain, jal chakra, yaani water cycle!",
+     "इसी सफ़र को कहते हैं, जल चक्र, यानी वॉटर साइकिल!"),
     # ---- chapter 1: evaporation
     ("ch1", "Pehla kadam: Suraj paani ko udaata hai!",
-     "पहला क़दम: सूरज पानी को उड़ाता है!"),
-    ("evap", "Suraj ki garmi se samundar, nadiyon aur jheelon ka paani, bhaap ban kar upar uth jaata hai.",
-     "सूरज की गर्मी से समुंदर, नदियों और झीलों का पानी, भाप बनकर ऊपर उठ जाता है।"),
+     "पहला क़दम, सूरज पानी को उड़ाता है!"),
+    ("evap", "Suraj ki garmi se samundar, nadiyon aur jheelon ka paani, bhaap ban kar upar chala jaata hai.",
+     "सूरज की गर्मी से समुंदर, नदियों और झीलों का पानी, भाप बनकर ऊपर चला जाता है।"),
     ("evap", "Ise kehte hain water vapour. Ye ek gas hai, jo hamein dikhti bhi nahi!",
      "इसे कहते हैं वॉटर वेपर। ये एक गैस है, जो हमें दिखती भी नहीं!"),
     ("salt", "Aur jaante ho? Samundar ka namak neeche hi reh jaata hai. Upar sirf paani udta hai!",
@@ -80,7 +80,7 @@ LINES = [
      "पेड़ पौधे भी अपने पत्तों से, पानी को भाप बनाकर हवा में छोड़ते हैं।"),
     # ---- chapter 2: condensation
     ("ch2", "Doosra kadam: baadal kaise bante hain?",
-     "दूसरा क़दम: बादल कैसे बनते हैं?"),
+     "दूसरा क़दम, बादल कैसे बनते हैं?"),
     ("cond", "Bhaap upar jaati hai, jahaan hawa thandi hoti hai.",
      "भाप ऊपर जाती है, जहाँ हवा ठंडी होती है।"),
     ("cond", "Thand se bhaap, paani ki nanhi nanhi boondon mein badal jaati hai.",
@@ -93,7 +93,7 @@ LINES = [
      "ये हवा की भाप है, जो ठंडी होकर, वापस पानी बन गई!"),
     # ---- chapter 3: precipitation
     ("ch3", "Teesra kadam: baarish aur barf!",
-     "तीसरा क़दम: बारिश और बर्फ़!"),
+     "तीसरा क़दम, बारिश और बर्फ़!"),
     ("rain", "Baadal ki nanhi boondein aapas mein milkar, badi aur bhaari ho jaati hain.",
      "बादल की नन्ही बूँदें आपस में मिलकर, बड़ी और भारी हो जाती हैं।"),
     ("rain", "Aur jab wo bahut bhaari ho jaati hain, toh baarish ban kar neeche gir padti hain!",
@@ -106,7 +106,7 @@ LINES = [
      "इसी बारिश से खेत हरे होते हैं, और नदियाँ और तालाब भर जाते हैं!"),
     # ---- chapter 4: collection (rivers, sea, groundwater)
     ("ch4", "Chautha kadam: baarish ka paani kahaan jaata hai?",
-     "चौथा क़दम: बारिश का पानी कहाँ जाता है?"),
+     "चौथा क़दम, बारिश का पानी कहाँ जाता है?"),
     ("river", "Bahut saara paani beh kar nadiyon mein jaata hai, aur nadiyaan use samundar tak le jaati hain.",
      "बहुत सारा पानी बहकर नदियों में जाता है, और नदियाँ उसे समुंदर तक ले जाती हैं।"),
     ("glacier", "Garmiyon mein pahaadon ki barf pighal kar, nadiyon mein paani bharti hai.",
@@ -137,8 +137,8 @@ LINES = [
     ("safe", "Gande paani se beemaari ho sakti hai. Isliye hamesha saaf paani hi piyo, aur paani ke bartan dhak kar rakho!",
      "गंदे पानी से बीमारी हो सकती है। इसलिए हमेशा साफ़ पानी ही पियो, और पानी के बर्तन ढककर रखो!"),
     # ---- chapter 6: save water
-    ("ch6", "Aur ab, sabse zaroori baat: paani bachao!",
-     "और अब, सबसे ज़रूरी बात, पानी बचाओ!"),
+    ("ch6", "Ab, sabse zaroori baat: paani bachao!",
+     "अब, सबसे ज़रूरी बात, पानी बचाओ!"),
     ("save", "Paani ghoomta toh rehta hai, par saaf meetha paani bahut kam hai. Isliye har boond keemti hai!",
      "पानी घूमता तो रहता है, पर साफ़ मीठा पानी बहुत कम है। इसलिए हर बूँद क़ीमती है!"),
     ("save", "Brush karte waqt nal band rakho. Aur koi nal tapak raha ho, toh bade logon ko batao.",
@@ -193,8 +193,9 @@ ASSETS = {
 AZURE_VOICE = "hi-IN-MadhurNeural"
 F5_VOICE = "m1"                       # the series narrator
 # per-line seeds and speeds, chosen by faster-whisper checks of every line (others: seed 7, speed 1.05).
-F5_SEEDS = {0: 23, 4: 11}
-F5_SPEEDS = {2: 0.9, 10: 0.9, 46: 0.9, 48: 0.9, 50: 0.85}
+# Voice text avoids ':' (F5 voiced it as a breathy 'h': "kadam-ha"); commas instead. 52 = the series end line (seed 23).
+F5_SEEDS = {0: 23, 4: 11, 21: 23, 24: 11, 34: 23, 46: 23, 52: 23}
+F5_SPEEDS = {2: 0.9, 8: 0.9, 10: 0.9, 44: 0.9, 46: 0.9, 48: 0.9, 50: 0.85}
 PAUSE = {[l[0] for l in LINES].index(q): 3.4 for q in ("quiz", "quiz2")}   # quiz: thinking time (a countdown) after the question
 GAP, SCENE_GAP = 0.3, 0.5             # a little more air between lines than longform.TIMING (kids 5-10)
 HOLD = {"cond": 1.0}                  # a second to see the new cloud

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+@font-face{font-family:"PopXB";src:url("../engine/fonts/Poppins-ExtraBold.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000;}
+/* the halved purple onions in a jute bag (the hook photo): the cut onion rings sit in the middle of the frame */
+#photo{position:absolute;left:-922px;top:179px;width:3400px;height:2270px;background:url("../assets/onion/hook.jpg") 0 0/100% 100%;
+  filter:saturate(1.2) contrast(1.08);}
+#shadeTop{position:absolute;left:0;right:0;top:0;height:900px;
+  background:linear-gradient(180deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.45) 66%,rgba(0,0,0,0) 100%);}
+#shadeBot{position:absolute;left:0;right:0;bottom:0;height:760px;
+  background:linear-gradient(0deg,rgba(0,0,0,.8),rgba(0,0,0,0));}
+.brand{position:absolute;left:64px;top:70px;font-family:"PopBlack";font-size:34px;letter-spacing:3px;color:#fff;
+  border-left:8px solid #FFD60A;padding-left:16px;line-height:1.05;}
+.brand small{display:block;font-family:"PopXB";font-size:18px;letter-spacing:4px;color:#d6dde6;}
+.head{position:absolute;left:0;right:0;top:165px;text-align:center;font-family:"Anton";line-height:1.0;}
+.l{display:block;paint-order:stroke fill;-webkit-text-stroke:14px #000;text-shadow:0 10px 0 rgba(0,0,0,.5);}
+.l1{font-size:280px;color:#E9B8FF;letter-spacing:10px;}
+.l3{display:inline-block;font-size:80px;color:#fff;background:#E0201B;padding:6px 34px 14px;margin-top:16px;
+  -webkit-text-stroke:0;text-shadow:0 6px 0 rgba(0,0,0,.35);border-radius:14px;transform:rotate(-2deg);
+  box-shadow:0 10px 0 rgba(0,0,0,.45);}
+.pill{position:absolute;left:50%;transform:translateX(-50%);top:1700px;white-space:nowrap;
+  font-family:"PopBlack";font-size:50px;color:#111;background:#9BF2A8;border:6px solid #000;border-radius:80px;
+  padding:14px 38px 10px;box-shadow:0 10px 0 rgba(0,0,0,.55);}
+.pill b{color:#7A1FA2;}
+.tag{position:absolute;font-family:"PopBlack";font-size:44px;color:#111;background:#FFD60A;border:5px solid #000;border-radius:16px;
+  padding:4px 22px 0;box-shadow:0 7px 0 rgba(0,0,0,.5);white-space:nowrap;}
+.card{position:absolute;border-radius:40px;background:rgba(10,16,28,.62);border:4px solid rgba(255,255,255,.35);
+  box-shadow:0 18px 30px rgba(0,0,0,.5);}
+svg{position:absolute;overflow:visible;}
+</style></head>
+<body><div id="t">
+<div id="photo"></div>
+<div id="shadeTop"></div>
+<div id="shadeBot"></div>
+<!-- a crying cartoon onion -->
+<div class="card" style="left:50px;top:1150px;width:460px;height:430px;"></div>
+<svg style="left:50px;top:1150px;" width="460" height="430" viewBox="0 0 460 430">
+  <defs>
+    <radialGradient id="og" cx=".38" cy=".4" r=".75"><stop offset="0" stop-color="#F3C6FF"/><stop offset=".5" stop-color="#C46BE0"/><stop offset="1" stop-color="#7A2D99"/></radialGradient>
+    <radialGradient id="tg" cx=".4" cy=".5" r=".7"><stop offset="0" stop-color="#E6F7FF"/><stop offset=".6" stop-color="#6CC8FF"/><stop offset="1" stop-color="#2E8BE0"/></radialGradient>
+  </defs>
+  <g transform="translate(23 -14) scale(0.9)">
+  <!-- leaves -->
+  <path d="M230 120 C 215 70 220 40 200 10" fill="none" stroke="#2F8F3A" stroke-width="16" stroke-linecap="round"/>
+  <path d="M232 120 C 245 75 260 50 285 25" fill="none" stroke="#3FB24C" stroke-width="16" stroke-linecap="round"/>
+  <!-- bulb -->
+  <path d="M230 105 C 300 140 360 200 360 270 C 360 340 300 385 230 385 C 160 385 100 340 100 270 C 100 200 160 140 230 105 Z" fill="url(#og)" stroke="#000" stroke-width="9"/>
+  <path d="M230 112 C 205 180 200 300 230 380 M230 112 C 255 180 260 300 230 380" fill="none" stroke="#7A2D99" stroke-width="4" opacity=".6"/>
+  <ellipse cx="165" cy="225" rx="14" ry="34" fill="#fff" opacity=".5" transform="rotate(20 165 225)"/>
+  <!-- squeezed crying eyes -->
+  <path d="M170 255 L 200 270 L 170 285" fill="none" stroke="#1A0B22" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M290 255 L 260 270 L 290 285" fill="none" stroke="#1A0B22" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M195 330 Q 230 305 265 330" fill="none" stroke="#1A0B22" stroke-width="9" stroke-linecap="round"/>
+  <!-- tears -->
+  <path d="M150 290 C 160 310 172 325 172 340 C 172 355 160 365 150 365 C 140 365 128 355 128 340 C 128 325 140 310 150 290 Z" fill="url(#tg)" stroke="#000" stroke-width="5"/>
+  <path d="M310 290 C 320 310 332 325 332 340 C 332 355 320 365 310 365 C 300 365 288 355 288 340 C 288 325 300 310 310 290 Z" fill="url(#tg)" stroke="#000" stroke-width="5"/>
+  </g>
+</svg>
+<div class="tag" style="left:150px;top:1505px;background:#6CC8FF;">AANSU!</div>
+<!-- the gas rising into a big eye -->
+<div class="card" style="left:570px;top:1060px;width:460px;height:520px;"></div>
+<svg style="left:570px;top:1060px;" width="460" height="520" viewBox="0 0 460 520">
+  <defs>
+    <radialGradient id="ir" cx=".45" cy=".45" r=".6"><stop offset="0" stop-color="#9AD8FF"/><stop offset="1" stop-color="#2A6FB8"/></radialGradient>
+    <filter id="gb"><feGaussianBlur stdDeviation="10"/></filter>
+    <radialGradient id="tg2" cx=".4" cy=".5" r=".7"><stop offset="0" stop-color="#E6F7FF"/><stop offset=".6" stop-color="#6CC8FF"/><stop offset="1" stop-color="#2E8BE0"/></radialGradient>
+  </defs>
+  <!-- eye -->
+  <path d="M60 150 Q 230 20 400 150 Q 230 280 60 150 Z" fill="#FFF4F4" stroke="#000" stroke-width="9"/>
+  <path d="M90 150 Q 230 60 370 150" fill="none" stroke="#F28B8B" stroke-width="5" opacity=".7"/>
+  <circle cx="230" cy="150" r="62" fill="url(#ir)" stroke="#000" stroke-width="6"/>
+  <circle cx="230" cy="150" r="28" fill="#0B1A33"/><circle cx="212" cy="132" r="11" fill="#fff"/>
+  <path d="M120 205 C 128 222 138 234 138 247 C 138 260 128 268 120 268 C 112 268 102 260 102 247 C 102 234 112 222 120 205 Z" fill="url(#tg2)" stroke="#000" stroke-width="5"/>
+  <!-- gas wisps rising up to the eye -->
+  <g fill="#C8F06A" opacity=".85" filter="url(#gb)">
+    <circle cx="200" cy="400" r="50"/><circle cx="268" cy="350" r="44"/><circle cx="210" cy="300" r="36"/><circle cx="262" cy="258" r="28"/>
+  </g>
+  <g fill="#D8FF7A" stroke="#4E6B12" stroke-width="4">
+    <circle cx="200" cy="400" r="24"/><circle cx="268" cy="350" r="21"/><circle cx="210" cy="300" r="18"/><circle cx="262" cy="258" r="14"/><circle cx="236" cy="226" r="10"/><circle cx="150" cy="350" r="13"/><circle cx="322" cy="300" r="12"/>
+  </g>
+</svg>
+<div class="tag" style="left:640px;top:1505px;background:#C8F06A;">KHAAS GAS!</div>
+<div class="brand">MASTI LAB<small>SCIENCE EXPLAINED</small></div>
+<div class="head">
+  <span class="l l1">PYAAZ</span>
+  <span class="l l3">AANSU KYUN AATE HAIN?</span>
+</div>
+<div class="pill">Raaz: ek <b>khaas gas!</b></div>
+</div></body></html>

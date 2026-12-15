@@ -613,7 +613,7 @@ S.acid = (u, sc, t) => {
   text('ACIDIC', 260, 872, { font: '400 54px Anton', fill: '#FF6B6B', ls: '2px', stroke: '#000', lw: 8 });
   text('NORMAL', 820, 872, { font: '400 54px Anton', fill: '#9CFFB8', ls: '2px', stroke: '#000', lw: 8 });
   honeyDrop(540, 1030, 90, { face: true, glow: u > ac ? 30 : 0 });
-  if (u > ac) chip('THODA ACIDIC', 540, 610, u, ac + 0.15, { bg: '#FF6B6B', fg: '#FFFFFF', size: 40 });
+  if (u > ac) chip('ACIDIC ZONE', 540, 610, u, ac + 0.15, { bg: '#FF6B6B', fg: '#FFFFFF', size: 40 });
   // a germ comes close, pulls a sour face and backs off
   if (u > ge) {
     const inK = easeOut((u - ge) / 0.5), outK = easeIn((u - pn - 0.2) / 0.7);

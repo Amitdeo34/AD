@@ -50,8 +50,8 @@ LINES = [
      "शहद में पानी बहुत कम होता है, और चीनी बहुत ज़्यादा!"),
     ("dry", "Koi germ shahad mein aa jaaye, toh shahad uska paani kheench leta hai, aur germ sookh jaata hai!",
      "कोई जर्म शहद में आ जाए, तो शहद उसका पानी खींच लेता है, और जर्म सूख जाता है!"),
-    ("acid", "Upar se shahad thoda acidic bhi hai. Germs ko ye bilkul pasand nahi!",
-     "ऊपर से शहद थोड़ा एसिडिक भी है। जर्म्स को ये बिल्कुल पसंद नहीं!"),
+    ("acid", "Upar se shahad acidic bhi hai. Germs ko ye bilkul pasand nahi!",
+     "ऊपर से शहद एसिडिक भी है। जर्म्स को ये बिल्कुल पसंद नहीं!"),
     ("enzyme", "Madhumakkhiyan phoolon ke ras mein ek khaas enzyme milaati hain, jisse thoda sa hydrogen peroxide banta hai. Ye bhi germs ko rokta hai!",
      "मधुमक्खियाँ फूलों के रस में एक ख़ास एंज़ाइम मिलाती हैं, जिससे थोड़ा सा हाइड्रोजन पेरोक्साइड बनता है। ये भी जर्म्स को रोकता है!"),
     ("fan", "Pankh hila hila kar, ye ras ka faltu paani sukha deti hain!",
@@ -84,7 +84,7 @@ ASSETS = {
 
 AZURE_VOICE = "hi-IN-MadhurNeural"
 F5_VOICE = "m1"                       # the series narrator
-F5_SEEDS = {11: 23}                   # per-line seeds, chosen by speech-recognition checks (11: the series end line)
+F5_SEEDS = {1: 23, 6: 11, 10: 11, 11: 23}                   # per-line seeds, chosen by speech-recognition checks (11: the series end line)
 F5_SPEEDS = {}                        # per-line speeds
 HOLD = {}                             # extra seconds after a scene's last line
 

@@ -181,8 +181,8 @@ AZURE_VOICE = "hi-IN-MadhurNeural"
 F5_VOICE = "m1"                       # the series narrator
 # per-line seeds and speeds, chosen by faster-whisper checks of every line (others: seed 7, speed 1.05).
 # Voice text avoids ':' (F5 voices it as a breathy 'h'); commas instead. 50 = the series end line (seed 23).
-F5_SEEDS = {50: 23}
-F5_SPEEDS = {0: 0.9, 19: 0.9, 30: 0.9, 38: 0.9, 45: 0.9, 47: 0.9}   # a short word at a line start (मई, अब, एक, तो, पहला...) can drop at 1.05
+F5_SEEDS = {3: 11, 10: 11, 50: 23}
+F5_SPEEDS = {0: 0.9, 3: 0.9, 17: 0.9, 19: 0.9, 25: 0.9, 30: 0.9, 38: 0.9, 45: 0.9, 47: 0.9}   # a short word at a line start (मई, अब, एक, तो, पहला...) can drop at 1.05
 PAUSE = {[l[0] for l in LINES].index(q): 3.4 for q in ("quiz", "quiz2")}   # quiz: thinking time (a countdown) after the question
 GAP, SCENE_GAP = 0.3, 0.5             # a little more air between lines than longform.TIMING (kids 5-10)
 HOLD = {"tilt": 0.8, "year": 0.8, "monsoon": 0.8}   # a moment to see the tilt, the year and the rain

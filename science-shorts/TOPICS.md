@@ -31,7 +31,7 @@ and in the description. A YouTube description must not contain `<` or `>` (write
 | lightning | Short | Bijli kaise chamakti hai? | 2026-12-16 17:00 IST |
 | octopus | Short | Octopus ke 3 dil aur neela khoon | 2026-12-16 19:00 IST |
 | honey | Short | Shahad kabhi kharab kyun nahi hota? | 2026-12-17 17:00 IST |
-| seasons | Long | Garmi aur sardi kyun aati hai? (building) | 2026-12-17 18:00 IST |
+| seasons | Long | Garmi aur sardi kyun aati hai? | 2026-12-17 18:00 IST |
 | onion | Short | Pyaaz kaatne par aansu kyun aate hain? | 2026-12-17 19:00 IST |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),

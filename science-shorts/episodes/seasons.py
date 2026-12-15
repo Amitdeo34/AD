@@ -70,8 +70,8 @@ LINES = [
      "पृथ्वी लट्टू की तरह घूमती है। सोचो, उसके बीच से एक सीधी लाइन जाती है, नॉर्थ पोल से साउथ पोल तक।"),
     ("tilt", "Is line ko kehte hain dhuri, yaani axis.",
      "इस लाइन को कहते हैं धुरी, यानी ऐक्सिस।"),
-    ("tilt", "Ye dhuri seedhi khadi nahi hai. Ye lagbhag saadhe teis degree jhuki hui hai!",
-     "ये धुरी सीधी खड़ी नहीं है। ये लगभग साढ़े तेईस डिग्री झुकी हुई है!"),
+    ("tilt", "Lekin dhuri, seedhi khadi nahi hai. Ye lagbhag saadhe teis degree jhuki hui hai!",
+     "लेकिन धुरी, सीधी खड़ी नहीं है। ये लगभग साढ़े तेईस डिग्री झुकी हुई है!"),
     ("year", "Prithvi ek saal mein, Suraj ka ek poora chakkar lagaati hai.",
      "पृथ्वी एक साल में, सूरज का एक पूरा चक्कर लगाती है।"),
     ("year", "Poore safar mein, uska jhukaav hamesha ek hi taraf rehta hai.",
@@ -84,7 +84,7 @@ LINES = [
     ("ch3", "Teesra raaz: seedhi dhoop aur tirchhi dhoop!",
      "तीसरा राज़, सीधी धूप और तिरछी धूप!"),
     ("torch", "Ghar par ek torch lo, aur use kaagaz par bilkul seedha chamkao. Roshni ka ek chhota, chamakdaar gola banega!",
-     "घर पर एक टॉर्च लो, और उसे काग़ज़ पर बिल्कुल सीधा चमकाओ। रोशनी का एक छोटा, चमकदार गोला बनेगा!"),
+     "घर पर एक टॉर्च लो, और उसे कागज़ पर बिल्कुल सीधा चमकाओ। रोशनी का एक छोटा, चमकदार गोला बनेगा!"),
     ("torch", "Ab torch ko tirchha karo. Wahi roshni, bade hisse mein phail jaati hai, aur halki ho jaati hai!",
      "अब टॉर्च को तिरछा करो। वही रोशनी, बड़े हिस्से में फैल जाती है, और हल्की हो जाती है!"),
     ("sunangle", "Suraj ki dhoop bhi aisi hi hai. Garmiyon mein dhoop seedhi padti hai, isliye zameen zyaada garam hoti hai.",
@@ -181,8 +181,8 @@ AZURE_VOICE = "hi-IN-MadhurNeural"
 F5_VOICE = "m1"                       # the series narrator
 # per-line seeds and speeds, chosen by faster-whisper checks of every line (others: seed 7, speed 1.05).
 # Voice text avoids ':' (F5 voices it as a breathy 'h'); commas instead. 50 = the series end line (seed 23).
-F5_SEEDS = {3: 11, 11: 23, 50: 23}
-F5_SPEEDS = {0: 0.9, 3: 0.9, 10: 0.95, 17: 0.9, 19: 0.9, 25: 0.9, 30: 0.9, 38: 0.9, 45: 0.9, 47: 0.9}   # a short word at a line start (मई, अब, एक, तो, पहला...) can drop at 1.05
+F5_SEEDS = {3: 11, 11: 23, 12: 11, 34: 11, 50: 23}
+F5_SPEEDS = {0: 0.9, 3: 0.9, 10: 0.95, 12: 0.9, 17: 0.9, 19: 0.9, 25: 0.9, 30: 0.9, 38: 0.9, 45: 0.9, 46: 0.9, 47: 0.9}   # a short word at a line start (मई, अब, एक, तो, पहला...) can drop at 1.05
 PAUSE = {[l[0] for l in LINES].index(q): 3.4 for q in ("quiz", "quiz2")}   # quiz: thinking time (a countdown) after the question
 GAP, SCENE_GAP = 0.3, 0.5             # a little more air between lines than longform.TIMING (kids 5-10)
 HOLD = {"tilt": 0.8, "year": 0.8, "monsoon": 0.8}   # a moment to see the tilt, the year and the rain

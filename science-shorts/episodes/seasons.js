@@ -368,7 +368,7 @@ S.tilt = (u, sc, t) => {
   LK.space(t, { tint: '#1E88E5' });
   const GX = 760, GY = 480, R = 270;
   const ln = c('line'), ax = clamp((u - ln + 0.2) / 0.8);
-  const jh = c('jhuki') - 0.6, tq = ease((u - jh) / 1.4), tilt = 23.5 * tq;
+  const jh = c('khadi') - 0.3, tq = ease((u - jh) / 1.4), tilt = 23.5 * tq;   // tilts as the voice says it is not upright
   // spin arrow around the globe (it spins like a top)
   SE.spinArrow(GX, GY - R * 0.62, R * 0.95, R * 0.22, 0.25, Math.PI * 0.75, '#FFD23F', 10, LK.fin(u, c('ghoomti') - 0.2) * (1 - 0.6 * tq));
   // vertical reference line once it tilts
@@ -385,8 +385,8 @@ S.tilt = (u, sc, t) => {
   if (tq > 0.05) {
     ctx.save(); ctx.strokeStyle = C.yellow; ctx.lineWidth = 8; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.arc(GX, GY, R * 1.32, -Math.PI / 2, -Math.PI / 2 + tr); ctx.stroke(); ctx.restore();
-    const lx = GX + Math.sin(tr / 2) * R * 1.32 + 40, ly = GY - Math.cos(tr / 2) * R * 1.32 - 50;
-    chip('23.5°', lx + 40, ly, u, jh + 1.2, { bg: C.yellow, fg: C.ink, size: 54 });
+    // the number sits left of the upright line, clear of the NORTH POLE tag at the axis tip
+    chip('23.5°', GX - 120, GY - R * 1.32 - 22, u, Math.max(jh + 1.2, c('teis') - 0.2), { bg: C.yellow, fg: C.ink, size: 54 });
   }
   // right side: the top, the name of the axis, the tilt
   seTop(1520, 430, 1.25, t, LK.fin(u, c('lattu') - 0.2) * (1 - clamp((u - c('dhuri') + 0.4) / 0.4)));
@@ -399,8 +399,9 @@ S.tilt = (u, sc, t) => {
     text('NORTH POLE SE SOUTH POLE TAK', 0, 48, { font: '800 28px Poppins', ls: '1px', fill: C.yellow });
     ctx.restore();
   }
-  if (u > jh + 0.6) {
-    const k = LK.pop(u, jh + 0.6, 0.45);
+  const lg = Math.max(jh + 0.6, c('lagbhag') - 0.2);
+  if (u > lg) {
+    const k = LK.pop(u, lg, 0.45);
     ctx.save(); ctx.translate(1500, 590); ctx.scale(k, k);
     LK.panel(-300, -90, 600, 180, 1, { r: 26, fill: 'rgba(60,40,0,0.82)', line: C.yellow, lw: 4 });
     text('LAGBHAG 23.5°', 0, -22, { font: '400 76px Anton', ls: '2px', fill: C.yellow });

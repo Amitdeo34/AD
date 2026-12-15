@@ -24,7 +24,7 @@ function kwl(scene, li, word, which = 0) {
 // big word that slams in (scale 1.7 -> 1) at time a
 function slam(str, x, y, u, a, o = {}) {
   if (u < a) return;
-  const k = clamp((u - a) / 0.2), out = o.until !== undefined ? 1 - ease((u - o.until) / 0.2) : 1;
+  const k = clamp((u - a) / 0.2), out = o.until !== undefined ? 1 - ease((u - o.until) / 0.08) : 1;   // quick out: the next slam lands without a double-text frame
   if (out <= 0) return;
   ctx.save(); ctx.translate(x, y); ctx.rotate(o.rot || 0);
   const sc = lerp(1.7, 1, easeOut(k)); ctx.scale(sc, sc);

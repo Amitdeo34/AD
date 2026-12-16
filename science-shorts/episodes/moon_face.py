@@ -34,6 +34,11 @@ Facts used (kept simple; the only numbers are "lagbhag 27 din", 1959 and 2019):
     3 January 2019: "the first spacecraft ever to do so"; The Planetary Society, "Chang'e-4 and Yutu-2: China's mission to the Moon's farside": "the
     first farside landing ever")
   - left out: an India link (Chandrayaan); no licence-clean photo and the Short is already full
+
+Voice notes (F5, voice m1, speed 1.05):
+  - line 8 starts with "Kuch log": every take that began with "पीछे" got an extra sound in front of it
+  - line 10 says the year in English ("नाइनटीन फिफ्टी नाइन"): "उन्नीस सौ उनसठ" came out slurred in every take
+  - the end line is the series take copied from build/gecko/voice/f5_11_e25425f9.wav (seed 23)
 """
 
 TITLE = "Chaand ka ek hi chehra kyun dikhta hai?"
@@ -64,7 +69,7 @@ LINES = [
     ("sun", "Amavasya par jab Chaand hamein nahi dikhta, tab peeche wala hissa poori dhoop mein chamakta hai!",
      "अमावस्या पर जब चाँद हमें नहीं दिखता, तब पीछे वाला हिस्सा पूरी धूप में चमकता है!"),
     ("luna", "Far side ki pehli photo 1959 mein, Soviet yaan Luna 3 ne kheenchi thi!",
-     "फार साइड की पहली फोटो, उन्नीस सौ उनसठ में, सोवियत यान लूना थ्री ने खींची थी!"),
+     "फार साइड की पहली फोटो, नाइनटीन फिफ्टी नाइन में, सोवियत यान लूना थ्री ने खींची थी!"),
     ("lander", "China ka Chang'e 4, 2019 mein, wahan utarne wala pehla yaan bana!",
      "चीन का चांग ई फोर, दो हजार उन्नीस में, वहाँ उतरने वाला पहला यान बना!"),
     ("cta", "Aise hi mazedaar science ke liye Masti Lab ko subscribe karo!",
@@ -93,7 +98,7 @@ ASSETS = {
 
 AZURE_VOICE = "hi-IN-MadhurNeural"
 F5_VOICE = "m1"                       # the series narrator
-F5_SEEDS = {0: 23, 3: 23, 10: 11, 12: 23}                   # per-line seeds, chosen by speech-recognition checks (12: the series end line)
+F5_SEEDS = {0: 23, 3: 23, 12: 23}     # per-line seeds, chosen by speech checks (faster-whisper small + medium); 12: the series end line
 F5_SPEEDS = {}                        # per-line speeds
 HOLD = {"slow": 0.5, "sun": 0.6}      # extra seconds after a scene's last line (so the end state can be read)
 

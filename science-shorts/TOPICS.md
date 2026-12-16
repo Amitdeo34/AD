@@ -35,7 +35,7 @@ and in the description. A YouTube description must not contain `<` or `>` (write
 | onion | Short | Pyaaz kaatne par aansu kyun aate hain? | 2026-12-17 19:00 IST |
 | rainbow | Short | Indradhanush kaise banta hai? | 2026-12-18 17:00 IST |
 | photosynthesis | Long | Ped khana kaise banate hain? (building) | 2026-12-18 18:00 IST |
-| moon_face | Short | Chaand ka ek hi chehra kyun dikhta hai? (building) | 2026-12-18 19:00 IST |
+| moon_face | Short | Chaand ka ek hi chehra kyun dikhta hai? | 2026-12-18 19:00 IST |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).

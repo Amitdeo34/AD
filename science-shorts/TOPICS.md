@@ -30,18 +30,19 @@ and in the description. A YouTube description must not contain `<` or `>` (write
 
 | Slug | Format | Topic | Planned |
 |---|---|---|---|
-| honey | Short | Shahad kabhi kharab kyun nahi hota? | 2026-12-17 17:00 IST |
+| honey | Short | Shahad kabhi kharab kyun nahi hota? | on hold (Shorts paused) |
 | abcd | Long | A for Apple: funny, realistic A to Z alphabet (building) | 2026-12-17 14:30 IST |
-| onion | Short | Pyaaz kaatne par aansu kyun aate hain? | 2026-12-17 19:00 IST |
-| rainbow | Short | Indradhanush kaise banta hai? | 2026-12-18 17:00 IST |
+| seasons | Long | Garmi aur sardi kyun aati hai? | 2026-12-17 18:00 IST |
+| animal_sounds | Long | Janwaron ki awaaz: realistic animal sounds quiz (building) | 2026-12-18 14:30 IST |
+| onion | Short | Pyaaz kaatne par aansu kyun aate hain? | on hold (Shorts paused) |
+| rainbow | Short | Indradhanush kaise banta hai? | on hold (Shorts paused) |
 | photosynthesis | Long | Ped khana kaise banate hain? | 2026-12-18 18:00 IST |
-| moon_face | Short | Chaand ka ek hi chehra kyun dikhta hai? | 2026-12-18 19:00 IST |
-| seasons | Long | Garmi aur sardi kyun aati hai? | 2026-12-19 18:00 IST |
+| moon_face | Short | Chaand ka ek hi chehra kyun dikhta hai? | on hold (Shorts paused) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).
 
-## Shorts, next up
+## Shorts, next up (PAUSED since 2026-12-16: the user asked for long videos only, for watch time)
 
 | # | Slug | Hook (Hinglish) | Key fact to check |
 |---|---|---|---|
@@ -65,6 +66,21 @@ counting video, space facts, "Sharir ke andar safar" (journey inside the body).
 | 18 | green_leaf | Patte hare kyun hote hain? | Chlorophyll absorbs red and blue light, reflects green |
 
 ## Long videos, next up
+
+From 2026-12-16: two long videos a day (14:30 and 18:00 IST), realistic visuals (real photos and clips),
+end line asks for like + subscribe. 14:30 slot: kids-learning topics; 18:00 slot: science explainers.
+
+Kids-learning (14:30 IST):
+
+| # | Slug | Title idea | Notes |
+|---|---|---|---|
+| 1 | colours | Rangon ke naam: real cheezon se seekho | Red apple, yellow banana, green leaf... with a guess game |
+| 2 | fruits_veg | Phal aur sabziyon ke naam (Hindi + English) | Real photos, guess by shape and colour |
+| 3 | vehicles | Gaadiyon ke naam aur awaaz | Real vehicles and real sounds (PD/CC0 only) |
+| 4 | body_parts | Hamare sharir ke hisse | Real photos, simple English + Hindi names |
+| 5 | numbers_1_20 | 1 se 20 tak ginti, real cheezon se | Do not repeat the older counting video's style |
+
+Science explainers (18:00 IST):
 
 | # | Slug | Title idea | Chapters |
 |---|---|---|---|

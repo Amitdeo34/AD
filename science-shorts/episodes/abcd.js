@@ -121,7 +121,19 @@ const AB = (() => {
     return v;
   }
   // an object cut out of its plain white (or light) background: flood fill from the border, soft edge, cropped
+  // a round object (a ball) cut out of a normal photo along a circle: spec.disc = [cx, cy, r] as fractions of the width/height/width
+  function dcut(key, ds) {
+    const id = 'dcut|' + key;
+    if (CACHE[id]) return CACHE[id];
+    const im = IMG[key]; if (!im) return null;
+    const r = ds[2] * im.width, d = Math.round(Math.min(1000, 2 * r)), c = LK.mk(d, d), g = c.getContext('2d');
+    g.beginPath(); g.arc(d / 2, d / 2, d / 2 - 1, 0, TAU); g.clip();
+    g.drawImage(im, ds[0] * im.width - r, ds[1] * im.height - r, 2 * r, 2 * r, 0, 0, d, d);
+    return (CACHE[id] = { c, w: d, h: d });
+  }
   function wcut(key, th = 226) {
+    const dsp = Object.values((TL && TL.spec) || {}).find((s) => s && s.photo === key && s.disc);
+    if (dsp) return dcut(key, dsp.disc);
     const id = 'wcut|' + key + '|' + th;
     if (CACHE[id]) return CACHE[id];
     const im = IMG[key]; if (!im) return null;
@@ -311,7 +323,7 @@ AB.letter = (name, u, sc, t) => {
 S.hook = (u, sc, t) => {
   const d = LK.dur(sc), c = (w, n = 0) => AB.cue('hook', w, n), l2 = c('line2') - 0.2;
   const M = [['cat', 'ZZZ...', [0.5, 0.5, 1.0]], ['elephant', 'SPLASH!', [0.5, 0.45, 1.0]], ['lion', 'ROAR!', [0.5, 0.4, 1.0]],
-             ['zebra', 'WOW!', [0.5, 0.5, 1.0]], ['parrot', 'HELLO!', [0.5, 0.4, 1.0]], ['ball', 'BOING!', [0.5, 0.5, 1.0]]];
+             ['zebra', 'WOW!', [0.5, 0.5, 1.0]], ['parrot', 'HELLO!', [0.5, 0.4, 1.0]], ['ball', 'BOING!', [0.68, 0.6, 1.9]]];
   if (u < l2 + 0.35) {
     const step = Math.max(0.45, (l2 - 0.1) / M.length), i = Math.min(M.length - 1, Math.floor(u / step)), v = u - i * step;
     const [key, snd, cm] = M[i];
@@ -323,6 +335,7 @@ S.hook = (u, sc, t) => {
     chip(snd, 1500 + (i % 2) * 80, 640 - (i % 3) * 60, v, 0.05, { bg: ['#FFD23F', '#4FC3F7', '#FF7043', '#B2FF59', '#FF80AB', '#FFD23F'][i], fg: AB.INK, size: 54, rot: i % 2 ? -0.07 : 0.07, line: '#FFFFFF' });
     AB.sticker('A SE Z TAK!', W / 2, 170, '900 140px Poppins', '#FFD23F', { lw: 30 });
     if (u > c('har') - 0.1) { const k = LK.pop(u, c('har') - 0.1, 0.4); ctx.save(); ctx.translate(W / 2, 320); ctx.scale(k, k); AB.sticker('HAR LETTER, EK SURPRISE!', 0, 0, '900 72px Poppins', '#FFFFFF', { lw: 20 }); ctx.restore(); }
+    chip('TAIYAAR HO?', W / 2, 460, u, c('taiyaar') - 0.1, { bg: '#FF3B3B', fg: '#FFFFFF', size: 64, rot: -0.03, line: '#FFFFFF' });
     ctx.restore();
   }
   if (u > l2) {
@@ -361,8 +374,7 @@ S.title = (u, sc, t) => {
       ctx.restore();
     }
   });
-  chip('TAIYAAR HO?', W / 2, 150, u, 0.05, { bg: '#FFFFFF', fg: AB.INK, size: 50, until: ch, line: '#FF3B3B' });
-  chip('A TO Z MASTI!', W / 2, 150, u, ch, { bg: '#FFD23F', fg: AB.INK, size: 58, rot: -0.03, line: '#FFFFFF' });
+  chip('A TO Z MASTI!', W / 2, 150, u, Math.max(0.05, ch), { bg: '#FFD23F', fg: AB.INK, size: 58, rot: -0.03, line: '#FFFFFF' });
   AB.brand(t);
 };
 

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- YouTube thumbnail (1280x720) for the long video "A for Apple B for Ball" (ABCD for kids, Masti Lab).
+     node render_thumbnail.cjs abcd_thumbnail.html out.png 1280 720
+     Realistic: real Wikimedia Commons photos (apple, football, sleeping cat) in white photo cards on a bright sky,
+     big rainbow "ABCD" letters and a short Hinglish line. No drawn faces. -->
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+@font-face{font-family:"PopXB";src:url("../engine/fonts/Poppins-ExtraBold.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1280px;height:720px;overflow:hidden;
+  background:linear-gradient(180deg,#1E96E8 0%,#5DBDF6 55%,#BDE7FF 100%);}
+.cloud{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(255,255,255,.75) 45%,rgba(255,255,255,0) 70%);}
+#sunglow{position:absolute;left:-160px;top:-200px;width:560px;height:560px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,245,190,.85) 0%,rgba(255,230,120,.35) 40%,rgba(255,230,120,0) 70%);}
+.card{position:absolute;background-color:#fff;border:12px solid #fff;border-radius:30px;
+  box-shadow:0 14px 0 rgba(10,30,70,.28),0 22px 40px rgba(10,30,70,.35);background-repeat:no-repeat;}
+#apple{left:700px;top:40px;width:330px;height:300px;transform:rotate(-5deg);
+  background-image:url("../assets/abcd/apple.jpg");background-size:290px auto;background-position:50% 50%;}
+#ball{left:1000px;top:250px;width:250px;height:250px;transform:rotate(6deg);
+  background-image:url("../assets/abcd/ball.jpg");background-size:960px auto;background-position:-544px -461px;}
+#cat{left:720px;top:380px;width:330px;height:300px;transform:rotate(3deg);
+  background-image:url("../assets/abcd/cat.jpg");background-size:420px auto;background-position:-40px -60px;}
+.tag{position:absolute;font-family:"PopBlack";font-size:34px;color:#fff;padding:2px 18px 0;border-radius:14px;
+  border:4px solid #0B1F4A;box-shadow:0 6px 0 rgba(10,30,70,.45);white-space:nowrap;}
+#tA{left:760px;top:24px;background:#FF3B3B;transform:rotate(-6deg);}
+#tB{left:1060px;top:230px;background:#FF7A00;transform:rotate(5deg);}
+#tC{left:790px;top:640px;background:#FFB300;color:#0B1F4A;transform:rotate(2deg);}
+.big{position:absolute;top:30px;left:34px;font-family:"PopBlack";font-size:250px;line-height:1;letter-spacing:-6px;white-space:nowrap;}
+.big span{display:inline-block;paint-order:stroke fill;-webkit-text-stroke:18px #0B1F4A;text-shadow:0 12px 0 rgba(10,30,70,.45);}
+.a{color:#FF3B3B;transform:rotate(-6deg);} .b{color:#FF9100;transform:translateY(18px) rotate(4deg);}
+.c{color:#2ECC40;transform:rotate(-3deg);} .d{color:#2979FF;transform:translateY(14px) rotate(5deg);}
+.pill{position:absolute;left:56px;top:340px;white-space:nowrap;font-family:"PopBlack";font-size:70px;color:#fff;
+  background:#E0201B;border:6px solid #0B1F4A;border-radius:22px;padding:6px 34px 0;transform:rotate(-2deg);
+  box-shadow:0 10px 0 rgba(10,30,70,.45);}
+.sub{position:absolute;left:66px;top:488px;white-space:nowrap;font-family:"PopBlack";font-size:46px;color:#0B1F4A;
+  background:#FFD23F;border:6px solid #0B1F4A;border-radius:50px;padding:6px 30px 0;transform:rotate(1.5deg);
+  box-shadow:0 8px 0 rgba(10,30,70,.45);}
+.brand{position:absolute;left:58px;bottom:34px;font-family:"PopBlack";font-size:30px;letter-spacing:3px;color:#fff;
+  border-left:8px solid #FFD23F;padding-left:14px;line-height:1.05;text-shadow:0 3px 6px rgba(10,30,70,.6);}
+.brand small{display:block;font-family:"PopXB";font-size:15px;letter-spacing:4px;color:#E8F6FF;}
+</style></head>
+<body><div id="t">
+<div id="sunglow"></div>
+<div class="cloud" style="left:520px;top:-60px;width:360px;height:200px;"></div>
+<div class="cloud" style="left:980px;top:560px;width:420px;height:220px;"></div>
+<div class="cloud" style="left:-80px;top:560px;width:520px;height:240px;"></div>
+<div class="card" id="apple"></div>
+<div class="card" id="cat"></div>
+<div class="card" id="ball"></div>
+<div class="tag" id="tA">A for Apple</div>
+<div class="tag" id="tB">B for Ball</div>
+<div class="tag" id="tC">C for Cat</div>
+<div class="big"><span class="a">A</span><span class="b">B</span><span class="c">C</span><span class="d">D</span></div>
+<div class="pill">A se Z tak!</div>
+<div class="sub">Hindi mein, masti se</div>
+<div class="brand">MASTI LAB<small>MASTI SE SEEKHO</small></div>
+</div></body></html>

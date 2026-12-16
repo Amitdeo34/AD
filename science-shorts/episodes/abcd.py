@@ -93,12 +93,12 @@ LETTERS = [
 ]
 
 LINES = [
-    ("hook", "A se Z tak, har letter ke saath ek mazedaar surprise!",
-     "ए से जेड तक, हर लेटर के साथ एक मजेदार सरप्राइज!"),
+    ("hook", "A se Z tak, har letter ke saath ek mazedaar surprise! Taiyaar ho?",
+     "ए से जेड तक, हर लेटर के साथ एक मजेदार सरप्राइज! तैयार हो?"),
     ("hook", "Koi soond se nahata hai, koi kaagaz kha jaata hai!",
      "कोई सूंड से नहाता है, कोई कागज खा जाता है!"),
-    ("title", "Taiyaar ho? Chalo, seekhte hain ABCD!",
-     "तैयार हो? चलो, सीखते हैं ए बी सी डी!"),
+    ("title", "Chalo, seekhte hain ABCD!",
+     "चलो, सीखते हैं ए बी सी डी!"),
 ]
 for _k, _n, _w, _wv, _g, _gv in LETTERS:
     _L = _k.upper()
@@ -143,7 +143,48 @@ LINES += [
 HIGHLIGHT = {w.lower().split()[0] for _, _, w, _, _, _ in LETTERS} | {"abcd", "subscribe", "like", "shabaash", "mazedaar"}
 
 # photos from Wikimedia Commons: key -> (file title, licence, author). Only public domain, CC0 and CC BY.
-ASSETS = {}
+ASSETS = {
+    "apple": ("File:Honeycrisp-Apple.jpg", "CC0", "Evan-Amos"),
+    "ball": ("File:Football on fall ground (Unsplash).jpg", "CC0", "C MA chancema"),
+    "ball2": ("File:Colección Balones deportivos.jpg", "CC BY 4.0", "Rjcastillo"),
+    "cat": ("File:Sleeping cat on her back.jpg", "CC BY 2.0", "Umberto Salvagnin"),
+    "dog": ("File:An Indian Pariah Dog.jpg", "CC0", "Amogh Tripathi"),
+    "elephant": ("File:Take a shower (7039503877).jpg", "CC BY 2.0", "Alias 0591 from the Netherlands"),
+    "fish": ("File:Bicolored goldfish (Carassius auratus) swimming in Lucknow Zoo Aquarium 01.jpg", "CC0", "Gkm563"),
+    "hen": ("File:Just a barnyard hen. (Gallus gallus domesticus) (11177385473).jpg", "CC0", "Bernard Spragg. NZ"),
+    "icecream": ("File:Ice cream cone with spoon.jpg", "CC0", "Thegreatmutata"),
+    "icecream2": ("File:Es krim cone rasa taro.jpg", "CC BY 4.0", "Skylar.ire"),
+    "jug": ("File:Water jug.JPG", "Public domain", "Antonio Borrillo"),
+    "kite": ("File:Kites.. (39206780695).jpg", "CC0", "Bernard Spragg. NZ"),
+    "kite2": ("File:Sky, Cloud and Kite (10359735263).jpg", "CC BY 2.0", "Yoshikazu Takada"),
+    "lion": ("File:Lion, Mid-Roar.jpg", "CC BY 2.0", "Justin Hall"),
+    "mango": ("File:Irwin Mango 20110726.jpg", "Public domain", "Evo101469"),
+    "mango2": ("File:Fresh mangoes and bananas.JPG", "Public domain", "Surfsupusa"),
+    "nest": ("File:NEST WITH EGG.jpg", "CC0", "Divya Chinnasamy"),
+    "nest2": ("File:Cardinal nest with eggs.jpg", "CC0", "Narasimhamurthy Gannavarapu"),
+    "orange": ("File:Oranges blood vs regular.jpg", "Public domain", "Shadiac"),
+    "orange2": ("File:Ambersweet oranges.jpg", "Public domain", "USDA ARS"),
+    "parrot": ("File:Indian Parrot . Rose Ringed Parakeet.jpg", "CC BY 4.0", "Amrit Raisar"),
+    "queen": ("File:Queen chess.jpg", "CC0", "Stefano Bucciarelli"),
+    "rabbit": ("File:Rabbit resting.jpg", "CC0", "Wilfredo Rodríguez"),
+    "rabbit2": ("File:Kaninchen auf Norderney 01.jpg", "CC BY 4.0", "Stephan Sprinz"),
+    "tomato": ("File:Solanum lycopersicum 'Kentucky Beefsteak' (tomato), fruit (SaatPilot).jpg", "CC BY 4.0", "Steffen Bauer SaatPilot"),
+    "umbrella": ("File:Rain on a blue umbrella.jpg", "CC0", "CorraleH"),
+    "van": ("File:School Van - Sargachi - Murshidabad 2014-11-11 8884.JPG", "CC BY 3.0", "Biswarup Ganguly"),
+    "watch": ("File:Admes wristwatch.jpg", "CC BY 3.0", "Kanderstegen"),
+    "watch2": ("File:\"WIN\" wristwatch.JPG", "Public domain", "unknown"),
+    "xylophone": ("File:African xylophone (12050242326).jpg", "CC BY 2.0", "Thomas Quine"),
+    "xylophone2": ("File:Berlin Wurlitzer Xylophone.jpg", "Public domain", "Andreas Praefcke"),
+    "yak": ("File:Saddled yak at Pangong Lake Ladakh.jpg", "CC BY 4.0", "Lianguanlun"),
+    "zebra": ("File:Zebra Allwetterzoo Münster.jpg", "CC BY 3.0", "Pro2"),
+    "egg": ("File:Egg upright.jpg", "Public domain", "Paolo Neo"),
+    "earth": ("File:The Earth seen from Apollo 17.jpg", "Public domain", "NASA / Apollo 17 crew"),
+}
+# not fetched by ASSETS: sun.jpg (copied from assets/photosynthesis) and goat.jpg / vgoat_*.jpg (frames of a Commons video)
+EXTRA_CREDITS = [
+    "Goats mowing Sunnyvale landfill.webm (video, frames used for the G scene) | CC BY 4.0 | Kat Walsh | https://commons.wikimedia.org/wiki/File:Goats_mowing_Sunnyvale_landfill.webm",
+    "The Sun by the Atmospheric Imaging Assembly of NASA's Solar Dynamics Observatory - 20100819.jpg | Public domain | NASA/SDO (AIA) | https://commons.wikimedia.org/wiki/File:The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg",
+]
 
 AZURE_VOICE = "hi-IN-MadhurNeural"
 F5_VOICE = "m1"                       # the series narrator
@@ -196,6 +237,7 @@ CAM = {}                                    # per-letter camera moves [[cx, cy, 
 CLIPS = {"g": {"key": "vgoat", "n": 108, "fps": 12, "loop": False}}   # real Commons video, frames 12-21 s of "Goats mowing Sunnyvale landfill"
 OBJ_SIZE = {}                               # per-letter size of a cut-out object (px, larger side)
 TH = {}                                     # per-letter white threshold for the cut-out
+DISC = {"b": [0.697, 0.611, 0.124]}         # a round object cut out along a circle [cx, cy, r] (fractions of w, h, w)
 
 
 def _letter_spec(k, word):
@@ -211,6 +253,8 @@ def _letter_spec(k, word):
         sp["size"] = OBJ_SIZE[k]
     if k in TH:
         sp["th"] = TH[k]
+    if k in DISC:
+        sp["disc"] = DISC[k]
     if "inset" in v:
         sp["inset"] = {"photo": v["inset"][0], "at": v["inset"][1], **v.get("inset_opt", {})}
     if k in GROUPS:

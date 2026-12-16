@@ -146,7 +146,6 @@ HIGHLIGHT = {w.lower().split()[0] for _, _, w, _, _, _ in LETTERS} | {"abcd", "s
 ASSETS = {
     "apple": ("File:Honeycrisp-Apple.jpg", "CC0", "Evan-Amos"),
     "ball": ("File:Football on fall ground (Unsplash).jpg", "CC0", "C MA chancema"),
-    "ball2": ("File:Colección Balones deportivos.jpg", "CC BY 4.0", "Rjcastillo"),
     "cat": ("File:Sleeping cat on her back.jpg", "CC BY 2.0", "Umberto Salvagnin"),
     "dog": ("File:An Indian Pariah Dog.jpg", "CC0", "Amogh Tripathi"),
     "elephant": ("File:Take a shower (7039503877).jpg", "CC BY 2.0", "Alias 0591 from the Netherlands"),
@@ -154,27 +153,31 @@ ASSETS = {
     "hen": ("File:Just a barnyard hen. (Gallus gallus domesticus) (11177385473).jpg", "CC0", "Bernard Spragg. NZ"),
     "icecream": ("File:Ice cream cone with spoon.jpg", "CC0", "Thegreatmutata"),
     "icecream2": ("File:Es krim cone rasa taro.jpg", "CC BY 4.0", "Skylar.ire"),
-    "jug": ("File:Water jug.JPG", "Public domain", "Antonio Borrillo"),
-    "kite": ("File:Kites.. (39206780695).jpg", "CC0", "Bernard Spragg. NZ"),
-    "kite2": ("File:Sky, Cloud and Kite (10359735263).jpg", "CC BY 2.0", "Yoshikazu Takada"),
+    "jug2": ("File:Water jug in the courtyard (5374138852).jpg", "CC BY 2.0", "McKay Savage"),
+    "jug3": ("File:Geëmailleerde waterkan - INDUS V01647.JPG", "CC0", "INDUS collection"),
+    "kite": ("File:Multicolored kite.jpg", "CC BY 4.0", "Hindustanilanguage"),
     "lion": ("File:Lion, Mid-Roar.jpg", "CC BY 2.0", "Justin Hall"),
     "mango": ("File:Irwin Mango 20110726.jpg", "Public domain", "Evo101469"),
-    "mango2": ("File:Fresh mangoes and bananas.JPG", "Public domain", "Surfsupusa"),
     "nest": ("File:NEST WITH EGG.jpg", "CC0", "Divya Chinnasamy"),
     "nest2": ("File:Cardinal nest with eggs.jpg", "CC0", "Narasimhamurthy Gannavarapu"),
     "orange": ("File:Oranges blood vs regular.jpg", "Public domain", "Shadiac"),
     "orange2": ("File:Ambersweet oranges.jpg", "Public domain", "USDA ARS"),
     "parrot": ("File:Indian Parrot . Rose Ringed Parakeet.jpg", "CC BY 4.0", "Amrit Raisar"),
+    "parrot2": ("File:A Parakeet Portrait - Flickr - VinothChandar.jpg", "CC BY 2.0", "Vinoth Chandar"),
+    "parrot3": ("File:Green Parrot with Red Beak.jpg", "CC0", "DC10DD"),
     "queen": ("File:Queen chess.jpg", "CC0", "Stefano Bucciarelli"),
+    "queen2": ("File:Reina (8196553200).jpg", "CC BY 2.0", "Juanedc"),
     "rabbit": ("File:Rabbit resting.jpg", "CC0", "Wilfredo Rodríguez"),
-    "rabbit2": ("File:Kaninchen auf Norderney 01.jpg", "CC BY 4.0", "Stephan Sprinz"),
     "tomato": ("File:Solanum lycopersicum 'Kentucky Beefsteak' (tomato), fruit (SaatPilot).jpg", "CC BY 4.0", "Steffen Bauer SaatPilot"),
-    "umbrella": ("File:Rain on a blue umbrella.jpg", "CC0", "CorraleH"),
+    "umbrella": ("File:Divine shelter.jpg", "CC BY 2.0", "vinodbahal"),
+    "umbrella2": ("File:Red umbrella1.jpg", "CC BY 4.0", "Mary and Andrew"),
+    "umbrella3": ("File:Pathein Umbrella.jpg", "CC0", "Sasint"),
     "van": ("File:School Van - Sargachi - Murshidabad 2014-11-11 8884.JPG", "CC BY 3.0", "Biswarup Ganguly"),
+    "van2": ("File:Maruti Van (Suzuki Carry) & Tata Estate (both built in India in the 1990s) (17159078311).jpg", "CC BY 2.0", "Andrew Bone"),
     "watch": ("File:Admes wristwatch.jpg", "CC BY 3.0", "Kanderstegen"),
-    "watch2": ("File:\"WIN\" wristwatch.JPG", "Public domain", "unknown"),
     "xylophone": ("File:African xylophone (12050242326).jpg", "CC BY 2.0", "Thomas Quine"),
-    "xylophone2": ("File:Berlin Wurlitzer Xylophone.jpg", "Public domain", "Andreas Praefcke"),
+    "xylophone3": ("File:Toy xylophone.jpg", "CC BY 2.0", "Frédérique Voisin-Demery"),
+    "xylophone4": ("File:Ksylofon ubt 0053.jpeg", "CC BY 2.5", "Tomasz Sienicki"),
     "yak": ("File:Saddled yak at Pangong Lake Ladakh.jpg", "CC BY 4.0", "Lianguanlun"),
     "zebra": ("File:Zebra Allwetterzoo Münster.jpg", "CC BY 3.0", "Pro2"),
     "egg": ("File:Egg upright.jpg", "Public domain", "Paolo Neo"),
@@ -213,18 +216,18 @@ VIS = {
     "f": dict(col="#1E88E5", fx="bubbles", act="push", snd=("BLUB BLUB!", "aankhein"), fact="AANKHEIN KHOL KAR NEEND!"),
     "g": dict(col="#7C4DFF", act="push", snd=("CHOMP!", "kaagaz"), fact="KAAGAZ BHI?!"),
     "h": dict(col="#D500F9", act="push", snd=("CLUCK!", "anda"), fact="ROZ LAGBHAG EK ANDA!", inset=("egg", "anda")),
-    "i": dict(col="#F50057", kind="obj", act="wobble", snd=("DRIP DRIP!", "pighal"), fact="JALDI KHAO!"),
+    "i": dict(col="#F50057", act="push", snd=("DRIP DRIP!", "pighal"), fact="JALDI KHAO!"),
     "j": dict(col="#FF5252", kind="obj", act="tilt", snd=("GLUG GLUG!", "gat"), fact="THANDA THANDA PAANI!"),
     "k": dict(col="#FF9100", act="sway", snd=("WHOOSH!", "udi"), fact="AASMAAN MEIN OONCHI!"),
     "l": dict(col="#FFC400", act="shake", snd=("ROAR!", "dahaadta"), fact="DOOR TAK JAATI HAI AWAAZ!"),
-    "m": dict(col="#00C853", kind="obj", act="rays", snd=("YUMMY!", "phalon"), fact="PHALON KA RAJA!"),
+    "m": dict(col="#00C853", act="push", snd=("YUMMY!", "phalon"), fact="PHALON KA RAJA!"),
     "n": dict(col="#00BFA5", act="push", snd=("TWEET TWEET!", "chidiya"), fact="CHIDIYA KA GHAR!"),
-    "o": dict(col="#FF6D00", kind="obj", act="spin", snd=("SLURP!", "rasili"), fact="RASILI PHAANKEIN!", inset=("orange2", "phaankein")),
+    "o": dict(col="#FF6D00", act="push", snd=("SLURP!", "rasili"), fact="RASILI PHAANKEIN!"),
     "p": dict(col="#2979FF", act="push", snd=("HELLO HELLO!", "hello"), fact="BAATEIN DOHRATA HAI!"),
-    "q": dict(col="#AA00FF", kind="obj", act="rays", snd=("CHECK!", "taakatwar"), fact="SABSE TAAKATWAR MOHRA!"),
+    "q": dict(col="#AA00FF", act="push", snd=("CHECK!", "taakatwar"), fact="SABSE TAAKATWAR MOHRA!"),
     "r": dict(col="#F50057", act="hop", snd=("HOP HOP!", "hop"), fact="BAHUT TEZ!"),
     "s": dict(col="#FFAB00", kind="black", act="pulse", snd=("WOW!", "laakhon"), fact="LAAKHON PRITHVI SAMAA JAAYEIN!", inset=("earth", "prithvi")),
-    "t": dict(col="#FF1744", kind="obj", act="wobble", snd=("SURPRISE!", "phal"), fact="TOMATO EK PHAL HAI!", inset=("tomato2", "phal")),
+    "t": dict(col="#FF1744", act="push", snd=("SURPRISE!", "phal"), fact="TOMATO EK PHAL HAI!"),
     "u": dict(col="#00B0FF", fx="rain", act="push", snd=("TIP TIP!", "baarish"), fact="BAARISH MEIN SOOKHE!"),
     "v": dict(col="#64DD17", act="drive", snd=("PEEP PEEP!", "peep"), fact="CHALO SCHOOL!"),
     "w": dict(col="#651FFF", kind="obj", act="tick", snd=("TICK TOCK!", "tick"), fact="SUIYAAN CHALTI RAHEIN!"),
@@ -232,8 +235,25 @@ VIS = {
     "y": dict(col="#FF6E40", act="push", snd=("BRRR!", "barf"), fact="GHANE BAAL, GARAM GARAM!"),
     "z": dict(col="#00C853", act="push", snd=("WOW!", "fingerprint"), fact="HAR ZEBRA ALAG!"),
 }
-PHOTO = {"i": "icecream"}                  # asset keys that are not simply the word
-CAM = {}                                    # per-letter camera moves [[cx, cy, zoom], [cx, cy, zoom]] (photo kinds)
+PHOTO = {"i": "icecream", "o": "orange2", "n": "nest2"}   # asset keys that are not simply the word
+CAM = {                                     # per-letter camera moves [[cx, cy, zoom], [cx, cy, zoom]] (photo kinds)
+    "c": [[0.55, 0.5, 1.0], [0.6, 0.56, 1.15]],
+    "d": [[0.5, 0.36, 1.0], [0.44, 0.3, 1.15]],
+    "e": [[0.55, 0.5, 1.0], [0.58, 0.5, 1.12]],
+    "f": [[0.5, 0.55, 1.0], [0.5, 0.58, 1.15]],
+    "h": [[0.6, 0.45, 1.0], [0.64, 0.42, 1.15]],
+    "i": [[0.45, 0.32, 1.05], [0.45, 0.3, 1.2]],
+    "l": [[0.52, 0.55, 1.6], [0.5, 0.55, 1.9]],
+    "m": [[0.42, 0.45, 1.15], [0.38, 0.45, 1.3]],
+    "n": [[0.5, 0.45, 1.0], [0.5, 0.45, 1.2]],
+    "o": [[0.5, 0.5, 1.0], [0.5, 0.55, 1.12]],
+    "q": [[0.66, 0.5, 1.3], [0.7, 0.45, 1.6]],
+    "r": [[0.42, 0.55, 1.05], [0.45, 0.55, 1.2]],
+}
+SWAP = {                                    # a second photo that fades in at a word: the funny moment
+    "i": {"photo": "icecream2", "at": "pighal-0.1", "cam": [[0.55, 0.42, 1.0], [0.55, 0.45, 1.12]]},
+    "o": {"photo": "orange", "at": "rasili-0.1", "cam": [[0.55, 0.45, 1.0], [0.55, 0.45, 1.12]]},
+}
 CLIPS = {"g": {"key": "vgoat", "n": 108, "fps": 12, "loop": False}}   # real Commons video, frames 12-21 s of "Goats mowing Sunnyvale landfill"
 OBJ_SIZE = {}                               # per-letter size of a cut-out object (px, larger side)
 TH = {}                                     # per-letter white threshold for the cut-out
@@ -255,6 +275,8 @@ def _letter_spec(k, word):
         sp["th"] = TH[k]
     if k in DISC:
         sp["disc"] = DISC[k]
+    if k in SWAP:
+        sp["swap"] = SWAP[k]
     if "inset" in v:
         sp["inset"] = {"photo": v["inset"][0], "at": v["inset"][1], **v.get("inset_opt", {})}
     if k in GROUPS:

@@ -161,9 +161,193 @@ HOLD = {**{k: 0.7 for k, *_ in LETTERS}, "az": 0.6}        # let each letter's f
 TAIL = 3.4
 
 GROUPS = {"a": "A se E", "f": "F se J", "k": "K se O", "p": "P se T", "u": "U se Z"}
+# each letter: colour, photo (kind 'obj' = cut out of a white background, 'photo' = a panel, 'black' = cut out of
+# black), camera move, the funny moment (act), its small sound word and the fact in a few words
+VIS = {
+    "a": dict(col="#FF3B3B", kind="obj", act="bob", snd=("CHHAPAK!", "tairta"), fact="PAANI MEIN TAIRTA HAI!"),
+    "b": dict(col="#FF7A00", kind="obj", act="bounce", snd=("BOING!", "uchhal"), fact="UCHHAL KAR WAPAS!"),
+    "c": dict(col="#FFB300", act="push", fx="zzz", snd=("ZZZ...", "soti"), fact="DIN BHAR NEEND!"),
+    "d": dict(col="#2ECC40", act="push", snd=("WOOF WOOF!", "poonchh"), fact="KHUSH HAI, TOH POONCHH HILAO!"),
+    "e": dict(col="#00B8D4", act="push", snd=("SPLASH!", "nahata"), fact="SOOND SE SHOWER!"),
+    "f": dict(col="#1E88E5", fx="bubbles", act="push", snd=("BLUB BLUB!", "aankhein"), fact="AANKHEIN KHOL KAR NEEND!"),
+    "g": dict(col="#7C4DFF", act="push", snd=("CHOMP!", "kaagaz"), fact="KAAGAZ BHI?!"),
+    "h": dict(col="#D500F9", act="push", snd=("CLUCK!", "anda"), fact="ROZ LAGBHAG EK ANDA!", inset=("egg", "anda")),
+    "i": dict(col="#F50057", kind="obj", act="wobble", snd=("DRIP DRIP!", "pighal"), fact="JALDI KHAO!"),
+    "j": dict(col="#FF5252", kind="obj", act="tilt", snd=("GLUG GLUG!", "gat"), fact="THANDA THANDA PAANI!"),
+    "k": dict(col="#FF9100", act="sway", snd=("WHOOSH!", "udi"), fact="AASMAAN MEIN OONCHI!"),
+    "l": dict(col="#FFC400", act="shake", snd=("ROAR!", "dahaadta"), fact="DOOR TAK JAATI HAI AWAAZ!"),
+    "m": dict(col="#00C853", kind="obj", act="rays", snd=("YUMMY!", "phalon"), fact="PHALON KA RAJA!"),
+    "n": dict(col="#00BFA5", act="push", snd=("TWEET TWEET!", "chidiya"), fact="CHIDIYA KA GHAR!"),
+    "o": dict(col="#FF6D00", kind="obj", act="spin", snd=("SLURP!", "rasili"), fact="RASILI PHAANKEIN!", inset=("orange2", "phaankein")),
+    "p": dict(col="#2979FF", act="push", snd=("HELLO HELLO!", "hello"), fact="BAATEIN DOHRATA HAI!"),
+    "q": dict(col="#AA00FF", kind="obj", act="rays", snd=("CHECK!", "taakatwar"), fact="SABSE TAAKATWAR MOHRA!"),
+    "r": dict(col="#F50057", act="hop", snd=("HOP HOP!", "hop"), fact="BAHUT TEZ!"),
+    "s": dict(col="#FFAB00", kind="black", act="pulse", snd=("WOW!", "laakhon"), fact="LAAKHON PRITHVI SAMAA JAAYEIN!", inset=("earth", "prithvi")),
+    "t": dict(col="#FF1744", kind="obj", act="wobble", snd=("SURPRISE!", "phal"), fact="TOMATO EK PHAL HAI!", inset=("tomato2", "phal")),
+    "u": dict(col="#00B0FF", fx="rain", act="push", snd=("TIP TIP!", "baarish"), fact="BAARISH MEIN SOOKHE!"),
+    "v": dict(col="#64DD17", act="drive", snd=("PEEP PEEP!", "peep"), fact="CHALO SCHOOL!"),
+    "w": dict(col="#651FFF", kind="obj", act="tick", snd=("TICK TOCK!", "tick"), fact="SUIYAAN CHALTI RAHEIN!"),
+    "x": dict(col="#FF4081", kind="obj", act="wobble", snd=("TING TING!", "sur"), fact="PYAARE PYAARE SUR!"),
+    "y": dict(col="#FF6E40", act="push", snd=("BRRR!", "barf"), fact="GHANE BAAL, GARAM GARAM!"),
+    "z": dict(col="#00C853", act="push", snd=("WOW!", "fingerprint"), fact="HAR ZEBRA ALAG!"),
+}
+PHOTO = {"i": "icecream"}                  # asset keys that are not simply the word
+CAM = {}                                    # per-letter camera moves [[cx, cy, zoom], [cx, cy, zoom]] (photo kinds)
+CLIPS = {"g": {"key": "vgoat", "n": 108, "fps": 12, "loop": False}}   # real Commons video, frames 12-21 s of "Goats mowing Sunnyvale landfill"
+OBJ_SIZE = {}                               # per-letter size of a cut-out object (px, larger side)
+TH = {}                                     # per-letter white threshold for the cut-out
+
+
+def _letter_spec(k, word):
+    v = VIS[k]
+    sp = {"brand": False, "col": v["col"], "word": word, "photo": PHOTO.get(k, word.lower().replace(" ", "")),
+          "kind": v.get("kind", "photo"), "act": v.get("act", ""), "fx": v.get("fx"),
+          "snd": {"text": v["snd"][0], "at": v["snd"][1] + "-0.05"}, "fact": {"text": v["fact"], "at": "line2"}}
+    if k in CAM:
+        sp["cam"] = CAM[k]
+    if k in CLIPS:
+        sp["clip"] = {**CLIPS[k], "at": 0}
+    if k in OBJ_SIZE:
+        sp["size"] = OBJ_SIZE[k]
+    if k in TH:
+        sp["th"] = TH[k]
+    if "inset" in v:
+        sp["inset"] = {"photo": v["inset"][0], "at": v["inset"][1], **v.get("inset_opt", {})}
+    if k in GROUPS:
+        sp["chapter"] = GROUPS[k]
+    return sp
+
+
+QUIZ = {"q1": ("l", "Lion", "YE KAUN HAI?"), "q2": ("m", "Mango", "YE KYA HAI?"), "q3": ("u", "Umbrella", "SOCHO SOCHO!"),
+        "q4": ("z", "Zebra", "AAKHRI SAWAAL!")}
 SCENES = {"hook": {"chapter": "Intro", "brand": False}, "title": {"brand": False},
-          **{k: {"brand": False, **({"chapter": GROUPS[k]} if k in GROUPS else {})} for k, *_ in LETTERS},
+          **{k: _letter_spec(k, w) for k, _, w, _, _, _ in LETTERS},
           "guess": {"chapter": "Guess karo!", "brand": False},
-          "q1": {"brand": False}, "q2": {"brand": False}, "q3": {"brand": False}, "q4": {"brand": False},
           "az": {"chapter": "A to Z ek saath!", "brand": False},
           "end": {"chapter": "Shabaash! Bye bye", "brand": False}}
+for _q, (_k, _w, _ask) in QUIZ.items():
+    SCENES[_q] = {"brand": False, "photo": SCENES[_k]["photo"], "ans": _k.upper(), "word": _w, "q": _ask,
+                  "col": VIS[_k]["col"], **({"cam": CAM[_k]} if _k in CAM else {}),
+                  **({"clip": {**CLIPS[_k], "at": 0}} if _k in CLIPS else {})}
+
+
+# ---------------------------------------------------------------- sound effects (synthesised, original)
+def _syn(M):
+    import numpy as np
+    SR = M.SR
+
+    def env(n, a=0.005, tau=0.2):
+        t = np.arange(n) / SR
+        return np.minimum(1, t / a) * np.exp(-t / tau)
+
+    def boing(f0=180, dur=0.55):
+        t = np.arange(int(dur * SR)) / SR
+        f = f0 * (1 + 0.9 * np.exp(-t * 7)) * (1 + 0.25 * np.sin(2 * np.pi * 14 * t) * np.exp(-t * 4))
+        return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(len(t), tau=0.22)
+
+    def chirp(f0=2600, f1=4300, dur=0.09):
+        t = np.arange(int(dur * SR)) / SR
+        f = f0 + (f1 - f0) * t / dur
+        return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / dur)
+
+    def noise(dur, lo, hi, seed, tau):
+        x = M.band_noise(dur, lo, hi, seed)
+        return x * env(len(x), 0.01, tau)
+
+    def horn(dur=0.2):
+        t = np.arange(int(dur * SR)) / SR
+        x = sum(np.sign(np.sin(2 * np.pi * f * t)) * 0.5 for f in (523, 659))
+        return x * np.minimum(1, t / 0.01) * np.minimum(1, (dur - t) / 0.02) * 0.5
+
+    def note(m, dur=0.7):
+        t = np.arange(int(dur * SR)) / SR
+        f = M.hz(m)
+        return (np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * f * 3.9 * t) * np.exp(-t / 0.05)) * env(len(t), 0.002, 0.25)
+
+    return dict(boing=boing, chirp=chirp, noise=noise, horn=horn, note=note)
+
+
+def sfx(put, tl, kw, M):
+    X = _syn(M)
+    sp_all, sc = tl["spec"], tl["scenes"]
+
+    def line_start(scene, n):
+        return tl["lines"][sc[scene]["line"] + n - 1]["s"]
+    for k, *_ in LETTERS:
+        t0, sp = sc[k]["t0"], sp_all[k]
+        put(M.pop(0.16), t0 + 0.45)                             # the letter lands
+        put(M.ding(0.06), kw(tl, k, "for"), pan=0.2)
+        a = t0 + sp["snd"]["at"]
+        if k in "ae":
+            put(X["noise"](0.6, 400, 7000, 3, 0.16) * 0.22, a, pan=0.3)
+        elif k == "b":
+            for i in range(4):
+                put(X["boing"](200 + 30 * i) * 0.2 * 0.6 ** i, a + i * 0.62, pan=0.3)     # each bounce (abcd.js: every 0.62 s)
+        elif k == "c":
+            put(X["note"](55, 1.2) * 0.08, a)
+        elif k in "dpz":
+            put(M.pop(0.14), a, pan=0.3)
+            put(M.pop(0.12), a + 0.25, pan=0.3)
+        elif k == "f":
+            for i in range(6):
+                put(M.pop(0.07), a + i * 0.17, pan=0.4 - 0.15 * i)
+        elif k == "g":
+            for i in range(3):
+                put(X["noise"](0.08, 300, 5000, 10 + i, 0.03) * 0.25, a + i * 0.22, pan=0.3)
+        elif k == "h":
+            put(X["chirp"](900, 700, 0.07) * 0.12, a, pan=0.3)
+            put(X["chirp"](900, 650, 0.09) * 0.12, a + 0.16, pan=0.3)
+        elif k == "i":
+            put(X["note"](88, 0.4) * 0.1, a, pan=0.3)
+            put(X["note"](84, 0.4) * 0.1, a + 0.35, pan=0.3)
+        elif k == "j":
+            for i in range(3):
+                put(X["boing"](120, 0.18) * 0.16, a + i * 0.2, pan=0.2)
+        elif k in "ko":
+            put(M.whoosh(0.2), a - 0.2, pan=0.3)
+        elif k == "l":
+            put(X["noise"](1.1, 60, 700, 7, 0.4) * 0.25, a, pan=0.0)
+        elif k in "mqt":
+            put(M.ding(0.12), a, pan=0.3)
+        elif k == "n":
+            for i in range(2):
+                put(X["chirp"]() * 0.1, a + i * 0.22, pan=0.4)
+        elif k == "r":
+            for i in range(4):
+                put(M.pop(0.13), a + i * 0.42 + 0.21, pan=0.3)
+        elif k == "s":
+            put(M.riser(1.0, 0.4) * 0.15, a - 1.0)
+            put(M.boom(0.5) * 0.18, a)
+        elif k == "u":
+            put(X["noise"](2.0, 2000, 9000, 4, 1.2) * 0.06, a - 0.3)
+        elif k == "v":
+            put(X["horn"]() * 0.18, a, pan=0.3)
+            put(X["horn"]() * 0.18, a + 0.32, pan=0.3)
+        elif k == "w":
+            for i in range(6):
+                put(M.click(0.25 if i % 2 == 0 else 0.18), a + i * 0.5, pan=0.3 * (-1) ** i)
+        elif k == "x":
+            for i, m in enumerate((72, 74, 76, 79, 81, 84)):
+                put(X["note"](m) * 0.13, a + i * 0.17, pan=-0.4 + 0.16 * i)
+        elif k == "y":
+            put(M.whoosh(0.14), a, pan=-0.3)
+    for q in QUIZ:                                              # quiz: tick-tock 3-2-1, then a ding
+        rv = line_start(q, 2) - 0.05
+        put(M.pop(0.13), sc[q]["t0"] + 0.3)
+        for i in range(3):
+            put(M.click(0.3 if i % 2 == 0 else 0.22), rv - 3 + i, pan=0.3 * (-1) ** i)
+        put(M.ding(0.15), rv)
+    t0 = sc["title"]["t0"]
+    for i in range(4):
+        put(M.pop(0.15), t0 + 0.35 + i * 0.16, pan=-0.45 + 0.3 * i)
+    put(M.boom(0.25), kw(tl, "title", "abcd"))
+    t0, i0 = sc["az"]["t0"], sc["az"]["line"]
+    for n in range(1, 5):                                       # a soft pop on every letter of the fast run
+        for w in tl["lines"][i0 + n]["words"]:
+            if len("".join(ch for ch in w["w"] if ch.isalpha())) == 1:
+                put(M.pop(0.09), w["s"] - 0.06, pan=0.2)
+    lk, sb = kw(tl, "end", "like") - 0.2, kw(tl, "end", "subscribe") - 0.25
+    put(M.pop(0.15), lk)
+    put(M.click(0.4), lk + 0.75)
+    put(M.pop(0.15), sb)
+    put(M.click(0.4), sb + 0.7)

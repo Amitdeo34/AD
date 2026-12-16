@@ -208,7 +208,7 @@ F5_SEEDS = {}
 # F5 sets a line's length from its text length, so the short "A, A! A for Apple!" lines came out rushed (about 1.3 s,
 # a letter dropped): each gets a slower speed for about 2.5 s, so small kids hear the letter twice and can join in.
 # Much slower makes F5 leak the end of its reference clip ("...ka tha") before the line.
-_LSPEED = {'a': 0.45, 'b': 0.48, 'c': 0.48, 'd': 0.48, 'e': 0.52, 'f': 0.48, 'g': 0.48, 'h': 0.48, 'i': 0.65, 'j': 0.45,
+_LSPEED = {'a': 0.45, 'b': 0.48, 'c': 0.48, 'd': 0.48, 'e': 0.52, 'f': 0.48, 'g': 0.48, 'h': 0.45, 'i': 0.65, 'j': 0.45,
            'k': 0.52, 'l': 0.52, 'm': 0.55, 'n': 0.55, 'o': 0.45, 'p': 0.52, 'q': 0.76, 'r': 0.55, 's': 0.45, 't': 0.59,
            'u': 0.69, 'v': 0.48, 'w': 0.8, 'x': 0.8, 'y': 0.59, 'z': 0.65}
 F5_SPEEDS = {**{_IDX[k]: _LSPEED[k] for k, *_ in LETTERS},

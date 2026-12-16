@@ -323,6 +323,7 @@ CAM = {"dog": [[0.55, 0.5, 1.02], [0.62, 0.45, 1.12]], "cat": [[0.42, 0.5, 1.05]
        "tiger": [[0.45, 0.45, 1.05], [0.42, 0.42, 1.15]], "crow": [[0.6, 0.45, 1.1], [0.62, 0.42, 1.25]],
        "peacock": [[0.5, 0.55, 1.05], [0.5, 0.6, 1.15]], "frog": [[0.45, 0.4, 1.05], [0.42, 0.38, 1.15]],
        "bee": [[0.38, 0.45, 1.1], [0.32, 0.42, 1.3]]}
+FACT_X = {"donkey": 0.7}      # the fact label sits off-centre where the animal's head is in the middle of the top
 ORDER = [k for _, g, *_ in GROUPS for k, a in ANIMALS.items() if a[0] == g]
 SCENES = {
     "hook": {"chapter": "Intro", "photo": "peacock", "d": _dur("hook"), "env": _env("hook"), "at": HOOK_AT},
@@ -340,7 +341,7 @@ for n, key in enumerate(ORDER, 1):
     g, name, en, call, fact = ANIMALS[key][:5]
     col = next(c[6] for c in GROUPS if c[1] == g)
     SCENES[key] = {"kind": "animal", "photo": key, "cam": CAM.get(key), "name": name, "en": en, "call": call,
-                   "fact": fact, "num": n, "of": len(ORDER), "col": col, "tm": TM,
+                   "fact": fact, "fx": FACT_X.get(key, 0.5), "num": n, "of": len(ORDER), "col": col, "tm": TM,
                    "d1": _dur(key + "_a"), "d2": _dur(key + "_b"), "env1": _env(key + "_a"), "env2": _env(key + "_b")}
 for n, (q, key, *_rest) in enumerate(QUIZ, 1):
     SCENES[q] = {"kind": "quiz", "photo": key, "focus": FOCUS[key], "name": ANIMALS[key][1], "en": ANIMALS[key][2],

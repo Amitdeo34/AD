@@ -271,7 +271,7 @@ S.rules = (u, sc, t) => {
 ['ch1', 'ch2', 'ch3', 'ch4'].forEach((name) => {
   S[name] = (u, sc, t) => {
     const p = AS.sp(name), d = LK.dur(sc), keep = LK.space;
-    LK.space = () => { LK.backdrop(p.bg, u, d, { filter: 'blur(5px) brightness(0.55) saturate(1.2)' }); };
+    LK.space = () => { LK.backdrop(p.bg, u, d, { filter: 'blur(5px) brightness(0.68) saturate(1.25)' }); };
     try { TPL.chapter(u, sc, p, t); } finally { LK.space = keep; }
     AS.border(p.col);
   };
@@ -314,8 +314,9 @@ function animalScene(name, u, sc, t) {
       AS.bars(env, u, s2, cx, nb.y + 190, Math.max(300, Math.min(cwid, 460)), 80, '#FFFFFF', on, 21);
     }
     // the fact
-    AS.pill(p.fact, W / 2, 180, u, F.s - 0.1, { bg: C.yellow, size: 52 });
-    if (u > F.s - 0.1) text('MAZEDAAR BAAT', W / 2, 108, { font: '800 26px Poppins', ls: '6px', fill: '#FFFFFF', shadow: 10, alpha: LK.fin(u, F.s) });
+    const fx = W * (p.fx || 0.5);
+    AS.pill(p.fact, fx, 180, u, F.s - 0.1, { bg: C.yellow, size: 52 });
+    if (u > F.s - 0.1) text('MAZEDAAR BAAT', fx, 108, { font: '800 26px Poppins', ls: '6px', fill: '#FFFFFF', shadow: 10, alpha: LK.fin(u, F.s) });
   }
   AS.counter(p.num, p.of, u, col);
   AS.border(col);
@@ -356,15 +357,15 @@ function quizScene(name, u, sc, t) {
     AS.pill('JAWAAB BOLO!', W / 2, 775, u, c0 + 0.1, { bg: C.yellow, size: 56, until: rev - 0.05 });
   }
   if (u > rev) {
-    LK.rays(W / 2, 450, 900, u, rev, '#FFFFFF', 0.16);
+    LK.rays(W / 2, 478, 900, u, rev, '#FFFFFF', 0.16);
     const k = LK.pop(u, rev, 0.5);
     if (k > 0.01) {
-      ctx.save(); ctx.translate(W / 2, 450); ctx.scale(k, k);
-      ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.arc(10, 16, 270, 0, TAU); ctx.fill();
-      LK.disc(p.photo, 0, 0, 270, p.focus[0], p.focus[1], p.focus[2], { ring: '#FFFFFF', lw: 14 });
+      ctx.save(); ctx.translate(W / 2, 478); ctx.scale(k, k);
+      ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.arc(10, 16, 258, 0, TAU); ctx.fill();
+      LK.disc(p.photo, 0, 0, 258, p.focus[0], p.focus[1], p.focus[2], { ring: '#FFFFFF', lw: 14 });
       ctx.restore();
     }
-    LK.slam('SAHI JAWAAB!', W / 2, 150, u, rev + 0.1, { font: '400 100px Anton', fill: '#2EE67A', ls: '3px' });
+    LK.slam('SAHI JAWAAB!', W / 2, 128, u, rev + 0.1, { font: '400 100px Anton', fill: '#2EE67A', ls: '3px' });
     LK.slam(p.name + ' · ' + p.en, W / 2, 815, u, rev + 0.35, { font: '400 104px Anton', fill: C.yellow, ls: '3px' });
   }
   AS.border(col);
@@ -404,9 +405,9 @@ S.end = (u, sc, t) => {
   const m1 = 1 - clamp((u - L1.s + 0.3) / 0.35);
   if (m1 > 0.01) {
     ctx.save(); ctx.globalAlpha *= m1;
-    LK.rays(W / 2, 470, 1000, u, 0.1, '#FFFFFF', 0.18);
-    AS.medal(W / 2, 520, 170, u, 0.15);
-    LK.slam('SHAABAASH!', W / 2, 200, u, 0.25, { font: '400 130px Anton', fill: C.yellow, ls: '4px' });
+    LK.rays(W / 2, 560, 1000, u, 0.1, '#FFFFFF', 0.18);
+    AS.medal(W / 2, 560, 150, u, 0.15);
+    LK.slam('SHAABAASH!', W / 2, 178, u, 0.25, { font: '400 130px Anton', fill: C.yellow, ls: '4px' });
     AS.pill('AWAAZ KE USTAAD!', W / 2, 800, u, AS.word('end', 'ustaad') - 0.1, { bg: '#FFFFFF', size: 58 });
     ctx.restore();
   }

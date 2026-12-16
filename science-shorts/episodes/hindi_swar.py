@@ -3,8 +3,8 @@ parents. Made for kids. Realistic look: real Wikimedia Commons photos with gentl
 Devanagari letters in bright colours on a soft light background. No cartoons, no drawn faces.
 
 FORMAT = "long" (1920x1080, 30 fps), built like episodes/abcd.py; every scene is drawn by hand in
-episodes/hindi_swar.js. Devanagari text uses Baloo 2 ExtraBold (SIL OFL 1.1), loaded by the .js from
-assets/hindi_swar/fonts/ (not in git: copy the @fontsource/baloo-2 devanagari/latin 800 woff2 files there).
+episodes/hindi_swar.js. Devanagari text uses Baloo 2 ExtraBold (SIL OFL 1.1, licence file next to it), loaded by
+the .js from assets/hindi_swar/fonts/ (the @fontsource/baloo-2 devanagari and latin 800 woff2 files).
 
 Three rounds, so toddlers repeat and parents keep it playing:
   1. Seekho (learn): each swar one by one. The big letter is drawn stroke by stroke in writing order while the
@@ -151,12 +151,91 @@ _IDX = {s: i for i, (s, _, _) in reversed(list(enumerate(LINES)))}      # first 
 F5_SEEDS = {}
 F5_SPEEDS = {_IDX["hook"]: 0.95, _IDX["khaas"]: 0.9,
              **{_IDX[k] + 1: 0.9 for k in KEYS}}                  # "अ से अनार!": a little slower for small kids
-PAUSE = {**{_IDX[k]: 0.45 for k in KEYS},                         # after "अ... अ!": the "?" tease before the reveal
+PAUSE = {**{_IDX[k]: 0.6 for k in KEYS},                          # after "अ... अ!": the "?" tease before the reveal
+         **{_IDX[k] + 1: 0.6 for k in KEYS},                      # after "अ से अनार!": a moment with the photo
          **{_IDX[q]: 3.3 for q, *_ in QUIZ}}                      # quiz: thinking time (3-2-1)
-GAP, SCENE_GAP = 0.28, 0.45
-HOLD = {**{k: 0.8 for k in KEYS}, "title": 0.9, "khaas": 0.5, "gaao": 0.0, "chant": 0.6, "yaad": 1.6,
-        **{q: 0.9 for q, *_ in QUIZ}}
+# CUT_BEFORE 1.0: every scene starts a second before its first line, so the big letter is already being written
+# when the voice says it. The part of HOLD a scene shows after its last line is HOLD + SCENE_GAP - CUT_BEFORE.
+GAP, SCENE_GAP, CUT_BEFORE = 0.28, 0.45, 1.0
+HOLD = {**{k: 1.5 for k in KEYS}, "hook": 1.0, "title": 1.3, "khaas": 1.0, "gaao": 1.0, "chant": 1.6, "pehchano": 1.0,
+        "yaad": 2.2, **{q: 1.5 for q, *_ in QUIZ}}
 TAIL = 3.4
+
+
+# ---------------------------------------------------------------- writing order of the 13 big letters
+# Centre lines of every stroke of the Baloo 2 ExtraBold glyph, in writing order (main body, then the vertical bar,
+# the headline (shirorekha), and the matras / dots on top last). Units: em, x from the glyph centre (text-align
+# centre), y UP from the baseline. "w" is the width of the reveal brush (em); {"dot": [x, y, r]} grows a dot.
+def _sh(path, dx):
+    return [[round(x + dx, 3), y] for x, y in path]
+
+
+_A3 = [[-0.29, 0.53], [-0.22, 0.575], [-0.13, 0.58], [-0.05, 0.55], [-0.025, 0.48], [-0.045, 0.41], [-0.1, 0.36],
+       [-0.18, 0.325], [-0.245, 0.32], [-0.1, 0.315], [-0.04, 0.28], [-0.025, 0.2], [-0.045, 0.12], [-0.12, 0.075],
+       [-0.21, 0.07], [-0.29, 0.1], [-0.33, 0.14]]
+_ACON = [[-0.02, 0.30], [0.08, 0.30], [0.17, 0.30]]
+_ABAR = [[0.245, 0.55], [0.245, 0.03]]
+
+
+def _a_base(dx):
+    return [{"p": _sh(_A3, dx), "w": 0.2}, {"p": _sh(_ACON, dx), "w": 0.17}, {"p": _sh(_ABAR, dx), "w": 0.2}]
+
+
+def _head(x0, x1):
+    return {"p": [[x0, 0.56], [x1, 0.56]], "w": 0.15}
+
+
+_I_BODY = [[0.13, 0.47], [0.13, 0.41], [0.02, 0.40], [-0.08, 0.39], [-0.15, 0.35], [-0.17, 0.29], [-0.13, 0.235],
+           [-0.04, 0.235], [0.07, 0.235], [0.16, 0.21], [0.2, 0.15], [0.19, 0.08], [0.12, 0.03], [0.0, 0.02], [-0.1, 0.04],
+           [-0.17, 0.09], [-0.19, 0.13]]
+_I_TAIL = [[-0.11, 0.0], [-0.07, -0.07], [-0.03, -0.13], [0.03, -0.15], [0.09, -0.13], [0.12, -0.09]]
+_U_BODY = [[0.07, 0.52], [0.11, 0.46], [0.11, 0.40], [0.07, 0.345], [0.0, 0.315], [-0.12, 0.31], [0.0, 0.31], [0.1, 0.28],
+           [0.125, 0.2], [0.125, 0.12], [0.07, 0.06], [-0.03, 0.045], [-0.12, 0.06], [-0.18, 0.1], [-0.19, 0.13]]
+_UU_TAIL = [[0.0, 0.26], [0.07, 0.30], [0.17, 0.30], [0.25, 0.26], [0.285, 0.17], [0.27, 0.08], [0.21, 0.03], [0.15, 0.05],
+            [0.14, 0.09]]
+_E_LEFT = [[-0.14, 0.53], [-0.14, 0.24], [-0.13, 0.17], [0.0, 0.08], [0.12, 0.02], [0.18, -0.025]]
+_E_HOOK = [[0.16, 0.52], [0.165, 0.38], [0.15, 0.27], [0.1, 0.235]]
+_AI_MATRA = [[-0.14, 0.82], [-0.06, 0.83], [0.04, 0.76], [0.1, 0.68], [0.15, 0.62]]
+_O_MATRA = [[0.11, 0.80], [0.19, 0.83], [0.27, 0.77], [0.33, 0.70], [0.4, 0.62]]
+_AU_M1 = [[0.09, 0.74], [0.15, 0.76], [0.23, 0.72], [0.34, 0.63]]
+_AU_M2 = [[0.26, 0.87], [0.32, 0.88], [0.39, 0.82], [0.42, 0.72], [0.42, 0.64]]
+_II_CURL = [[0.08, 0.63], [0.03, 0.70], [0.04, 0.79], [0.1, 0.845], [0.18, 0.85], [0.23, 0.82], [0.24, 0.78]]
+_RI_LEFT = [[-0.35, 0.39], [-0.33, 0.35], [-0.22, 0.33], [-0.1, 0.29], [-0.2, 0.21], [-0.29, 0.15], [-0.35, 0.12]]
+_RI_RIGHT = [[0.08, 0.34], [0.15, 0.37], [0.21, 0.41], [0.28, 0.415], [0.32, 0.36], [0.29, 0.28], [0.2, 0.235], [0.1, 0.225],
+             [0.2, 0.235], [0.3, 0.22], [0.33, 0.15], [0.3, 0.07], [0.23, 0.035], [0.17, 0.07], [0.17, 0.12]]
+_S = -0.149                       # where अ sits inside आ, ओ, औ
+_BAR2 = {"p": [[0.39, 0.55], [0.39, 0.03]], "w": 0.2}
+STROKES = {
+    "a": _a_base(0) + [_head(0.09, 0.41)],
+    "aa": _a_base(_S) + [_BAR2, _head(-0.06, 0.54)],
+    "i": [{"p": _I_BODY, "w": 0.2}, {"p": _I_TAIL, "w": 0.15}, _head(-0.3, 0.31)],
+    "ii": [{"p": _I_BODY, "w": 0.2}, {"p": _I_TAIL, "w": 0.15}, _head(-0.3, 0.31), {"p": _II_CURL, "w": 0.16}],
+    "u": [{"p": _U_BODY, "w": 0.2}, _head(-0.27, 0.28)],
+    "uu": [{"p": _sh(_U_BODY, -0.14), "w": 0.2}, {"p": _UU_TAIL, "w": 0.17}, _head(-0.41, 0.41)],
+    "ri": [{"p": _RI_LEFT, "w": 0.16}, {"p": [[0.0, 0.55], [0.0, 0.04]], "w": 0.2}, {"p": _RI_RIGHT, "w": 0.16},
+           _head(-0.44, 0.44)],
+    "e": [{"p": _E_LEFT, "w": 0.2}, {"p": _E_HOOK, "w": 0.2}, _head(-0.32, 0.32)],
+    "ai": [{"p": _E_LEFT, "w": 0.2}, {"p": _E_HOOK, "w": 0.2}, _head(-0.32, 0.32), {"p": _AI_MATRA, "w": 0.15}],
+    "o": _a_base(_S) + [_BAR2, _head(-0.06, 0.54), {"p": _O_MATRA, "w": 0.15}],
+    "au": _a_base(_S) + [_BAR2, _head(-0.06, 0.54), {"p": _AU_M1, "w": 0.13}, {"p": _AU_M2, "w": 0.15}],
+    "am": _a_base(0) + [_head(0.09, 0.41), {"dot": [0.243, 0.777, 0.1]}],
+    "ah": _a_base(-0.115) + [_head(-0.03, 0.53), {"dot": [0.393, 0.364, 0.1]}, {"dot": [0.393, 0.124, 0.1]}],
+}
+DRAW_AT, DRAW_MAX, DRAW_GAP, DRAW_SPEED = 0.2, 2.0, 0.07, 2.0     # seconds from the scene start; em per second
+
+
+def stroke_times(k):
+    """[start, end] of every stroke of letter k, in seconds from the scene start (same numbers in the .js)."""
+    st = STROKES[k]
+    lens = [0.25 if "dot" in s else sum(np.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(s["p"], s["p"][1:])) for s in st]
+    gaps = DRAW_GAP * (len(st) - 1)
+    speed = max(DRAW_SPEED, sum(lens) / (DRAW_MAX - gaps))
+    out, t = [], DRAW_AT
+    for L in lens:
+        d = max(0.14, L / speed)
+        out.append([round(t, 3), round(t + d, 3)])
+        t += d + DRAW_GAP
+    return out
 
 # per-letter visuals: reveal style (varied, never the same twice in a row), photo key and camera move
 # styles: zoom (tight detail, then pull out), qcard ("?" card flips), blur (blurred, then sharp), keyhole (a circle
@@ -165,15 +244,32 @@ REVEAL = {"a": "zoom", "aa": "qcard", "i": "blur", "ii": "zoom", "u": "keyhole",
           "e": "blur", "ai": "zoom", "o": "qcard", "au": "tiles", "am": "keyhole", "ah": "water"}
 PHOTO = {"a": "anaar", "aa": "aam", "i": "imli", "ii": "eekh", "u": "ullu", "uu": "oon", "ri": "rishi", "e": "edi",
          "ai": "ainak", "o": "okhli", "au": "auzaar", "am": "angoor", "ah": "paani"}
-CAM = {}            # per-letter [[cx, cy, zoom], [cx, cy, zoom]] for the photo after the reveal
-TEASE = {}          # per-letter [cx, cy, zoom] of the tight detail shown before the reveal (zoom style)
+CAM = {             # per-letter [[cx, cy, zoom], [cx, cy, zoom]] for the photo after the reveal
+    "a": [[0.45, 0.5, 1.0], [0.78, 0.5, 1.45]],           # the whole fruit, then into the seeds (laal daane)
+    "aa": [[0.5, 0.5, 1.0], [0.5, 0.45, 1.2]],
+    "ii": [[0.5, 0.55, 1.0], [0.5, 0.62, 1.18]],
+    "u": [[0.42, 0.42, 1.05], [0.42, 0.36, 1.3]],         # barn owl: onto the face
+    "ai": [[0.6, 0.6, 1.15], [0.6, 0.6, 1.35]],
+    "au": [[0.5, 0.68, 1.0], [0.48, 0.7, 1.15]],          # the tools, not the lid (no logo)
+    "ri": [[0.55, 0.55, 1.05], [0.63, 0.64, 1.9]],        # the painting, then onto the sages at the hut
+}
+TEASE = {           # per-letter [cx, cy, zoom] of the tight detail shown before the reveal (zoom style)
+    "a": [0.83, 0.45, 3.2], "ii": [0.5, 0.78, 3.2], "ai": [0.5, 0.58, 3.4],
+}
 WORD_AT = {k: (SW[k][3].lower() if SW[k][3] else "paani") for k in KEYS}   # the caption word of the reveal
+# fun line: the photo bumps on these words; MARK: a ring on a spot of the photo [x, y (0..1), label]
+ACTW = {"a": ["laal"], "aa": ["meetha"], "i": ["khatti"], "ii": ["meetha"], "u": ["hoo"], "uu": ["garam"],
+        "e": ["uthao", "panjon"], "ai": ["saaf"], "o": ["dham"], "au": ["thak"], "am": ["gol"], "ah": ["ahh"]}
+MARK = {}
 
 
 def _letter_spec(k):
     s = SW[k]
     sp = {"brand": False, "letter": s[1], "word": s[2], "roman": s[3], "en": s[4], "col": s[5], "chip": s[8],
-          "photo": PHOTO[k], "reveal": REVEAL[k], "at": WORD_AT[k] + "-0.05", "fun_at": "line3", "num": KEYS.index(k) + 1}
+          "photo": PHOTO[k], "style": REVEAL[k], "at": WORD_AT[k] + "-0.05", "sub_at": "line3", "idx": KEYS.index(k) + 1,
+          "strokes": STROKES[k], "st": stroke_times(k), "actw": ACTW.get(k, [])}
+    if k in MARK:
+        sp["mark"] = MARK[k]
     if k in CAM:
         sp["cam"] = CAM[k]
     if k in TEASE:
@@ -287,12 +383,15 @@ def sfx(put, tl, kw, M):
         put(M.pop(0.09 if kind == "ph" else 0.14), t0 + beat_i * CHANT_BEAT - 0.02, pan=0.2)
     for k in KEYS:                                         # learn: the pen squeak while the letter is drawn, the reveal
         s0, sp = sc[k]["t0"], tl["spec"][k]
-        for j in range(6):
-            put(M.click(0.05), s0 + 0.35 + j * 0.28, pan=-0.4)
+        for j, (a0, a1) in enumerate(sp["st"]):            # a soft pencil scratch while each stroke is written
+            nz = M.band_noise(max(0.12, a1 - a0), 2500, 7000, 300 + j)
+            i = np.arange(len(nz))
+            env = np.minimum(1, i / (0.03 * M.SR)) * np.minimum(1, (len(nz) - i) / (0.04 * M.SR)) * np.linspace(1, 0.6, len(nz))
+            put(nz * env * 0.022, s0 + a0, pan=-0.45)
         at = s0 + sp["at"]
         put(M.whoosh(0.18), at - 0.25, pan=0.3)
         put(M.ding(0.1), at, pan=0.3)
-        put(M.pop(0.13), s0 + sp["fun_at"] + 0.1, pan=0.25)
+        put(M.pop(0.13), s0 + sp["sub_at"] + 0.1, pan=0.25)
     for q, *_ in QUIZ:                                     # quiz: tick-tock 3-2-1, then a ding
         rv = tl["lines"][sc[q]["line"] + 1]["s"] - 0.05
         put(M.pop(0.13), sc[q]["t0"] + 0.3)

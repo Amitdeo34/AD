@@ -70,15 +70,22 @@ counting video, space facts, "Sharir ke andar safar" (journey inside the body).
 From 2026-12-16: two long videos a day (14:30 and 18:00 IST), realistic visuals (real photos and clips),
 end line asks for like + subscribe. 14:30 slot: kids-learning topics; 18:00 slot: science explainers.
 
-Kids-learning (14:30 IST):
+Kids-learning (14:30 IST). Order follows the user's "Top searches" screenshot of 2026-12-16
+(nursery rhymes hindi alphabet, hindi learning videos for toddlers, hindi alphabet song consonants,
+hindi number rhymes 1 to 10, hindi nursery songs, hindi rhymes for lkg class, hindi alphabet learning for baby).
+Audience: toddlers and LKG (2-6). Rhymes are chanted on a beat (F5 speaks, it cannot sing).
+Never put other channels' or shows' names in titles or tags.
 
 | # | Slug | Title idea | Notes |
 |---|---|---|---|
-| 1 | colours | Rangon ke naam: real cheezon se seekho | Red apple, yellow banana, green leaf... with a guess game |
-| 2 | fruits_veg | Phal aur sabziyon ke naam (Hindi + English) | Real photos, guess by shape and colour |
-| 3 | vehicles | Gaadiyon ke naam aur awaaz | Real vehicles and real sounds (PD/CC0 only) |
-| 4 | body_parts | Hamare sharir ke hisse | Real photos, simple English + Hindi names |
-| 5 | numbers_1_20 | 1 se 20 tak ginti, real cheezon se | Do not repeat the older counting video's style |
+| 1 | hindi_swar | अ से अनार, आ से आम: Hindi varnamala swar | Brief ready: scratchpad/hindi_swar_prompt.txt |
+| 2 | hindi_vyanjan | क से कबूतर, ख से खरगोश: Hindi consonants | Same shape as hindi_swar, 36 letters, may run 6-7 min |
+| 3 | hindi_ginti_1_10 | Ek do teen: Hindi number rhyme 1 to 10 | Real objects to count, original chant lyrics |
+| 4 | hindi_rhymes_lkg | Original Hindi nursery chants for LKG | Original or clearly traditional lyrics only; no film songs |
+| 5 | colours | Rangon ke naam: real cheezon se seekho | Red apple, yellow banana, green leaf, guess game |
+| 6 | fruits_veg | Phal aur sabziyon ke naam (Hindi + English) | Real photos, guess by shape and colour |
+| 7 | vehicles | Gaadiyon ke naam aur awaaz | Real vehicles and real sounds (PD/CC0 only) |
+| 8 | body_parts | Hamare sharir ke hisse | Real photos, Hindi + English names |
 
 Science explainers (18:00 IST):
 

@@ -92,17 +92,27 @@ LETTERS = [
      "हर जेबरा की धारियाँ अलग होती हैं, हमारे फिंगरप्रिंट जैसी!"),
 ]
 
+# every 4th letter, the kids say it too: "Ab tum bolo!", a short wait, then the voice says it again
+BOLO = "dhlptx"
+# every 5th letter (and Z): confetti and "Shabaash! E tak pahunch gaye!"
+CHEER = {"e": "E TAK PAHUNCH GAYE!", "j": "J TAK PAHUNCH GAYE!", "o": "O TAK PAHUNCH GAYE!",
+         "t": "T TAK PAHUNCH GAYE!", "y": "Y TAK PAHUNCH GAYE!", "z": "A SE Z, POORI ABCD!"}
 LINES = [
-    ("hook", "A se Z tak, har letter ke saath ek mazedaar surprise! Taiyaar ho?",
-     "ए से जेड तक, हर लेटर के साथ एक मजेदार सरप्राइज! तैयार हो?"),
-    ("hook", "Koi soond se nahata hai, koi kaagaz kha jaata hai!",
-     "कोई सूंड से नहाता है, कोई कागज खा जाता है!"),
+    ("hook", "Aaj hum A se Z tak masti karenge, aur end mein ek mazedaar quiz hai!",
+     "आज हम ए से जेड तक मस्ती करेंगे, और एंड में एक मजेदार क्विज है!"),
+    ("hook", "Dekhte hain, tum kitne jawab de paate ho!",
+     "देखते हैं, तुम कितने जवाब दे पाते हो!"),
     ("title", "Chalo, seekhte hain ABCD!",
      "चलो, सीखते हैं ए बी सी डी!"),
 ]
+_BOLO_IDX = {}
 for _k, _n, _w, _wv, _g, _gv in LETTERS:
     _L = _k.upper()
     LINES.append((_k, f"{_L}, {_L}! {_L} for {_w}!", f"{_n}, {_n}! {_n} फॉर {_wv}!"))
+    if _k in BOLO:
+        _BOLO_IDX[_k] = len(LINES)
+        LINES.append((_k, "Ab tum bolo!", "अब तुम बोलो!"))
+        LINES.append((_k, f"{_L} for {_w}!", f"{_n} फॉर {_wv}!"))
     LINES.append((_k, _g, _gv))
 LINES += [
     ("guess", "Ab tumhari baari! Photo dekho, aur jaldi batao!",
@@ -119,29 +129,31 @@ LINES += [
      "ये क्या है? सोचो सोचो!"),
     ("q3", "U for Umbrella! Ekdum sahi!",
      "यू फॉर अम्ब्रेला! एकदम सही!"),
-    ("q4", "Aakhri sawaal! Ye kaun hai?",
-     "आखिरी सवाल! ये कौन है?"),
-    ("q4", "Z for Zebra! Tum toh champion ho!",
+    ("q4", "Ye kaun bol raha hai, meow meow?",
+     "ये कौन बोल रहा है, म्याऊँ म्याऊँ?"),
+    ("q4", "C for Cat! Wah wah!",
+     "सी फॉर कैट! वाह वाह!"),
+    ("q5", "Aakhri sawaal, thoda mushkil! Ye kaun hai?",
+     "आखिरी सवाल, थोड़ा मुश्किल! ये कौन है?"),
+    ("q5", "Z for Zebra! Tum toh champion ho!",
      "जेड फॉर जेबरा! तुम तो चैंपियन हो!"),
     ("az", "Ab sab ek saath bolo, A se Z tak, fatafat!",
      "अब सब एक साथ बोलो, ए से जेड तक, फटाफट!"),
-    ("end", "Shabaash! Tumne poori ABCD seekh li!",
-     "शाबाश! तुमने पूरी ए बी सी डी सीख ली!"),
-    ("end", "Video achha laga toh like karo, aur aise hi mazedaar padhai ke liye Masti Lab ko subscribe karo!",
-     "वीडियो अच्छा लगा तो लाइक करो, और ऐसे ही मजेदार पढ़ाई के लिए मस्ती लैब को सब्सक्राइब करो!"),
 ]
-
 # "A to Z ek saath": the whole alphabet as a quick chant, "A for Apple, B for Ball, ..." (each letter's photo pops up)
 _AZ = [LETTERS[0:5], LETTERS[5:10], LETTERS[10:15], LETTERS[15:20], LETTERS[20:23], LETTERS[23:26]]
-_az_lines = []
 for _grp in _AZ:
     _cap = [f"{_k.upper()} for {_w}" for _k, _n, _w, _wv, _g, _gv in _grp]
     _dev = [f"{_n} फॉर {_wv}" for _k, _n, _w, _wv, _g, _gv in _grp]
     if _grp is _AZ[-1]:
         _cap[-1], _dev[-1] = "aur " + _cap[-1], "और " + _dev[-1]
-    _az_lines.append(("az", ", ".join(_cap) + "!", ", ".join(_dev) + "!"))
-_end = LINES[-2:]
-LINES[-2:] = _az_lines + _end
+    LINES.append(("az", ", ".join(_cap) + "!", ", ".join(_dev) + "!"))
+LINES += [
+    ("end", "Shabaash! Tumne poori ABCD seekh li!",
+     "शाबाश! तुमने पूरी ए बी सी डी सीख ली!"),
+    ("end", "Video achha laga toh like karo, aur aise hi mazedaar padhai ke liye Masti Lab ko subscribe karo!",
+     "वीडियो अच्छा लगा तो लाइक करो, और ऐसे ही मजेदार पढ़ाई के लिए मस्ती लैब को सब्सक्राइब करो!"),
+]
 
 # words to colour in the captions (lower case, matched without punctuation)
 HIGHLIGHT = {w.lower().split()[0] for _, _, w, _, _, _ in LETTERS} | {"abcd", "subscribe", "like", "shabaash", "mazedaar"}
@@ -205,13 +217,15 @@ _LSPEED = {'a': 0.45, 'b': 0.48, 'c': 0.48, 'd': 0.48, 'e': 0.52, 'f': 0.48, 'g'
            'k': 0.52, 'l': 0.52, 'm': 0.55, 'n': 0.55, 'o': 0.45, 'p': 0.52, 'q': 0.76, 'r': 0.55, 's': 0.45, 't': 0.59,
            'u': 0.69, 'v': 0.48, 'w': 0.8, 'x': 0.8, 'y': 0.59, 'z': 0.65}
 F5_SPEEDS = {**{_IDX[k]: _LSPEED[k] for k, *_ in LETTERS},
+             **{_BOLO_IDX[k] + 1: (0.75 if k in "x" else 0.6) for k in BOLO},       # the repeat "D for Dog!"
              _IDX["title"]: 0.85, _IDX["hook"]: 0.95,
-             _IDX["q1"] + 1: 0.55, _IDX["q2"] + 1: 0.62, _IDX["q3"] + 1: 0.65, _IDX["q4"] + 1: 0.71,
+             _IDX["q1"] + 1: 0.55, _IDX["q2"] + 1: 0.62, _IDX["q3"] + 1: 0.65, _IDX["q4"] + 1: 0.6, _IDX["q5"] + 1: 0.71,
              **{_IDX["az"] + k: 0.85 for k in range(1, 7)},
              _IDX["end"]: 0.85}
-PAUSE = {_IDX[q]: 3.3 for q in ("q1", "q2", "q3", "q4")}   # quiz: thinking time (a 3-2-1 countdown) after the question
+PAUSE = {**{_IDX[q]: 3.3 for q in ("q1", "q2", "q3", "q4", "q5")},   # quiz: thinking time (a 3-2-1 countdown)
+         **{_BOLO_IDX[k]: 1.5 for k in BOLO}}                        # "Ab tum bolo!": time for the kids to say it
 GAP, SCENE_GAP = 0.28, 0.4
-HOLD = {**{k: 0.7 for k, *_ in LETTERS}, "az": 0.6}        # let each letter's funny moment land
+HOLD = {**{k: 0.7 for k, *_ in LETTERS}, **{k: 1.6 for k in CHEER}, "az": 0.6}   # the funny moment lands; confetti
 TAIL = 3.4
 
 GROUPS = {"a": "A se E", "f": "F se J", "k": "K se O", "p": "P se T", "u": "U se Z"}

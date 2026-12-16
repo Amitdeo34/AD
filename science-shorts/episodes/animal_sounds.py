@@ -142,8 +142,52 @@ QUIZ = [("q1", "donkey", ("Awaaz number ek!", "आवाज नंबर एक!
 # ---------------------------------------------------------------- the real recordings
 # clip -> (Freesound id, start s, end s, loudness offset dB): <animal>_a is the first play (the guess),
 # <animal>_b the second play after the reveal, hook the peacock at the very start, q1..q3 the quiz
-SOUNDS = {}
-SOURCES = {}     # Freesound id -> (title, author, licence, page, preview mp3)
+SOUNDS = {
+    "hook": (688203, 0.22, 2.12, 0),
+    "dog_a": (832435, 0.45, 2.40, 0), "dog_b": (832435, 8.00, 9.30, 0),
+    "cat_a": (728095, 0.00, 2.40, 0), "cat_b": (728095, 3.35, 4.20, 0),
+    "cow_a": (163727, 0.15, 2.50, 0), "cow_b": (163727, 0.15, 2.50, 0),
+    "goat_a": (581240, 0.25, 3.00, 0), "goat_b": (581240, 0.25, 1.30, 0),
+    "horse_a": (419231, 0.35, 2.60, 0), "horse_b": (419231, 0.35, 2.60, 0),
+    "donkey_a": (705300, 4.35, 7.45, 0), "donkey_b": (705300, 0.00, 2.45, 0),
+    "rooster_a": (828453, 0.20, 2.35, 0), "rooster_b": (828453, 0.20, 2.35, 0),
+    "lion_a": (344820, 0.70, 2.60, -1), "lion_b": (344820, 14.85, 16.40, -1),
+    "elephant_a": (819668, 0.00, 2.90, 0), "elephant_b": (819668, 0.00, 0.95, 0),
+    "monkey_a": (67361, 0.60, 3.25, 0), "monkey_b": (67361, 1.70, 3.25, 0),
+    "tiger_a": (347258, 4.60, 6.45, -1), "tiger_b": (347258, 0.30, 1.90, -1),
+    "crow_a": (136259, 6.25, 8.15, 0), "crow_b": (136259, 11.75, 13.65, 0),
+    "peacock_a": (688203, 0.22, 2.12, 0), "peacock_b": (688203, 2.48, 4.30, 0),
+    "frog_a": (428536, 2.50, 5.10, -1), "frog_b": (428536, 17.80, 19.10, -1),
+    "bee_a": (846433, 0.20, 2.35, -2), "bee_b": (846433, 0.20, 2.35, -2),
+    "q1": (705300, 0.75, 3.50, 0), "q2": (136259, 20.70, 22.95, 0), "q3": (344820, 12.40, 14.00, -1),
+}
+_FS = "https://freesound.org/people/{}/sounds/{}/"
+_CDN = "https://cdn.freesound.org/previews/{}/{}_{}-hq.mp3"
+SOURCES = {     # Freesound id -> (title, author, licence, page, preview mp3); all real recordings
+    688203: ("Bird, Peacock Call", "Kinoton", "CC0", _FS.format("Kinoton", 688203), _CDN.format(688, 688203, 2247456)),
+    832435: ("Dog barking", "felix.blume", "CC0", _FS.format("felix.blume", 832435), _CDN.format(832, 832435, 1661766)),
+    728095: ("ANMLCat_Domestic Cat Meows 01_KVV AUDIO_FREE", "KVV_Audio", "CC0", _FS.format("KVV_Audio", 728095),
+             _CDN.format(728, 728095, 12846320)),
+    163727: ("Cow mooing in south of France (Limousin)", "felix.blume", "CC0", _FS.format("felix.blume", 163727),
+             _CDN.format(163, 163727, 1661766)),
+    581240: ("Single Goat Bleating 2x", "Kinoton", "CC0", _FS.format("Kinoton", 581240), _CDN.format(581, 581240, 2247456)),
+    419231: ("Horse Whinny, Close, A.wav", "InspectorJ (www.jshaw.co.uk)", "CC BY 4.0", _FS.format("InspectorJ", 419231),
+             _CDN.format(419, 419231, 5121236)),
+    705300: ("Donkey braying loud with distant village atmosphere, close recording", "felix.blume", "CC0",
+             _FS.format("felix.blume", 705300), _CDN.format(705, 705300, 1661766)),
+    828453: ("INDIAN ROOSTER", "Nandagopan.P", "CC0", _FS.format("Nandagopan.P", 828453), _CDN.format(828, 828453, 17942520)),
+    344820: ("Leijona karjuu ja tuhisee / Lion roaring and snorting at a zoo, exterior (Panthera leo)", "YleArkisto",
+             "CC BY 4.0", _FS.format("YleArkisto", 344820), _CDN.format(344, 344820, 4415905)),
+    819668: ("Elephant sound", "ikbenraar", "CC0", _FS.format("ikbenraar", 819668), _CDN.format(819, 819668, 754558)),
+    67361: ("Affen schreit.mp3", "Bidone", "CC0", _FS.format("Bidone", 67361), _CDN.format(67, 67361, 706955)),
+    347258: ("tiger roards at zoo - edit.wav", "jeremywen", "CC BY 4.0", _FS.format("jeremywen", 347258),
+             _CDN.format(347, 347258, 661365)),
+    136259: ("kaak.wav", "Calcuttan", "CC0", _FS.format("Calcuttan", 136259), _CDN.format(136, 136259, 2474372)),
+    428536: ("frog croaking field recording", "Garuda1982", "CC0", _FS.format("Garuda1982", 428536),
+             _CDN.format(428, 428536, 2061858)),
+    846433: ("Insects - Bee; Honeybee, Buzz, Close Perspective", "TheKingOfGeeks360", "CC0",
+             _FS.format("TheKingOfGeeks360", 846433), _CDN.format(846, 846433, 15895934)),
+}
 
 
 def _dur(clip, default=2.0):
@@ -229,7 +273,34 @@ HIGHLIGHT = {"suno", "awaaz", "kutta", "kutte", "billi", "gaay", "bakri", "ghoda
              "subscribe", "mazedaar", "rashtriya"}
 
 # photos from Wikimedia Commons: key -> (file title, licence, author). Only public domain, CC0 and CC BY.
-ASSETS = {}
+ASSETS = {
+    "dog": ("File:The Indian Pariah Dog.jpg", "Public domain", "Ryan.virgo at English Wikipedia"),
+    "cat": ("File:Kitten (06) by Ron.jpg", "Public domain", "Ron whisky"),
+    "cow": ("File:Holy Cow (24262095).jpeg", "CC BY 3.0", "Hil Vanderwaal"),
+    "goat": ("File:Capra aegagrus hircus - Ghosh Para Road - Barrackpore - North 24 Parganas 2012-04-11 9537.JPG",
+             "CC BY 3.0", "Biswarup Ganguly"),
+    "horse": ("File:BILD0982.JPG", "CC0", "PRUTHAVI"),
+    "donkey": ("File:Two donkeys - Flickr - scott1346.jpg", "CC BY 4.0", "scott1346 from Mechanicsville, MD, USA"),
+    "rooster": ("File:El Gallo Ua.jpg", "CC BY 2.0", "Juanedc"),
+    "lion": ("File:Asiatic Lion Gir Forest India.jpg", "CC BY 3.0", "Nikunj vasoya"),
+    "elephant": ("File:Elephant District of Wayanad, Kerala, India.jpg", "CC0",
+                 "M V Satheesh Kumar, Wayanad, Kerala State, India"),
+    "monkey": ("File:Arun image19.jpg", "CC BY 2.5", "M.arunprasad"),
+    "tiger": ("File:Focus of the tiger.jpg", "CC BY 4.0", "Anurag.ng"),
+    "crow": ("File:Crow 3.jpg", "CC0", "Miansari66"),
+    "peacock": ("File:Pavo cristatus (Indian Peafowl), Arnhem, the Netherlands.JPG", "CC0", "Bj.schoenmakers"),
+    "frog": ("File:Frogs life.jpg", "CC0", "9182hasib"),
+    "bee": ("File:European honey bee extracts nectar.jpg", "Public domain", "John Severns (Severnjc)"),
+    "home": ("File:P1370712 - Flickr - gailhampshire.jpg", "CC BY 2.0", "gailhampshire from Cradley, Malvern, U.K"),
+    "farm": ("File:A beautiful photo of cows grazing in the.jpg", "CC0", "Samir8609"),
+    "jungle": ("File:Kerala Monsoon clouds over Western Ghats India.jpg", "CC BY 2.0", "Nagesh Jayaraman"),
+    "sky": ("File:Blue Sky with Clouds.jpg", "CC0", "Jeffrey Betts"),
+}
+# the thumbnail only (thumbnail/animal_sounds_thumbnail.html)
+THUMB_ASSETS = {
+    "th_lion": ("File:A lion at Gir Forest National Park, India.jpg", "CC BY 2.0", "Murali K"),
+    "th_rooster": ("File:Cock-a-doodle-doooooo! (8500004709).jpg", "CC BY 2.0", "Ian Kirk from Broadstone, Dorset, UK"),
+}
 
 AZURE_VOICE = "hi-IN-MadhurNeural"
 F5_VOICE = "m1"                       # the series narrator

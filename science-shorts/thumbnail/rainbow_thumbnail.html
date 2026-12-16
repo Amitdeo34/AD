@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+@font-face{font-family:"PopXB";src:url("../engine/fonts/Poppins-ExtraBold.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1080px;height:1920px;overflow:hidden;background:#3a3a40;}
+/* the rainbow over the rooftops and trees (the hook photo): the bright arc sweeps from the left edge down into the trees */
+#photo{position:absolute;left:-80px;top:-10px;width:1340px;height:1955px;background:url("../assets/rainbow/hook.jpg") 0 0/100% 100%;
+  filter:saturate(1.7) contrast(1.14);}
+#shadeTop{position:absolute;left:0;right:0;top:0;height:860px;
+  background:linear-gradient(180deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.5) 62%,rgba(0,0,0,0) 100%);}
+#shadeBot{position:absolute;left:0;right:0;bottom:0;height:560px;
+  background:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,0));}
+.brand{position:absolute;left:64px;top:70px;font-family:"PopBlack";font-size:34px;letter-spacing:3px;color:#fff;
+  border-left:8px solid #FFD60A;padding-left:16px;line-height:1.05;}
+.brand small{display:block;font-family:"PopXB";font-size:18px;letter-spacing:4px;color:#d6dde6;}
+.head{position:absolute;left:0;right:0;top:420px;text-align:center;font-family:"Anton";line-height:1.0;}
+.l3{display:inline-block;font-size:96px;color:#fff;background:#E0201B;padding:6px 34px 14px;
+  text-shadow:0 6px 0 rgba(0,0,0,.35);border-radius:14px;transform:rotate(-2deg);
+  box-shadow:0 10px 0 rgba(0,0,0,.45);}
+.pill{position:absolute;left:50%;transform:translateX(-50%);top:1720px;white-space:nowrap;
+  font-family:"PopBlack";font-size:50px;color:#111;background:#BFE9FF;border:6px solid #000;border-radius:80px;
+  padding:14px 38px 10px;box-shadow:0 10px 0 rgba(0,0,0,.55);}
+.pill b{color:#7A1FA2;}
+.tag{position:absolute;font-family:"PopBlack";font-size:44px;color:#111;background:#FFD60A;border:5px solid #000;border-radius:16px;
+  padding:4px 22px 0;box-shadow:0 7px 0 rgba(0,0,0,.5);white-space:nowrap;}
+.card{position:absolute;border-radius:40px;background:rgba(10,16,28,.66);border:4px solid rgba(255,255,255,.35);
+  box-shadow:0 18px 30px rgba(0,0,0,.5);}
+svg{position:absolute;overflow:visible;}
+</style></head>
+<body><div id="t">
+<div id="photo"></div>
+<div id="shadeTop"></div>
+<div id="shadeBot"></div>
+<!-- the big title: rainbow-coloured letters with a thick black outline -->
+<svg style="left:0;top:150px;" width="1080" height="280" viewBox="0 0 1080 280">
+  <defs>
+    <linearGradient id="rb" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FF3B30"/><stop offset=".17" stop-color="#FF8C1A"/><stop offset=".34" stop-color="#FFD60A"/>
+      <stop offset=".5" stop-color="#34C759"/><stop offset=".67" stop-color="#1E90FF"/><stop offset=".83" stop-color="#5B6BFF"/>
+      <stop offset="1" stop-color="#B26BFF"/>
+    </linearGradient>
+  </defs>
+  <text x="540" y="240" text-anchor="middle" font-family="Anton" font-size="200" letter-spacing="4"
+        textLength="1000" lengthAdjust="spacingAndGlyphs"
+        fill="rgba(0,0,0,.5)" transform="translate(0 10)">INDRADHANUSH</text>
+  <text x="540" y="240" text-anchor="middle" font-family="Anton" font-size="200" letter-spacing="4"
+        textLength="1000" lengthAdjust="spacingAndGlyphs"
+        fill="url(#rb)" stroke="#000" stroke-width="16" stroke-linejoin="round" paint-order="stroke fill">INDRADHANUSH</text>
+</svg>
+<div class="head"><span class="l3">KAISE BANTA HAI?</span></div>
+<!-- a raindrop: white sunlight goes in, bounces off the back, and comes out split into colours -->
+<div class="card" style="left:560px;top:960px;width:470px;height:560px;"></div>
+<svg style="left:560px;top:960px;" width="470" height="560" viewBox="0 0 470 560">
+  <defs>
+    <radialGradient id="dg" cx=".38" cy=".34" r=".78"><stop offset="0" stop-color="#F2FBFF"/><stop offset=".45" stop-color="#9ED8FF"/><stop offset="1" stop-color="#3C8EDB"/></radialGradient>
+    <filter id="gl"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <!-- the drop -->
+  <path d="M215 40 C 250 110 365 190 365 285 C 365 370 298 430 215 430 C 132 430 65 370 65 285 C 65 190 180 110 215 40 Z"
+        fill="url(#dg)" fill-opacity=".55" stroke="#000" stroke-width="8"/>
+  <ellipse cx="140" cy="250" rx="16" ry="44" fill="#fff" opacity=".55" transform="rotate(18 140 250)"/>
+  <!-- white sunlight coming in from the right -->
+  <line x1="470" y1="215" x2="345" y2="215" stroke="#fff" stroke-width="16" filter="url(#gl)" opacity=".8"/>
+  <line x1="470" y1="215" x2="345" y2="215" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+  <path d="M440 197 L 470 215 L 440 233" fill="none" stroke="#fff" stroke-width="0"/>
+  <!-- inside the drop: split, bounce off the back wall, come out -->
+  <g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".95">
+    <polyline points="345,215 82,300 300,395 380,520" stroke="#FF3B30"/>
+    <polyline points="345,215 84,309 297,399 367,524" stroke="#FF8C1A"/>
+    <polyline points="345,215 86,318 294,403 354,528" stroke="#FFD60A"/>
+    <polyline points="345,215 89,327 291,407 341,532" stroke="#34C759"/>
+    <polyline points="345,215 92,336 288,411 328,536" stroke="#1E90FF"/>
+    <polyline points="345,215 96,345 285,415 315,540" stroke="#3F51D9"/>
+    <polyline points="345,215 100,354 282,419 302,544" stroke="#9B4DFF"/>
+  </g>
+  <!-- a happy face on the drop -->
+  <g fill="#0B1A33">
+    <ellipse cx="185" cy="185" rx="12" ry="16"/><ellipse cx="250" cy="185" rx="12" ry="16"/>
+    <circle cx="181" cy="179" r="4" fill="#fff"/><circle cx="246" cy="179" r="4" fill="#fff"/>
+  </g>
+  <path d="M190 222 Q 217 246 244 222" fill="none" stroke="#0B1A33" stroke-width="7" stroke-linecap="round"/>
+</svg>
+<div class="tag" style="left:612px;top:905px;background:#FFFFFF;">SAFED DHOOP</div>
+<div class="tag" style="left:568px;top:1540px;background:#9CFFB8;">RANG ALAG ALAG!</div>
+<div class="tag" style="left:70px;top:1000px;transform:rotate(-3deg);">BAARISH KI BOOND</div>
+<div class="brand">MASTI LAB<small>SCIENCE EXPLAINED</small></div>
+<div class="pill">Raaz: <b>boond mein mudti roshni!</b></div>
+</div></body></html>

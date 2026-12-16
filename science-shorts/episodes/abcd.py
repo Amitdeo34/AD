@@ -241,7 +241,7 @@ VIS = {
     "g": dict(col="#7C4DFF", act="push", snd=("CHOMP!", "kaagaz"), fact="KAAGAZ BHI?!"),
     "h": dict(col="#D500F9", act="push", snd=("CLUCK!", "anda"), fact="ROZ LAGBHAG EK ANDA!", inset=("egg", "anda")),
     "i": dict(col="#F50057", act="push", snd=("DRIP DRIP!", "pighal"), fact="JALDI KHAO!"),
-    "j": dict(col="#FF5252", kind="obj", act="tilt", snd=("GLUG GLUG!", "gat"), fact="THANDA THANDA PAANI!"),
+    "j": dict(col="#FF5252", act="push", snd=("GLUG GLUG!", "gat"), fact="THANDA THANDA PAANI!"),
     "k": dict(col="#FF9100", act="sway", snd=("WHOOSH!", "udi"), fact="AASMAAN MEIN OONCHI!"),
     "l": dict(col="#FFC400", act="shake", snd=("ROAR!", "dahaadta"), fact="DOOR TAK JAATI HAI AWAAZ!"),
     "m": dict(col="#00C853", act="push", snd=("YUMMY!", "phalon"), fact="PHALON KA RAJA!"),
@@ -254,12 +254,13 @@ VIS = {
     "t": dict(col="#FF1744", act="push", snd=("SURPRISE!", "phal"), fact="TOMATO EK PHAL HAI!"),
     "u": dict(col="#00B0FF", fx="rain", act="push", snd=("TIP TIP!", "baarish"), fact="BAARISH MEIN SOOKHE!"),
     "v": dict(col="#64DD17", act="drive", snd=("PEEP PEEP!", "peep"), fact="CHALO SCHOOL!"),
-    "w": dict(col="#651FFF", kind="obj", act="tick", snd=("TICK TOCK!", "tick"), fact="SUIYAAN CHALTI RAHEIN!"),
-    "x": dict(col="#FF4081", kind="obj", act="wobble", snd=("TING TING!", "sur"), fact="PYAARE PYAARE SUR!"),
+    "w": dict(col="#651FFF", act="push", snd=("TICK TOCK!", "tick"), fact="SUIYAAN CHALTI RAHEIN!"),
+    "x": dict(col="#FF4081", act="push", snd=("TING TING!", "sur"), fact="PYAARE PYAARE SUR!"),
     "y": dict(col="#FF6E40", act="push", snd=("BRRR!", "barf"), fact="GHANE BAAL, GARAM GARAM!"),
     "z": dict(col="#00C853", act="push", snd=("WOW!", "fingerprint"), fact="HAR ZEBRA ALAG!"),
 }
-PHOTO = {"i": "icecream", "o": "orange2", "n": "nest2"}   # asset keys that are not simply the word
+PHOTO = {"i": "icecream", "o": "orange2", "n": "nest2", "j": "jug3", "p": "parrot2", "q": "queen2", "u": "umbrella2",
+         "x": "xylophone3"}   # asset keys that are not simply the word
 CAM = {                                     # per-letter camera moves [[cx, cy, zoom], [cx, cy, zoom]] (photo kinds)
     "c": [[0.55, 0.5, 1.0], [0.6, 0.56, 1.15]],
     "d": [[0.5, 0.36, 1.0], [0.44, 0.3, 1.15]],
@@ -271,9 +272,20 @@ CAM = {                                     # per-letter camera moves [[cx, cy, 
     "m": [[0.42, 0.45, 1.15], [0.38, 0.45, 1.3]],
     "n": [[0.5, 0.45, 1.0], [0.5, 0.45, 1.2]],
     "o": [[0.5, 0.5, 1.0], [0.5, 0.55, 1.12]],
-    "q": [[0.66, 0.5, 1.3], [0.7, 0.45, 1.6]],
+    "q": [[0.5, 0.55, 1.05], [0.5, 0.5, 1.3]],
     "r": [[0.42, 0.55, 1.05], [0.45, 0.55, 1.2]],
+    "j": [[0.48, 0.5, 1.0], [0.48, 0.46, 1.12]],
+    "k": [[0.5, 0.5, 1.0], [0.5, 0.48, 1.1]],
+    "p": [[0.6, 0.4, 1.0], [0.62, 0.34, 1.2]],
+    "u": [[0.5, 0.45, 1.0], [0.5, 0.42, 1.12]],
+    "w": [[0.6, 0.47, 1.0], [0.6, 0.45, 1.25]],
+    "x": [[0.55, 0.5, 1.0], [0.5, 0.5, 1.15]],
 }
+# peek-a-boo: the photo is first hidden (a "?" card that flips, or shutters that open) or shown as a tight close-up
+# that pulls out, at "A for ...". The three take turns, so no two letters in a row reveal the same way.
+REVEALS = ["flip", "shutter", "zoom"]
+PEEK = {"c": [0.5, 0.62, 3.0], "f": [0.42, 0.45, 3.2], "i": [0.45, 0.25, 3.0], "l": [0.5, 0.52, 3.6], "o": [0.5, 0.5, 3.0],
+        "r": [0.42, 0.5, 2.8], "u": [0.5, 0.5, 3.0], "x": [0.5, 0.55, 2.8]}   # close-ups for the "zoom" reveal
 SWAP = {                                    # a second photo that fades in at a word: the funny moment
     "i": {"photo": "icecream2", "at": "pighal-0.1", "cam": [[0.55, 0.42, 1.0], [0.55, 0.45, 1.12]]},
     "o": {"photo": "orange", "at": "rasili-0.1", "cam": [[0.55, 0.45, 1.0], [0.55, 0.45, 1.12]]},
@@ -305,6 +317,18 @@ def _letter_spec(k, word):
         sp["inset"] = {"photo": v["inset"][0], "at": v["inset"][1], **v.get("inset_opt", {})}
     if k in GROUPS:
         sp["chapter"] = GROUPS[k]
+    i = [x[0] for x in LETTERS].index(k)
+    kind = REVEALS[i % 3]
+    if kind == "zoom" and (sp["kind"] != "photo" or k not in PEEK):
+        kind = "flip"
+    sp["peekab"] = {"kind": kind, "at": "for-0.08", **({"peek": PEEK[k]} if kind == "zoom" else {})}
+    gag = 4 if k in BOLO else 2
+    sp["fact"]["at"] = f"line{gag}"
+    if k in BOLO:
+        sp["bolo"] = {"at": "line2-0.1", "until": "line3"}
+    if k in CHEER:
+        sp["cheer"] = {"text": CHEER[k], "at": "end+0.25"}
+    sp["idx"] = i
     return sp
 
 

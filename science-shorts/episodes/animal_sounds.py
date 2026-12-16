@@ -221,7 +221,7 @@ def _env(clip, fps=30):
 
 
 # ---------------------------------------------------------------- game timing (seconds)
-S1_GAP, CD_GAP, COUNT, REV_LEAD, S2_GAP, AFTER2 = 0.2, 0.25, 3.0, 0.15, 0.25, 0.25
+S1_GAP, CD_GAP, COUNT, REV_LEAD, S2_GAP, AFTER2 = 0.2, 0.3, 3.0, 0.15, 0.3, 0.45
 GAP, SCENE_GAP = 0.22, 0.42
 HOOK_AT = 0.3                                    # the peacock is heard almost at once
 LEAD = HOOK_AT + _dur("hook") + 0.25
@@ -246,7 +246,7 @@ for ch, grp, *_ in GROUPS:
         LINES += [(key, *a[5]), (key, *a[6]), (key, *a[7])]
         PAUSE[i] = S1_GAP + _dur(key + "_a") + CD_GAP + COUNT + REV_LEAD - GAP
         PAUSE[i + 1] = S2_GAP + _dur(key + "_b") + AFTER2 - GAP
-        HOLD[key] = 0.3
+        HOLD[key] = 0.8
 LINES.append(("quiz", "Ab tumhari baari! Bina photo ke pehchaano!", "अब तुम्हारी बारी! बिना फोटो के पहचानो!"))
 HOLD["quiz"] = 0.5
 for q, key, ask, ans in QUIZ:
@@ -263,7 +263,7 @@ LINES += [
     ("end", "Video achha laga toh like karo, aur aise hi mazedaar padhai ke liye Masti Lab ko subscribe karo!",
      "वीडियो अच्छा लगा तो लाइक करो, और ऐसे ही मजेदार पढ़ाई के लिए मस्ती लैब को सब्सक्राइब करो!"),
 ]
-HOLD["recap"] = 1.5
+HOLD["recap"] = 2.3
 
 # words to colour in the captions (lower case, matched without punctuation)
 HIGHLIGHT = {"suno", "awaaz", "kutta", "kutte", "billi", "gaay", "bakri", "ghoda", "gadha", "murga", "sher", "haathi",
@@ -316,14 +316,15 @@ FOCUS = {"dog": (0.62, 0.48, 1.0), "cat": (0.48, 0.52, 1.35), "cow": (0.5, 0.52,
          "peacock": (0.48, 0.55, 1.0), "frog": (0.55, 0.42, 1.1), "bee": (0.33, 0.42, 1.3)}
 # photo key -> [[cx, cy, zoom], [cx, cy, zoom]] (the slow camera move); the name block sits lower left
 CAM = {"dog": [[0.55, 0.5, 1.02], [0.62, 0.45, 1.12]], "cat": [[0.42, 0.5, 1.05], [0.4, 0.45, 1.16]],
-       "cow": [[0.42, 0.5, 1.02], [0.4, 0.45, 1.12]], "goat": [[0.42, 0.45, 1.05], [0.4, 0.4, 1.15]],
+       "cow": [[0.42, 0.5, 1.02], [0.4, 0.45, 1.12]], "goat": [[0.6, 0.3, 1.0], [0.62, 0.25, 1.06]],
        "horse": [[0.45, 0.5, 1.05], [0.42, 0.45, 1.15]], "donkey": [[0.3, 0.5, 1.05], [0.28, 0.45, 1.15]],
-       "rooster": [[0.5, 0.45, 1.05], [0.5, 0.4, 1.16]], "lion": [[0.45, 0.45, 1.05], [0.42, 0.4, 1.16]],
+       "rooster": [[0.5, 0.45, 1.05], [0.5, 0.4, 1.16]], "lion": [[0.45, 0.3, 1.03], [0.43, 0.3, 1.1]],
        "elephant": [[0.38, 0.55, 1.25], [0.36, 0.55, 1.45]], "monkey": [[0.38, 0.45, 1.2], [0.36, 0.4, 1.35]],
        "tiger": [[0.45, 0.45, 1.05], [0.42, 0.42, 1.15]], "crow": [[0.6, 0.45, 1.1], [0.62, 0.42, 1.25]],
        "peacock": [[0.5, 0.55, 1.05], [0.5, 0.6, 1.15]], "frog": [[0.45, 0.4, 1.05], [0.42, 0.38, 1.15]],
        "bee": [[0.38, 0.45, 1.1], [0.32, 0.42, 1.3]]}
-FACT_X = {"donkey": 0.7}      # the fact label sits off-centre where the animal's head is in the middle of the top
+FACT_X = {"donkey": 0.7, "rooster": 0.3, "monkey": 0.3}   # the fact label moves off-centre where the head is at the top middle
+CALL_UP = {"elephant", "frog"}   # the call label goes above the name block, clear of the trunk / the vocal sac
 ORDER = [k for _, g, *_ in GROUPS for k, a in ANIMALS.items() if a[0] == g]
 SCENES = {
     "hook": {"chapter": "Intro", "photo": "peacock", "d": _dur("hook"), "env": _env("hook"), "at": HOOK_AT},
@@ -341,7 +342,7 @@ for n, key in enumerate(ORDER, 1):
     g, name, en, call, fact = ANIMALS[key][:5]
     col = next(c[6] for c in GROUPS if c[1] == g)
     SCENES[key] = {"kind": "animal", "photo": key, "cam": CAM.get(key), "name": name, "en": en, "call": call,
-                   "fact": fact, "fx": FACT_X.get(key, 0.5), "num": n, "of": len(ORDER), "col": col, "tm": TM,
+                   "fact": fact, "fx": FACT_X.get(key, 0.5), "cup": key in CALL_UP, "tag": False, "num": n, "of": len(ORDER), "col": col, "tm": TM,
                    "d1": _dur(key + "_a"), "d2": _dur(key + "_b"), "env1": _env(key + "_a"), "env2": _env(key + "_b")}
 for n, (q, key, *_rest) in enumerate(QUIZ, 1):
     SCENES[q] = {"kind": "quiz", "photo": key, "focus": FOCUS[key], "name": ANIMALS[key][1], "en": ANIMALS[key][2],

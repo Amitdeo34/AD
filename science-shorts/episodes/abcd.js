@@ -270,7 +270,7 @@ const AB = (() => {
     ctx.save(); ctx.font = font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
     ctx.globalAlpha *= 1 - clamp((u - a - d) / 0.15);
     ctx.setLineDash([3, 20]); ctx.lineWidth = 10; ctx.strokeStyle = 'rgba(255,255,255,0.95)'; ctx.strokeText(str, x, y);
-    const L = 3200 * ease(k);
+    const L = 1800 * ease(k);
     ctx.setLineDash([L, 9000]); ctx.lineDashOffset = 0;
     ctx.lineWidth = 34; ctx.strokeStyle = INK; ctx.strokeText(str, x, y);
     ctx.lineWidth = 18; ctx.strokeStyle = col; ctx.strokeText(str, x, y);
@@ -331,14 +331,14 @@ const AB = (() => {
   function confetti(v) {
     if (v < 0 || v > 4) return;
     const R = rng(4242), cols = ['#FF3B3B', '#FF9800', '#FFD23F', '#2ECC40', '#1E88E5', '#9C27B0', '#FF4081', '#FFFFFF'];
-    for (let i = 0; i < 150; i++) {
+    for (let i = 0; i < 230; i++) {
       const r = [R(), R(), R(), R(), R(), R()];           // all of a piece's random numbers first, so nothing flickers
       const side = i % 2 ? -1 : 1, x0 = side > 0 ? -20 : W + 20, y0 = H + 20, dl = r[0] * 0.25, vv = Math.max(0, v - dl);
       const ang = -Math.PI / 2 + side * (0.25 + 0.45 * r[1]), sp = 1500 + 900 * r[2];
       const drag = 1.6, e = (1 - Math.exp(-drag * vv)) / drag;
       const x = x0 + Math.cos(ang) * sp * e + 40 * Math.sin(vv * 5 + i), y = y0 + Math.sin(ang) * sp * e + 260 * vv * vv;
       if (vv <= 0 || y > H + 40) continue;
-      const s = 12 + 12 * r[3], rot = vv * (4 + 6 * r[4]) + i;
+      const s = 18 + 16 * r[3], rot = vv * (4 + 6 * r[4]) + i;
       ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(1, Math.cos(vv * (6 + 6 * r[5]) + i));
       ctx.fillStyle = cols[i % cols.length]; ctx.fillRect(-s / 2, -s * 0.3, s, s * 0.6);
       ctx.restore();
@@ -347,7 +347,7 @@ const AB = (() => {
   // every 5th letter: SHABAASH!, confetti and "E TAK PAHUNCH GAYE!", v seconds after it starts
   function cheer(str, v, t, col) {
     if (v < 0) return;
-    ctx.fillStyle = `rgba(10,20,50,${0.3 * clamp(v / 0.25)})`; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = `rgba(10,20,50,${0.42 * clamp(v / 0.25)})`; ctx.fillRect(0, 0, W, H);
     confetti(v);
     const k = easeOutBack(v / 0.45) * (1 + 0.05 * bp(t));
     ctx.save(); ctx.translate(W / 2, 420); ctx.scale(k, k); ctx.rotate(-0.04 + 0.02 * Math.sin(v * 4));
@@ -416,7 +416,7 @@ AB.letter = (name, u, sc, t) => {
     if (act === 'push' && ga > -0.2) zoom += 0.22 * ease((ga + 0.2) / 1.4);
     if (act === 'shake' && ga > 0) { const k = Math.exp(-ga * 2.6); dx += 14 * Math.sin(ga * 61) * k; dy += 10 * Math.sin(ga * 47) * k; zoom += 0.18 * ease(ga / 0.35); }
     if (act === 'hop' && ga > 0) { const T = 0.42, n = Math.floor(ga / T), f = (ga % T) / T; if (n < 4) dy -= 46 * 4 * f * (1 - f); }
-    if (act === 'drive') { const q = (u - rv) / 0.9; dx += (1 - easeOut(q)) * 1300 * (u > rv ? 1 : 0); sc2 = 1; rot = 0; if (ga > 0 && ga < 0.6) dy -= 8 * Math.sin(ga * 30) * (1 - ga / 0.6); }
+    if (act === 'drive') { const q = (u - rv) / 0.6; dx += (1 - easeOut(q)) * 1150 * (u > rv ? 1 : 0); sc2 = 1; rot = 0; if (ga > 0 && ga < 0.6) dy -= 8 * Math.sin(ga * 30) * (1 - ga / 0.6); }
     if (act === 'sway' && ga > -0.5) rot += 0.025 * Math.sin((ga + 0.5) * 2.2);
     if (u > rv) sc2 *= 1 + 0.06 * Math.exp(-(u - rv) * 6);  // the reveal pop
     // the camera: for a 'zoom' reveal, a close-up that pulls out to the normal move
@@ -624,7 +624,8 @@ AB.quiz = (name, u, sc, t) => {
   if (qk > 0.01) { ctx.save(); ctx.translate(260, 440); ctx.scale(qk, qk); circle(0, 0, 150, '#FFFFFF', AB.INK, 10); text('?', 0, 10, { font: '900 220px Poppins', fill: col }); ctx.restore(); }
   if (shown) {
     const ak = easeOutBack((u - rv) / 0.45);
-    ctx.save(); ctx.translate(260, 440); ctx.scale(ak, ak); AB.sticker(p.ans + p.ans.toLowerCase(), 0, 0, '900 230px Poppins', col, { lw: 30 }); ctx.restore();
+    ctx.font = '900 230px Poppins'; const fs = Math.min(1, 430 / (ctx.measureText(p.ans + p.ans.toLowerCase()).width + 40));
+    ctx.save(); ctx.translate(260, 440); ctx.scale(ak * fs, ak * fs); AB.sticker(p.ans + p.ans.toLowerCase(), 0, 0, '900 230px Poppins', col, { lw: 30 }); ctx.restore();
     const fk = easeOutBack((u - rv - 0.1) / 0.4);
     ctx.save(); ctx.translate(W / 2, 830); ctx.scale(fk, fk); AB.forText(p.ans, p.word, 0, 0, col, 100, 1100); ctx.restore();
     LK.tickMark(box[0] + box[2] - 10, box[1] + 10, LK.pop(u, rv + 0.15, 0.35) * 1.6);
@@ -717,9 +718,9 @@ S.end = (u, sc, t) => {
     const a = 1 - clamp((u - lk) / 0.3);
     ctx.save(); ctx.globalAlpha *= a;
     const sk = LK.pop(u, 0.3, 0.45);
-    ctx.save(); ctx.translate(W / 2, 700); ctx.scale(sk, sk); ctx.rotate(-0.03); AB.sticker('SHABAASH!', 0, 0, '900 150px Poppins', '#FFD23F', { lw: 34 }); ctx.restore();
+    ctx.save(); ctx.translate(W / 2, 700); ctx.scale(sk, sk); ctx.rotate(-0.03); AB.sticker('SHABAASH!', 0, 0, '900 128px Poppins', '#FFD23F', { lw: 30 }); ctx.restore();
     ['apple', 'ball', 'cat', 'dog'].forEach((key, i) => {
-      const q = LK.pop(u, 0.6 + i * 0.12, 0.4), x = [170, 420, 1500, 1750][i];
+      const q = LK.pop(u, 0.6 + i * 0.12, 0.4), x = [140, 375, 1545, 1780][i];
       const sp = LK.spec(key[0]);
       if (q > 0.01) { ctx.save(); ctx.translate(x, 700); ctx.scale(q, q); circle(0, 0, 100, '#FFFFFF'); if (sp.kind === 'obj') AB.obj(key, 0, 0, 140, { shadow: false, th: sp.th }); else LK.disc(key, 0, 0, 90, 0.5, 0.45, 1.1); circle(0, 0, 96, null, sp.col || '#FF3B3B', 8); ctx.restore(); }
     });

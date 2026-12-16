@@ -138,9 +138,23 @@ const AS = (() => {
     text(str, 0, size * 0.06, { font, fill: o.fg || C.ink, ls });
     ctx.restore();
   }
+  // the chapter tag as engine/long.js draws it (animal scenes turn the engine's off and fade this one out at the reveal)
+  function tag(t, name, alpha = 1) {
+    if (!TL.chapters || alpha <= 0.01) return;
+    let c = null;
+    for (const ch of TL.chapters) if (t >= ch.t0 - 0.01) c = ch;
+    if (!c || c.num === undefined || c.num === null) return;
+    const str = `CH ${c.num} · ${(c.short || c.title).toUpperCase()}`, f = '800 22px Poppins';
+    const w = textW(str, f, '2px') + 44, sc = TL.scenes[name], a = clamp((t - sc.t0) / 0.5);
+    ctx.save(); ctx.globalAlpha = 0.92 * a * alpha;
+    ctx.fillStyle = 'rgba(5,9,20,0.62)'; ctx.beginPath(); ctx.roundRect(W - 56 - w, 42, w, 44, 22); ctx.fill();
+    ctx.strokeStyle = LK.rgba(c.col || C.yellow, 0.8); ctx.lineWidth = 2; ctx.stroke();
+    text(str, W - 56 - w / 2, 65, { font: f, ls: '2px', fill: '#fff' });
+    ctx.restore();
+  }
   // a small "n / 15" counter under the chapter tag
-  function counter(n, of, u, col) {
-    const a = clamp((u - 0.2) / 0.4);
+  function counter(n, of, u, col, alpha = 1) {
+    const a = clamp((u - 0.2) / 0.4) * alpha;
     if (a <= 0.01) return;
     const s = `${n} / ${of}`, f = '900 30px Poppins', w = textW(s, f, '2px') + 44;
     ctx.save(); ctx.globalAlpha *= a;
@@ -172,7 +186,7 @@ const AS = (() => {
     ctx.closePath(); ctx.fill();
     ctx.restore();
   }
-  return { sp, ln, word, bg, border, shot, bars, speaker, qdisc, countdown, nameBlock, pill, counter, thumb, medal };
+  return { sp, ln, word, bg, border, shot, bars, speaker, qdisc, countdown, nameBlock, pill, tag, counter, thumb, medal };
 })();
 
 // the templates' starry background becomes the bright one (TPL.chapter calls LK.space)
@@ -308,17 +322,25 @@ function animalScene(name, u, sc, t) {
     const env = p.env2 || [], j = Math.floor((u - s2) * 30), e = j >= 0 && j < env.length ? env[j] : 0;
     if (nb) {
       const fc = '900 54px Poppins', cwid = textW(p.call, fc, '1px') + 60;
-      const cx = Math.min(W - 80 - cwid / 2, nb.x + nb.w + 40 + cwid / 2);
-      AS.pill(p.call, cx, nb.y + 80, u, ca, { bg: '#FFFFFF', line: col, size: 54, rot: -0.04, s: 1 + 0.12 * e, until: F.s - 0.15 });
       const on = clamp((u - s2 + 0.1) / 0.15) * (1 - clamp((u - s2 - p.d2 - 0.1) / 0.3));
-      AS.bars(env, u, s2, cx, nb.y + 190, Math.max(300, Math.min(cwid, 460)), 80, '#FFFFFF', on, 21);
+      if (p.cup) {      // above the name block, where this animal's face would be under the usual place
+        const cx = nb.x + 6 + cwid / 2, cy = nb.y - 66;
+        AS.pill(p.call, cx, cy, u, ca, { bg: '#FFFFFF', line: col, size: 54, rot: -0.03, s: 1 + 0.12 * e, until: F.s - 0.15 });
+        AS.bars(env, u, s2, cx + cwid / 2 + 170, cy, 280, 76, '#FFFFFF', on, 17);
+      } else {
+        const cx = Math.min(W - 80 - cwid / 2, nb.x + nb.w + 40 + cwid / 2);
+        AS.pill(p.call, cx, nb.y + 80, u, ca, { bg: '#FFFFFF', line: col, size: 54, rot: -0.04, s: 1 + 0.12 * e, until: F.s - 0.15 });
+        AS.bars(env, u, s2, cx, nb.y + 190, Math.max(300, Math.min(cwid, 460)), 80, '#FFFFFF', on, 21);
+      }
     }
     // the fact
     const fx = W * (p.fx || 0.5);
     AS.pill(p.fact, fx, 180, u, F.s - 0.1, { bg: C.yellow, size: 52 });
     if (u > F.s - 0.1) text('MAZEDAAR BAAT', fx, 108, { font: '800 26px Poppins', ls: '6px', fill: '#FFFFFF', shadow: 10, alpha: LK.fin(u, F.s) });
   }
-  AS.counter(p.num, p.of, u, col);
+  const hud = 1 - clamp((u - rev) / 0.3);          // the chapter tag and counter make way for the animal at the reveal
+  AS.tag(t, name, hud);
+  AS.counter(p.num, p.of, u, col, hud);
   AS.border(col);
 }
 ['dog', 'cat', 'cow', 'goat', 'horse', 'donkey', 'rooster', 'lion', 'elephant', 'monkey', 'tiger', 'crow', 'peacock', 'frog', 'bee']

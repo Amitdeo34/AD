@@ -107,7 +107,7 @@ LINES = [
     ("title", "Chalo, seekhte hain ABCD!",
      "चलो, सीखते हैं ए बी सी डी!"),
 ]
-_BOLO_IDX = {}
+_BOLO_IDX, _CHEER_IDX = {}, {}
 for _k, _n, _w, _wv, _g, _gv in LETTERS:
     _L = _k.upper()
     LINES.append((_k, f"{_L}, {_L}! {_L} for {_w}!", f"{_n}, {_n}! {_n} फॉर {_wv}!"))
@@ -117,6 +117,7 @@ for _k, _n, _w, _wv, _g, _gv in LETTERS:
         LINES.append((_k, f"{_L} for {_w}!", f"{_n} फॉर {_wv}!"))
     LINES.append((_k, _g, _gv))
     if _k in CHEER:
+        _CHEER_IDX[_k] = len(LINES)
         LINES.append((_k, _CHEER_LINE[_k][0], _CHEER_LINE[_k][1].format(_n)))
 LINES += [
     ("guess", "Ab tumhari baari! Photo dekho, aur jaldi batao!",
@@ -135,8 +136,8 @@ LINES += [
      "यू फॉर अम्ब्रेला! एकदम सही!"),
     ("q4", "Ye kaun bol raha hai, meow meow?",
      "ये कौन बोल रहा है, म्याऊँ म्याऊँ?"),
-    ("q4", "C for Cat! Wah wah!",
-     "सी फॉर कैट! वाह वाह!"),
+    ("q4", "Billi! C for Cat! Wah wah!",
+     "बिल्ली! सी फॉर कैट! वाह वाह!"),
     ("q5", "Aakhri sawaal, thoda mushkil! Ye kaun hai?",
      "आखिरी सवाल, थोड़ा मुश्किल! ये कौन है?"),
     ("q5", "Z for Zebra! Tum toh champion ho!",
@@ -204,15 +205,18 @@ AZURE_VOICE = "hi-IN-MadhurNeural"
 F5_VOICE = "m1"                       # the series narrator
 _IDX = {s: i for i, (s, _, _) in reversed(list(enumerate(LINES)))}      # first line of each scene
 # per-line seeds and speeds, chosen by faster-whisper checks of every line (others: seed 7, speed 1.05).
-F5_SEEDS = {}
+F5_SEEDS = {0: 11, 16: 23, 37: 11, 67: 11, 22: 11, 75: 11}   # hook, F, N, Y, the H repeat, the Lion answer
 # F5 sets a line's length from its text length, so the short "A, A! A for Apple!" lines came out rushed (about 1.3 s,
 # a letter dropped): each gets a slower speed for about 2.5 s, so small kids hear the letter twice and can join in.
 # Much slower makes F5 leak the end of its reference clip ("...ka tha") before the line.
-_LSPEED = {'a': 0.45, 'b': 0.48, 'c': 0.48, 'd': 0.48, 'e': 0.52, 'f': 0.48, 'g': 0.48, 'h': 0.45, 'i': 0.65, 'j': 0.45,
-           'k': 0.52, 'l': 0.52, 'm': 0.55, 'n': 0.55, 'o': 0.45, 'p': 0.52, 'q': 0.76, 'r': 0.55, 's': 0.45, 't': 0.59,
+_LSPEED = {'a': 0.45, 'b': 0.48, 'c': 0.48, 'd': 0.48, 'e': 0.52, 'f': 0.5, 'g': 0.48, 'h': 0.45, 'i': 0.65, 'j': 0.45,
+           'k': 0.52, 'l': 0.48, 'm': 0.55, 'n': 0.55, 'o': 0.45, 'p': 0.52, 'q': 0.76, 'r': 0.55, 's': 0.45, 't': 0.59,
            'u': 0.69, 'v': 0.48, 'w': 0.8, 'x': 0.8, 'y': 0.59, 'z': 0.65}
 F5_SPEEDS = {**{_IDX[k]: _LSPEED[k] for k, *_ in LETTERS},
-             **{_BOLO_IDX[k] + 1: (0.75 if k in "x" else 0.6) for k in BOLO},       # the repeat "D for Dog!"
+             **{_BOLO_IDX[k]: 0.5 for k in BOLO},                                   # "Ab tum bolo!" (0.8 s at 1.05: "ab" got lost)
+             **{_BOLO_IDX[k] + 1: {"d": 0.42, "h": 0.42, "l": 0.45, "p": 0.45, "t": 0.6, "x": 0.75}[k] for k in BOLO},  # "D for Dog!"
+             **{_CHEER_IDX[k]: (0.6 if k == "e" else 0.7) for k in CHEER},             # "Shabaash! E tak pahunch gaye!"
+             _IDX["q3"]: 0.75, _IDX["az"]: 0.8,
              _IDX["title"]: 0.85, _IDX["hook"]: 0.95,
              _IDX["q1"] + 1: 0.55, _IDX["q2"] + 1: 0.62, _IDX["q3"] + 1: 0.65, _IDX["q4"] + 1: 0.6, _IDX["q5"] + 1: 0.71,
              **{_IDX["az"] + k: 0.85 for k in range(1, 7)},
@@ -279,7 +283,7 @@ CAM = {                                     # per-letter camera moves [[cx, cy, 
 # peek-a-boo: the photo is first hidden (a "?" card that flips, or shutters that open) or shown as a tight close-up
 # that pulls out, at "A for ...". The three take turns, so no two letters in a row reveal the same way.
 REVEALS = ["flip", "shutter", "zoom"]
-PEEK = {"c": [0.5, 0.62, 3.0], "f": [0.42, 0.45, 3.2], "i": [0.45, 0.25, 3.0], "l": [0.5, 0.52, 3.6], "o": [0.5, 0.5, 3.0],
+PEEK = {"c": [0.5, 0.62, 3.0], "f": [0.47, 0.75, 2.6], "i": [0.45, 0.25, 3.0], "l": [0.5, 0.52, 3.6], "o": [0.5, 0.5, 3.0],
         "r": [0.42, 0.5, 2.8], "u": [0.5, 0.5, 3.0], "x": [0.5, 0.55, 2.8]}   # close-ups for the "zoom" reveal
 SWAP = {                                    # a second photo that fades in at a word: the funny moment
     "i": {"photo": "icecream2", "at": "pighal-0.1", "cam": [[0.55, 0.42, 1.0], [0.55, 0.45, 1.12]]},

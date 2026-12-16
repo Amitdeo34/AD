@@ -141,23 +141,60 @@ LINES += [
 HIGHLIGHT = {s[3].lower() for s in SWAR if s[3]} | {"swar", "quiz", "shabaash", "like", "subscribe", "ahh", "akshar"}
 
 # photos from Wikimedia Commons: key -> (file title, licence, author). Only public domain, CC0 and CC BY.
-ASSETS = {}
+# photos (Wikimedia Commons; licences checked with the Commons API). The files live in assets/hindi_swar/ (not in git):
+# fetch them with fetch_assets.py, or copy ullu/ullu2 from assets/owl (barn, hook) and eekh from assets/photosynthesis (cane).
+ASSETS = {
+    "anaar": ("File:Pomegranate 12.jpg", "CC BY 4.0", "Pradip paswan"),
+    "aam": ("File:Ripe mangoes^anantapur^AP - panoramio.jpg", "CC BY 3.0", "rajaraman sundaram"),
+    "aam2": ("File:A ripe yellow mango 2025.jpg", "CC0", "Saidismailanik"),
+    "imli": ("File:Sweet Tamarind.JPG", "Public domain", "Miansari66"),
+    "eekh": ("File:Sugarcane in 2021.01.jpg", "CC0", "CAPTAIN RAJU"),
+    "ullu": ("File:American Barn Owl, Bear River, Utah (9637780911).jpg", "Public domain", "Brian Ferguson, USFWS Mountain-Prairie"),
+    "ullu2": ("File:Great horned owl along lower Columbia River (51902502767).jpg", "Public domain", "Jake Bonello, USFWS Pacific"),
+    "oon": ("File:Rotes Wollknäuel (15817140894).jpg", "CC BY 2.0", "Tim Reckmann from Hamm, Deutschland"),
+    "rishi": ("File:Sage Narada at the hermitage of Sage Valmiki requesting him to write the Story of Rama.jpg", "Public domain",
+              "anonymous (Pahari painting)"),
+    "edi": ("File:Newborn-Baby-Feet.jpg", "Public domain", "Evan-Amos"),
+    "ainak": ("File:Elegant glasses (Unsplash).jpg", "CC0", "Clem Onojeghuo"),
+    "ainak2": ("File:A wide range of eyeglasses in different shapes.jpg", "CC BY 2.0", "Shixart1985"),
+    "okhli": ("File:Indian Kundi Sota traditional manual mortar and pestle.jpg", "CC BY 4.0", "Harvinder Chandigarh"),
+    "auzaar": ("File:Bosch hand tool kit x12 pieces (51212186613).jpg", "CC BY 2.0", "Mike Prince from Bangalore, India"),
+    "angoor": ("File:Green grape cluster on a white background.jpg", "CC0", "Endotoo"),
+    "angoor2": ("File:Ripe grapes.jpg", "Public domain", "USDA photo by Scott Bauer"),
+    "paani": ("File:Bubbles in glass of water.jpg", "Public domain", "Paolo Neo"),
+}
 EXTRA_CREDITS = []
 
 AZURE_VOICE = "hi-IN-MadhurNeural"
 F5_VOICE = "m1"
 _IDX = {s: i for i, (s, _, _) in reversed(list(enumerate(LINES)))}      # first line of each scene
 # per-line seeds and speeds, chosen by faster-whisper checks (others: seed 7, speed 1.05)
+# F5 sets a take's length from its text: about 0.0277 s per UTF-8 byte / speed. At 1.05 the short "अ से अनार!" came
+# out rushed (0.4 s of voice), so every line gets a speed for a calm pace small kids can follow: the "X से Y!" lines
+# about 1.35 s, the rest about 0.75-0.9. Much slower (under ~0.45) makes F5 leak the end of its reference clip.
 F5_SEEDS = {}
-F5_SPEEDS = {_IDX["hook"]: 0.95, _IDX["khaas"]: 0.9,
-             **{_IDX[k] + 1: 0.9 for k in KEYS}}                  # "अ से अनार!": a little slower for small kids
+
+
+def _sp(text, secs, lo=0.45, hi=0.9):
+    return round(min(hi, max(lo, 0.0277 * len(text.encode()) / secs)), 2)
+
+
+F5_SPEEDS = {i: 0.8 for i in range(len(LINES))}
+F5_SPEEDS.update({_IDX["hook"]: 0.95, _IDX["hook"] + 1: 0.9, _IDX["title"]: 0.85, _IDX["end"]: 0.85,
+                  **{_IDX[k] + 1: _sp(LINES[_IDX[k] + 1][2], 1.35) for k in KEYS if k != "ah"},
+                  **{_IDX[k] + 2: 0.75 for k in KEYS},                       # the fun lines
+                  **{_IDX[q] + 1: _sp(LINES[_IDX[q] + 1][2], 2.1, hi=0.8) for q, *_ in QUIZ}})
+for _i in (_IDX[k] for k in KEYS):            # assembled lines ("अ... अ!", the chant, the yaad run, the end line)
+    F5_SPEEDS.pop(_i)
+for _i in (_IDX["chant"], _IDX["yaad"] + 1, len(LINES) - 1):
+    F5_SPEEDS.pop(_i)
 PAUSE = {**{_IDX[k]: 0.6 for k in KEYS},                          # after "अ... अ!": the "?" tease before the reveal
          **{_IDX[k] + 1: 0.6 for k in KEYS},                      # after "अ से अनार!": a moment with the photo
          **{_IDX[q]: 3.3 for q, *_ in QUIZ}}                      # quiz: thinking time (3-2-1)
 # CUT_BEFORE 1.0: every scene starts a second before its first line, so the big letter is already being written
 # when the voice says it. The part of HOLD a scene shows after its last line is HOLD + SCENE_GAP - CUT_BEFORE.
 GAP, SCENE_GAP, CUT_BEFORE = 0.28, 0.45, 1.0
-HOLD = {**{k: 1.5 for k in KEYS}, "hook": 1.0, "title": 1.3, "khaas": 1.0, "gaao": 1.0, "chant": 1.6, "pehchano": 1.0,
+HOLD = {**{k: 2.0 for k in KEYS}, "hook": 1.0, "title": 1.3, "khaas": 1.0, "gaao": 1.0, "chant": 1.6, "pehchano": 1.0,
         "yaad": 2.2, **{q: 1.5 for q, *_ in QUIZ}}
 TAIL = 3.4
 
@@ -252,6 +289,12 @@ CAM = {             # per-letter [[cx, cy, zoom], [cx, cy, zoom]] for the photo 
     "ai": [[0.6, 0.6, 1.15], [0.6, 0.6, 1.35]],
     "au": [[0.5, 0.68, 1.0], [0.48, 0.7, 1.15]],          # the tools, not the lid (no logo)
     "ri": [[0.55, 0.55, 1.05], [0.63, 0.64, 1.9]],        # the painting, then onto the sages at the hut
+    "i": [[0.5, 0.5, 1.0], [0.45, 0.45, 1.2]],
+    "uu": [[0.6, 0.5, 1.0], [0.66, 0.52, 1.25]],
+    "e": [[0.45, 0.52, 1.0], [0.4, 0.55, 1.12]],          # baby feet: the heel gets a ring (MARK)
+    "o": [[0.5, 0.62, 1.0], [0.5, 0.68, 1.15]],
+    "am": [[0.5, 0.5, 1.0], [0.5, 0.45, 1.2]],
+    "ah": [[0.5, 0.5, 1.0], [0.5, 0.55, 1.2]],
 }
 TEASE = {           # per-letter [cx, cy, zoom] of the tight detail shown before the reveal (zoom style)
     "a": [0.83, 0.45, 3.2], "ii": [0.5, 0.78, 3.2], "ai": [0.5, 0.58, 3.4],
@@ -260,7 +303,7 @@ WORD_AT = {k: (SW[k][3].lower() if SW[k][3] else "paani") for k in KEYS}   # the
 # fun line: the photo bumps on these words; MARK: a ring on a spot of the photo [x, y (0..1), label]
 ACTW = {"a": ["laal"], "aa": ["meetha"], "i": ["khatti"], "ii": ["meetha"], "u": ["hoo"], "uu": ["garam"],
         "e": ["uthao", "panjon"], "ai": ["saaf"], "o": ["dham"], "au": ["thak"], "am": ["gol"], "ah": ["ahh"]}
-MARK = {}
+MARK = {"e": [0.33, 0.645, "एड़ी", 0.62]}
 
 
 def _letter_spec(k):
@@ -287,9 +330,11 @@ SCENES = {"hook": {"chapter": "Intro", "brand": False}, "title": {"brand": False
           "yaad": {"brand": False, "chapter": "Yaad rakho", "step": YAAD_STEP, "lead": YAAD_LEAD},
           "end": {"brand": False, "chapter": "Shabaash! Bye bye"}}
 SCENES["a"]["chapter"] = "Swar seekho (अ se औ)"
+QCAM = {"q1": [[0.48, 0.4, 1.0], [0.48, 0.32, 1.25]], "q2": [[0.5, 0.45, 1.0], [0.52, 0.45, 1.25]],
+        "q3": [[0.5, 0.5, 1.05], [0.55, 0.5, 1.25]], "q4": [[0.5, 0.5, 1.0], [0.5, 0.45, 1.2]]}
 for _q, _k, _ph, _qq, _aa in QUIZ:
     SCENES[_q] = {"brand": False, "photo": _ph, "key": _k, "letter": SW[_k][1], "word": SW[_k][2], "roman": SW[_k][3],
-                  "en": SW[_k][4], "col": SW[_k][5]}
+                  "en": SW[_k][4], "col": SW[_k][5], "cam": QCAM[_q]}
 
 
 # ---------------------------------------------------------------- the chant: beat grid and music

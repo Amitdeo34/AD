@@ -203,7 +203,7 @@ AZURE_VOICE = "hi-IN-MadhurNeural"
 F5_VOICE = "m1"                       # the series narrator
 # per-line seeds and speeds, chosen by faster-whisper checks of every line (others: seed 7, speed 1.05).
 # Voice text avoids ':' (F5 voices it as a breathy 'h'); commas instead. The last line is the series end line.
-F5_SEEDS = {9: 11, 45: 11, 46: 23, 54: 23, 58: 23}   # per-line seeds: clearer takes (picked by the speech check); 58: the series end line (copied)
+F5_SEEDS = {9: 11, 45: 11, 46: 23, 54: 23, 56: 23, 58: 23}   # per-line seeds: clearer takes (picked by the speech check); 58: the series end line (copied)
 F5_SPEEDS = {40: 0.9, 41: 0.9, 53: 0.9, 55: 0.9}   # slower for a short word at a line start (फल, एक, तो) that can drop at 1.05
 PAUSE = {[l[0] for l in LINES].index(q): 3.4 for q in ("quiz", "quiz2")}   # quiz: thinking time (a countdown) after the question
 GAP, SCENE_GAP = 0.3, 0.5             # a little more air between lines than longform.TIMING (kids 5-10)

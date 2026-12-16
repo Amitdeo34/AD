@@ -29,8 +29,8 @@ Facts used (checked Dec 2026, kept very simple for small children):
   - lion: a lion's roar can be heard up to about 8 km (5 miles) away (National Geographic Kids, "Lion").
     Said as "bahut door tak".
   - elephant: elephants are the largest land animals (National Geographic Education, "Elephants 101").
-  - monkey: bonnet macaques live in trees as well as on the ground in south India (Britannica, "bonnet macaque";
-    the recording is a bonnet macaque in Goa). Said as "pedon par uchhal kood".
+  - monkey: macaques, the common monkeys of India, climb and leap in trees as well as walk on the ground
+    (Britannica, "macaque"; "bonnet macaque"). Said as "pedon par uchhal kood".
   - tiger: the tiger is India's national animal (Government of India, Know India, "National Symbols").
   - crow: crows are among the most intelligent birds; they even remember human faces (University of Washington
     News, "Crows remember human faces", 2010; Audubon). Said as "bahut hoshiyaar".
@@ -149,16 +149,16 @@ SOUNDS = {
     "cow_a": (163727, 0.15, 2.50, 0), "cow_b": (163727, 0.15, 2.50, 0),
     "goat_a": (581240, 0.25, 3.00, 0), "goat_b": (581240, 0.25, 1.30, 0),
     "horse_a": (419231, 0.35, 2.60, 0), "horse_b": (419231, 0.35, 2.60, 0),
-    "donkey_a": (705300, 4.35, 7.45, 0), "donkey_b": (705300, 0.00, 2.45, 0),
+    "donkey_a": (705300, 4.35, 7.45, 0), "donkey_b": (705300, 0.00, 1.50, 0),
     "rooster_a": (828453, 0.20, 2.35, 0), "rooster_b": (828453, 0.20, 2.35, 0),
     "lion_a": (344820, 0.70, 2.60, -1), "lion_b": (344820, 14.85, 16.40, -1),
     "elephant_a": (819668, 0.00, 2.90, 0), "elephant_b": (819668, 0.00, 0.95, 0),
     "monkey_a": (67361, 0.60, 3.25, 0), "monkey_b": (67361, 1.70, 3.25, 0),
     "tiger_a": (347258, 4.60, 6.45, -1), "tiger_b": (347258, 0.30, 1.90, -1),
-    "crow_a": (136259, 6.25, 8.15, 0), "crow_b": (136259, 11.75, 13.65, 0),
+    "crow_a": (136259, 6.25, 8.15, 0), "crow_b": (136259, 11.75, 12.90, 0),
     "peacock_a": (688203, 0.22, 2.12, 0), "peacock_b": (688203, 2.48, 4.30, 0),
     "frog_a": (428536, 2.50, 5.10, -1), "frog_b": (428536, 17.80, 19.10, -1),
-    "bee_a": (846433, 0.20, 2.35, -2), "bee_b": (846433, 0.20, 2.35, -2),
+    "bee_a": (846433, 0.20, 2.35, -2), "bee_b": (846433, 0.20, 1.60, -2),
     "q1": (705300, 0.75, 3.50, 0), "q2": (136259, 20.70, 22.95, 0), "q3": (344820, 12.40, 14.00, -1),
 }
 _FS = "https://freesound.org/people/{}/sounds/{}/"
@@ -221,7 +221,7 @@ def _env(clip, fps=30):
 
 
 # ---------------------------------------------------------------- game timing (seconds)
-S1_GAP, CD_GAP, COUNT, REV_LEAD, S2_GAP, AFTER2 = 0.2, 0.25, 3.0, 0.15, 0.25, 0.3
+S1_GAP, CD_GAP, COUNT, REV_LEAD, S2_GAP, AFTER2 = 0.2, 0.25, 3.0, 0.15, 0.25, 0.25
 GAP, SCENE_GAP = 0.22, 0.42
 HOOK_AT = 0.3                                    # the peacock is heard almost at once
 LEAD = HOOK_AT + _dur("hook") + 0.25
@@ -246,7 +246,7 @@ for ch, grp, *_ in GROUPS:
         LINES += [(key, *a[5]), (key, *a[6]), (key, *a[7])]
         PAUSE[i] = S1_GAP + _dur(key + "_a") + CD_GAP + COUNT + REV_LEAD - GAP
         PAUSE[i + 1] = S2_GAP + _dur(key + "_b") + AFTER2 - GAP
-        HOLD[key] = 0.35
+        HOLD[key] = 0.3
 LINES.append(("quiz", "Ab tumhari baari! Bina photo ke pehchaano!", "अब तुम्हारी बारी! बिना फोटो के पहचानो!"))
 HOLD["quiz"] = 0.5
 for q, key, ask, ans in QUIZ:
@@ -263,7 +263,7 @@ LINES += [
     ("end", "Video achha laga toh like karo, aur aise hi mazedaar padhai ke liye Masti Lab ko subscribe karo!",
      "वीडियो अच्छा लगा तो लाइक करो, और ऐसे ही मजेदार पढ़ाई के लिए मस्ती लैब को सब्सक्राइब करो!"),
 ]
-HOLD["recap"] = 1.2
+HOLD["recap"] = 1.5
 
 # words to colour in the captions (lower case, matched without punctuation)
 HIGHLIGHT = {"suno", "awaaz", "kutta", "kutte", "billi", "gaay", "bakri", "ghoda", "gadha", "murga", "sher", "haathi",
@@ -309,7 +309,20 @@ F5_SPEEDS = {}
 
 # ---------------------------------------------------------------- scene specs (drawn in episodes/animal_sounds.js)
 TM = [S1_GAP, CD_GAP, COUNT, REV_LEAD, S2_GAP]
-CAM = {}                              # photo key -> [[cx, cy, zoom], [cx, cy, zoom]] (the slow camera move)
+# where the animal is in each photo: (cx, cy, zoom for a round crop), photo fractions
+FOCUS = {"dog": (0.62, 0.48, 1.0), "cat": (0.48, 0.52, 1.35), "cow": (0.5, 0.52, 1.1), "goat": (0.55, 0.45, 1.1),
+         "horse": (0.55, 0.52, 1.2), "donkey": (0.4, 0.6, 1.1), "rooster": (0.62, 0.48, 1.2), "lion": (0.5, 0.48, 1.15),
+         "elephant": (0.47, 0.58, 1.9), "monkey": (0.45, 0.5, 1.6), "tiger": (0.55, 0.45, 1.1), "crow": (0.72, 0.45, 1.5),
+         "peacock": (0.48, 0.55, 1.0), "frog": (0.55, 0.42, 1.1), "bee": (0.33, 0.42, 1.3)}
+# photo key -> [[cx, cy, zoom], [cx, cy, zoom]] (the slow camera move); the name block sits lower left
+CAM = {"dog": [[0.55, 0.5, 1.02], [0.62, 0.45, 1.12]], "cat": [[0.42, 0.5, 1.05], [0.4, 0.45, 1.16]],
+       "cow": [[0.42, 0.5, 1.02], [0.4, 0.45, 1.12]], "goat": [[0.42, 0.45, 1.05], [0.4, 0.4, 1.15]],
+       "horse": [[0.45, 0.5, 1.05], [0.42, 0.45, 1.15]], "donkey": [[0.3, 0.5, 1.05], [0.28, 0.45, 1.15]],
+       "rooster": [[0.5, 0.45, 1.05], [0.5, 0.4, 1.16]], "lion": [[0.45, 0.45, 1.05], [0.42, 0.4, 1.16]],
+       "elephant": [[0.38, 0.55, 1.25], [0.36, 0.55, 1.45]], "monkey": [[0.38, 0.45, 1.2], [0.36, 0.4, 1.35]],
+       "tiger": [[0.45, 0.45, 1.05], [0.42, 0.42, 1.15]], "crow": [[0.6, 0.45, 1.1], [0.62, 0.42, 1.25]],
+       "peacock": [[0.5, 0.55, 1.05], [0.5, 0.6, 1.15]], "frog": [[0.45, 0.4, 1.05], [0.42, 0.38, 1.15]],
+       "bee": [[0.38, 0.45, 1.1], [0.32, 0.42, 1.3]]}
 ORDER = [k for _, g, *_ in GROUPS for k, a in ANIMALS.items() if a[0] == g]
 SCENES = {
     "hook": {"chapter": "Intro", "photo": "peacock", "d": _dur("hook"), "env": _env("hook"), "at": HOOK_AT},
@@ -317,11 +330,11 @@ SCENES = {
     "rules": {},
     "quiz": {"chapter": "Ab tum batao!"},
     "recap": {"chapter": "Yaad rakho", "photos": ORDER,
-              "names": [ANIMALS[k][1] for k in ORDER]},
+              "names": [ANIMALS[k][1] for k in ORDER], "focus": [FOCUS[k] for k in ORDER]},
     "end": {"chapter": "Shaabaash!", "at": "subscribe"},
 }
 for n, (ch, grp, name, title, sub, photo, col) in enumerate(GROUPS, 1):
-    SCENES[ch] = {"tpl": "chapter", "num": n, "title": title, "sub": sub, "photo": photo, "obj_fit": "photo",
+    SCENES[ch] = {"tpl": "chapter", "num": n, "title": title, "sub": sub, "photo": photo, "bg": photo, "obj_fit": "photo",
                   "z": 1.15, "col": col, "chapter": name, "short": name}
 for n, key in enumerate(ORDER, 1):
     g, name, en, call, fact = ANIMALS[key][:5]
@@ -330,7 +343,7 @@ for n, key in enumerate(ORDER, 1):
                    "fact": fact, "num": n, "of": len(ORDER), "col": col, "tm": TM,
                    "d1": _dur(key + "_a"), "d2": _dur(key + "_b"), "env1": _env(key + "_a"), "env2": _env(key + "_b")}
 for n, (q, key, *_rest) in enumerate(QUIZ, 1):
-    SCENES[q] = {"kind": "quiz", "photo": key, "cam": CAM.get(key), "name": ANIMALS[key][1], "en": ANIMALS[key][2],
+    SCENES[q] = {"kind": "quiz", "photo": key, "focus": FOCUS[key], "name": ANIMALS[key][1], "en": ANIMALS[key][2],
                  "num": n, "tm": TM, "d1": _dur(q), "env1": _env(q)}
 
 

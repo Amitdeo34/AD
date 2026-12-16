@@ -125,19 +125,23 @@ LINES += [
      "जेड फॉर जेबरा! तुम तो चैंपियन हो!"),
     ("az", "Ab sab ek saath bolo, A se Z tak, fatafat!",
      "अब सब एक साथ बोलो, ए से जेड तक, फटाफट!"),
-    ("az", "A, B, C, D, E, F, G!",
-     "ए, बी, सी, डी, ई, एफ, जी!"),
-    ("az", "H, I, J, K, L, M, N, O, P!",
-     "एच, आई, जे, के, एल, एम, एन, ओ, पी!"),
-    ("az", "Q, R, S, T, U, V!",
-     "क्यू, आर, एस, टी, यू, वी!"),
-    ("az", "W, X, Y aur Z!",
-     "डब्ल्यू, एक्स, वाई और जेड!"),
     ("end", "Shabaash! Tumne poori ABCD seekh li!",
      "शाबाश! तुमने पूरी ए बी सी डी सीख ली!"),
     ("end", "Video achha laga toh like karo, aur aise hi mazedaar padhai ke liye Masti Lab ko subscribe karo!",
      "वीडियो अच्छा लगा तो लाइक करो, और ऐसे ही मजेदार पढ़ाई के लिए मस्ती लैब को सब्सक्राइब करो!"),
 ]
+
+# "A to Z ek saath": the whole alphabet as a quick chant, "A for Apple, B for Ball, ..." (each letter's photo pops up)
+_AZ = [LETTERS[0:5], LETTERS[5:10], LETTERS[10:15], LETTERS[15:20], LETTERS[20:23], LETTERS[23:26]]
+_az_lines = []
+for _grp in _AZ:
+    _cap = [f"{_k.upper()} for {_w}" for _k, _n, _w, _wv, _g, _gv in _grp]
+    _dev = [f"{_n} फॉर {_wv}" for _k, _n, _w, _wv, _g, _gv in _grp]
+    if _grp is _AZ[-1]:
+        _cap[-1], _dev[-1] = "aur " + _cap[-1], "और " + _dev[-1]
+    _az_lines.append(("az", ", ".join(_cap) + "!", ", ".join(_dev) + "!"))
+_end = LINES[-2:]
+LINES[-2:] = _az_lines + _end
 
 # words to colour in the captions (lower case, matched without punctuation)
 HIGHLIGHT = {w.lower().split()[0] for _, _, w, _, _, _ in LETTERS} | {"abcd", "subscribe", "like", "shabaash", "mazedaar"}
@@ -194,11 +198,17 @@ F5_VOICE = "m1"                       # the series narrator
 _IDX = {s: i for i, (s, _, _) in reversed(list(enumerate(LINES)))}      # first line of each scene
 # per-line seeds and speeds, chosen by faster-whisper checks of every line (others: seed 7, speed 1.05).
 F5_SEEDS = {}
-# the "A, A! A for Apple!" lines, quiz answers and the letter lists: slower, so the short letter names at the
-# line start are not dropped and small kids can join in
-F5_SPEEDS = {**{_IDX[k]: 0.9 for k, *_ in LETTERS},
-             **{_IDX[q] + 1: 0.9 for q in ("q1", "q2", "q3", "q4")},
-             **{_IDX["az"] + k: 0.85 for k in (1, 2, 3, 4)}}
+# F5 sets a line's length from its text length, so the short "A, A! A for Apple!" lines came out rushed (about 1.3 s,
+# a letter dropped): each gets a slower speed for about 2.5 s, so small kids hear the letter twice and can join in.
+# Much slower makes F5 leak the end of its reference clip ("...ka tha") before the line.
+_LSPEED = {'a': 0.45, 'b': 0.48, 'c': 0.48, 'd': 0.48, 'e': 0.52, 'f': 0.48, 'g': 0.48, 'h': 0.48, 'i': 0.65, 'j': 0.45,
+           'k': 0.52, 'l': 0.52, 'm': 0.55, 'n': 0.55, 'o': 0.45, 'p': 0.52, 'q': 0.76, 'r': 0.55, 's': 0.45, 't': 0.59,
+           'u': 0.69, 'v': 0.48, 'w': 0.8, 'x': 0.8, 'y': 0.59, 'z': 0.65}
+F5_SPEEDS = {**{_IDX[k]: _LSPEED[k] for k, *_ in LETTERS},
+             _IDX["title"]: 0.85, _IDX["hook"]: 0.95,
+             _IDX["q1"] + 1: 0.55, _IDX["q2"] + 1: 0.62, _IDX["q3"] + 1: 0.65, _IDX["q4"] + 1: 0.71,
+             **{_IDX["az"] + k: 0.85 for k in range(1, 7)},
+             _IDX["end"]: 0.85}
 PAUSE = {_IDX[q]: 3.3 for q in ("q1", "q2", "q3", "q4")}   # quiz: thinking time (a 3-2-1 countdown) after the question
 GAP, SCENE_GAP = 0.28, 0.4
 HOLD = {**{k: 0.7 for k, *_ in LETTERS}, "az": 0.6}        # let each letter's funny moment land

@@ -437,9 +437,9 @@ S.az = (u, sc, t) => {
   const d = LK.dur(sc), l2 = AB.cue('az', 'line2') - 0.15;
   AB.bg(t);
   const ABC = 'abcdefghijklmnopqrstuvwxyz'.split('');
-  // the times the letters are said (lines 2-5, one caption word per letter)
+  // the times the letters are said (every line after the first: "A for Apple, B for Ball, ..."; a one-letter caption word)
   const said = [];
-  for (let n = 2; n <= 5; n++) for (const w of AB.lineWords('az', n)) { const s = w.w.toLowerCase().replace(/[^a-z]/g, ''); if (s.length === 1) said.push([s, w.s - 0.06]); }
+  for (let n = 2; n <= 12; n++) for (const w of AB.lineWords('az', n)) { const s = w.w.toLowerCase().replace(/[^a-z]/g, ''); if (s.length === 1) said.push([s, w.s - 0.06]); }
   if (u < l2 + 0.4) {
     ctx.save(); ctx.globalAlpha *= 1 - clamp((u - l2) / 0.4);
     AB.sticker('A TO Z EK SAATH!', W / 2, 175, '900 110px Poppins', '#FFD23F', { lw: 26 });

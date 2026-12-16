@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- YouTube thumbnail (1280x720) for the long video "Janwaron ki awaaz" (guess the animal by its real sound).
+     node render_thumbnail.cjs animal_sounds_thumbnail.html out.png 1280 720
+     Three real photos of animals calling (a lion with its mouth open, a crowing rooster, a meowing kitten),
+     a big "?", and two words. Photos: Wikimedia Commons, credited in episodes/animal_sounds_credits.txt. -->
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+@font-face{font-family:"PopXB";src:url("../engine/fonts/Poppins-ExtraBold.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1280px;height:720px;overflow:hidden;
+  background:linear-gradient(165deg,#138FDB 0%,#43BDF3 52%,#9EE2FF 78%,#FFE066 100%);}
+#rays{position:absolute;left:0;top:0;width:1280px;height:720px;}
+#sun{position:absolute;left:470px;top:170px;width:560px;height:560px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,244,170,.9) 0%,rgba(255,220,90,.35) 40%,rgba(255,220,90,0) 70%);}
+.card{position:absolute;border:9px solid #fff;border-radius:30px;outline:5px solid #000;
+  box-shadow:0 14px 0 rgba(0,0,0,.35);background-repeat:no-repeat;background-size:cover;}
+#lion{left:34px;top:292px;width:600px;height:396px;transform:rotate(-3deg);
+  background-image:url("../assets/animal_sounds/thumb/lion_roar.jpg");background-position:27% 45%;}
+#rooster{left:846px;top:34px;width:396px;height:372px;transform:rotate(4deg);
+  background-image:url("../assets/animal_sounds/thumb/rooster_crow.jpg");background-position:100% 40%;}
+#kitten{left:820px;top:410px;width:420px;height:290px;transform:rotate(-2.5deg);
+  background-image:url("../assets/animal_sounds/cat.jpg");background-position:62% 42%;}
+.head{position:absolute;left:44px;top:6px;font-family:"Anton";line-height:.95;}
+.l{display:block;paint-order:stroke fill;-webkit-text-stroke:13px #000;text-shadow:0 9px 0 rgba(0,0,0,.45);letter-spacing:2px;}
+.l1{font-size:128px;color:#fff;}
+.l2{font-size:150px;color:#FFD60A;margin-top:-6px;}
+#q{position:absolute;left:600px;top:262px;width:230px;height:230px;border-radius:50%;background:#E8251F;
+  border:9px solid #fff;outline:6px solid #000;box-shadow:0 12px 0 rgba(0,0,0,.4);transform:rotate(8deg);
+  font-family:"Anton";font-size:190px;color:#fff;display:flex;align-items:center;justify-content:center;line-height:1;
+  paint-order:stroke fill;-webkit-text-stroke:9px #000;}
+#q span{display:block;margin-top:14px;}
+.brand{position:absolute;left:660px;top:40px;font-family:"PopBlack";font-size:30px;letter-spacing:3px;color:#fff;
+  border-left:8px solid #FFD60A;padding-left:14px;line-height:1.05;text-shadow:0 3px 6px rgba(0,0,0,.55);}
+</style></head>
+<body><div id="t">
+<svg id="rays" viewBox="0 0 1280 720">
+  <g fill="rgba(255,255,255,.13)">
+    <polygon points="720,380 560,-40 700,-40"/><polygon points="720,380 860,-40 1010,-40"/>
+    <polygon points="720,380 1300,60 1300,240"/><polygon points="720,380 1300,470 1300,650"/>
+    <polygon points="720,380 980,760 1160,760"/><polygon points="720,380 520,760 700,760"/>
+    <polygon points="720,380 0,640 0,760"/><polygon points="720,380 -20,180 -20,330"/>
+  </g>
+</svg>
+<div id="sun"></div>
+<div class="card" id="lion"></div>
+<div class="card" id="rooster"></div>
+<div class="card" id="kitten"></div>
+<div id="q"><span>?</span></div>
+<div class="head">
+  <span class="l l1">KISKI</span>
+  <span class="l l2">AWAAZ?</span>
+</div>
+<div class="brand">MASTI LAB</div>
+</div></body></html>

@@ -562,7 +562,8 @@ S.crust = (u, sc, t) => {
     }
     if (m2 > 0.01) {
       ctx.save(); ctx.globalAlpha *= m2; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.moveTo(1730, land); ctx.lineTo(1730, 830); ctx.moveTo(1710, land); ctx.lineTo(1750, land); ctx.moveTo(1710, 830); ctx.lineTo(1750, 830); ctx.stroke(); ctx.restore();
+      const ya = top(pk) + 8, yb = crustBot(pk) - 6;   // through the mountain, peak to root
+      ctx.beginPath(); ctx.moveTo(pk, ya); ctx.lineTo(pk, yb); ctx.moveTo(pk - 20, ya); ctx.lineTo(pk + 20, ya); ctx.moveTo(pk - 20, yb); ctx.lineTo(pk + 20, yb); ctx.stroke(); ctx.restore();
       EI.pill('70 KM TAK!', 1250, 690, u, c('70') - 0.3, { size: 48, col: EC.crust });
     }
     EI.pill('PAHAAD', pk, 140, u, c('pahaadon') - 0.2, { size: 34, col: '#FFFFFF' });

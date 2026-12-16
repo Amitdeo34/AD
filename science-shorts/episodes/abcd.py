@@ -94,9 +94,11 @@ LETTERS = [
 
 # every 4th letter, the kids say it too: "Ab tum bolo!", a short wait, then the voice says it again
 BOLO = "dhlptx"
-# every 5th letter (and Z): confetti and "Shabaash! E tak pahunch gaye!"
+# every 5th letter (and Z): confetti and "Shabaash! E tak pahunch gaye!" (said, and on screen)
 CHEER = {"e": "E TAK PAHUNCH GAYE!", "j": "J TAK PAHUNCH GAYE!", "o": "O TAK PAHUNCH GAYE!",
-         "t": "T TAK PAHUNCH GAYE!", "y": "Y TAK PAHUNCH GAYE!", "z": "A SE Z, POORI ABCD!"}
+         "t": "T TAK PAHUNCH GAYE!", "y": "Y TAK PAHUNCH GAYE!", "z": "POORI ABCD HO GAYI!"}
+_CHEER_LINE = {k: (f"Shabaash! {k.upper()} tak pahunch gaye!", f"शाबाश! {{}} तक पहुँच गए!") for k in CHEER}
+_CHEER_LINE["z"] = ("Shabaash! Z tak, poori ABCD ho gayi!", "शाबाश! जेड तक, पूरी ए बी सी डी हो गई!")
 LINES = [
     ("hook", "Aaj hum A se Z tak masti karenge, aur end mein ek mazedaar quiz hai!",
      "आज हम ए से जेड तक मस्ती करेंगे, और एंड में एक मजेदार क्विज है!"),
@@ -114,6 +116,8 @@ for _k, _n, _w, _wv, _g, _gv in LETTERS:
         LINES.append((_k, "Ab tum bolo!", "अब तुम बोलो!"))
         LINES.append((_k, f"{_L} for {_w}!", f"{_n} फॉर {_wv}!"))
     LINES.append((_k, _g, _gv))
+    if _k in CHEER:
+        LINES.append((_k, _CHEER_LINE[_k][0], _CHEER_LINE[_k][1].format(_n)))
 LINES += [
     ("guess", "Ab tumhari baari! Photo dekho, aur jaldi batao!",
      "अब तुम्हारी बारी! फोटो देखो, और जल्दी बताओ!"),
@@ -169,31 +173,22 @@ ASSETS = {
     "hen": ("File:Just a barnyard hen. (Gallus gallus domesticus) (11177385473).jpg", "CC0", "Bernard Spragg. NZ"),
     "icecream": ("File:Ice cream cone with spoon.jpg", "CC0", "Thegreatmutata"),
     "icecream2": ("File:Es krim cone rasa taro.jpg", "CC BY 4.0", "Skylar.ire"),
-    "jug2": ("File:Water jug in the courtyard (5374138852).jpg", "CC BY 2.0", "McKay Savage"),
     "jug3": ("File:Geëmailleerde waterkan - INDUS V01647.JPG", "CC0", "INDUS collection"),
     "kite": ("File:Multicolored kite.jpg", "CC BY 4.0", "Hindustanilanguage"),
     "lion": ("File:Lion, Mid-Roar.jpg", "CC BY 2.0", "Justin Hall"),
+    "lion2": ("File:Asiatic Lion Gir Forest India.jpg", "CC BY 3.0", "Nikunj vasoya"),
     "mango": ("File:Irwin Mango 20110726.jpg", "Public domain", "Evo101469"),
-    "nest": ("File:NEST WITH EGG.jpg", "CC0", "Divya Chinnasamy"),
     "nest2": ("File:Cardinal nest with eggs.jpg", "CC0", "Narasimhamurthy Gannavarapu"),
     "orange": ("File:Oranges blood vs regular.jpg", "Public domain", "Shadiac"),
     "orange2": ("File:Ambersweet oranges.jpg", "Public domain", "USDA ARS"),
-    "parrot": ("File:Indian Parrot . Rose Ringed Parakeet.jpg", "CC BY 4.0", "Amrit Raisar"),
     "parrot2": ("File:A Parakeet Portrait - Flickr - VinothChandar.jpg", "CC BY 2.0", "Vinoth Chandar"),
-    "parrot3": ("File:Green Parrot with Red Beak.jpg", "CC0", "DC10DD"),
-    "queen": ("File:Queen chess.jpg", "CC0", "Stefano Bucciarelli"),
     "queen2": ("File:Reina (8196553200).jpg", "CC BY 2.0", "Juanedc"),
     "rabbit": ("File:Rabbit resting.jpg", "CC0", "Wilfredo Rodríguez"),
     "tomato": ("File:Solanum lycopersicum 'Kentucky Beefsteak' (tomato), fruit (SaatPilot).jpg", "CC BY 4.0", "Steffen Bauer SaatPilot"),
-    "umbrella": ("File:Divine shelter.jpg", "CC BY 2.0", "vinodbahal"),
     "umbrella2": ("File:Red umbrella1.jpg", "CC BY 4.0", "Mary and Andrew"),
-    "umbrella3": ("File:Pathein Umbrella.jpg", "CC0", "Sasint"),
     "van": ("File:School Van - Sargachi - Murshidabad 2014-11-11 8884.JPG", "CC BY 3.0", "Biswarup Ganguly"),
-    "van2": ("File:Maruti Van (Suzuki Carry) & Tata Estate (both built in India in the 1990s) (17159078311).jpg", "CC BY 2.0", "Andrew Bone"),
     "watch": ("File:Admes wristwatch.jpg", "CC BY 3.0", "Kanderstegen"),
-    "xylophone": ("File:African xylophone (12050242326).jpg", "CC BY 2.0", "Thomas Quine"),
     "xylophone3": ("File:Toy xylophone.jpg", "CC BY 2.0", "Frédérique Voisin-Demery"),
-    "xylophone4": ("File:Ksylofon ubt 0053.jpeg", "CC BY 2.5", "Tomasz Sienicki"),
     "yak": ("File:Saddled yak at Pangong Lake Ladakh.jpg", "CC BY 4.0", "Lianguanlun"),
     "zebra": ("File:Zebra Allwetterzoo Münster.jpg", "CC BY 3.0", "Pro2"),
     "egg": ("File:Egg upright.jpg", "Public domain", "Paolo Neo"),
@@ -225,7 +220,7 @@ F5_SPEEDS = {**{_IDX[k]: _LSPEED[k] for k, *_ in LETTERS},
 PAUSE = {**{_IDX[q]: 3.3 for q in ("q1", "q2", "q3", "q4", "q5")},   # quiz: thinking time (a 3-2-1 countdown)
          **{_BOLO_IDX[k]: 1.5 for k in BOLO}}                        # "Ab tum bolo!": time for the kids to say it
 GAP, SCENE_GAP = 0.28, 0.4
-HOLD = {**{k: 0.7 for k, *_ in LETTERS}, **{k: 1.6 for k in CHEER}, "az": 0.6}   # the funny moment lands; confetti
+HOLD = {**{k: 0.7 for k, *_ in LETTERS}, **{k: 1.0 for k in CHEER}, "az": 0.6}   # the funny moment lands; confetti
 TAIL = 3.4
 
 GROUPS = {"a": "A se E", "f": "F se J", "k": "K se O", "p": "P se T", "u": "U se Z"}
@@ -327,22 +322,25 @@ def _letter_spec(k, word):
     if k in BOLO:
         sp["bolo"] = {"at": "line2-0.1", "until": "line3"}
     if k in CHEER:
-        sp["cheer"] = {"text": CHEER[k], "at": "end+0.25"}
+        sp["cheer"] = {"text": CHEER[k], "at": "shabaash-0.15"}
     sp["idx"] = i
     return sp
 
 
-QUIZ = {"q1": ("l", "Lion", "YE KAUN HAI?"), "q2": ("m", "Mango", "YE KYA HAI?"), "q3": ("u", "Umbrella", "SOCHO SOCHO!"),
-        "q4": ("z", "Zebra", "AAKHRI SAWAAL!")}
+# the quiz: (letter, word, question chip, photo, camera, close-up before the answer)
+QUIZ = {"q1": ("l", "Lion", "YE KAUN HAI?", "lion2", [[0.5, 0.42, 1.0], [0.5, 0.4, 1.12]], None),
+        "q2": ("m", "Mango", "YE KYA HAI?", "mango", CAM["m"], None),
+        "q3": ("u", "Umbrella", "SOCHO SOCHO!", "umbrella2", CAM["u"], None),
+        "q4": ("c", "Cat", "MEOW MEOW?", "cat", CAM["c"], None),
+        "q5": ("z", "Zebra", "THODA MUSHKIL!", "zebra", [[0.5, 0.5, 1.0], [0.5, 0.5, 1.1]], [0.42, 0.42, 4.2])}
 SCENES = {"hook": {"chapter": "Intro", "brand": False}, "title": {"brand": False},
           **{k: _letter_spec(k, w) for k, _, w, _, _, _ in LETTERS},
           "guess": {"chapter": "Guess karo!", "brand": False},
           "az": {"chapter": "A to Z ek saath!", "brand": False},
           "end": {"chapter": "Shabaash! Bye bye", "brand": False}}
-for _q, (_k, _w, _ask) in QUIZ.items():
-    SCENES[_q] = {"brand": False, "photo": SCENES[_k]["photo"], "ans": _k.upper(), "word": _w, "q": _ask,
-                  "col": VIS[_k]["col"], **({"cam": CAM[_k]} if _k in CAM else {}),
-                  **({"clip": {**CLIPS[_k], "at": 0}} if _k in CLIPS else {})}
+for _q, (_k, _w, _ask, _ph, _cam, _peek) in QUIZ.items():
+    SCENES[_q] = {"brand": False, "photo": _ph, "ans": _k.upper(), "word": _w, "q": _ask, "col": VIS[_k]["col"],
+                  "cam": _cam, "n": int(_q[1]), **({"peek": _peek} if _peek else {})}
 
 
 # ---------------------------------------------------------------- sound effects (synthesised, original)
@@ -389,8 +387,27 @@ def sfx(put, tl, kw, M):
         return tl["lines"][sc[scene]["line"] + n - 1]["s"]
     for k, *_ in LETTERS:
         t0, sp = sc[k]["t0"], sp_all[k]
-        put(M.pop(0.16), t0 + 0.45)                             # the letter lands
-        put(M.ding(0.06), kw(tl, k, "for"), pan=0.2)
+        put(M.riser(0.75, 0.3) * 0.07, t0 + 0.12, pan=-0.2)    # the big letter draws itself (abcd.js TRACE)
+        put(M.pop(0.16), t0 + 0.12 + 0.75)                      # ... and lands with a bounce
+        rv = sp["peekab"]["at"]                                 # the peek-a-boo reveal
+        kind = sp["peekab"]["kind"]
+        if kind == "shutter":
+            for i in range(3):
+                put(M.click(0.16), t0 + rv - 0.12 + i * 0.05, pan=-0.3 + 0.3 * i)
+        else:
+            put(M.whoosh(0.13), t0 + rv - 0.22, pan=0.2)
+        put(M.pop(0.2), t0 + rv + 0.02, pan=0.1)
+        put(M.ding(0.07), t0 + rv + 0.1, pan=0.2)
+        if "bolo" in sp:                                        # "Ab tum bolo!": a two-note call, then quiet
+            b0 = t0 + sp["bolo"]["at"] + 0.1
+            put(X["note"](79, 0.3) * 0.1, b0, pan=-0.2)
+            put(X["note"](84, 0.4) * 0.1, b0 + 0.16, pan=0.2)
+        if "cheer" in sp:                                       # every 5th letter: confetti and a small fanfare
+            c0 = t0 + sp["cheer"]["at"]
+            for i, m in enumerate((72, 76, 79, 84)):
+                put(X["note"](m, 0.6) * 0.1, c0 + i * 0.09, pan=-0.3 + 0.2 * i)
+            for i in range(7):
+                put(M.pop(0.08), c0 + 0.05 + i * 0.07, pan=-0.6 + 0.2 * i)
         a = t0 + sp["snd"]["at"]
         if k in "ae":
             put(X["noise"](0.6, 400, 7000, 3, 0.16) * 0.22, a, pan=0.3)
@@ -448,6 +465,8 @@ def sfx(put, tl, kw, M):
     for q in QUIZ:                                              # quiz: tick-tock 3-2-1, then a ding
         rv = line_start(q, 2) - 0.05
         put(M.pop(0.13), sc[q]["t0"] + 0.3)
+        if "peek" in sp_all[q]:
+            put(M.whoosh(0.15), rv - 0.15, pan=0.2)
         for i in range(3):
             put(M.click(0.3 if i % 2 == 0 else 0.22), rv - 3 + i, pan=0.3 * (-1) ** i)
         put(M.ding(0.15), rv)
@@ -456,7 +475,7 @@ def sfx(put, tl, kw, M):
         put(M.pop(0.15), t0 + 0.35 + i * 0.16, pan=-0.45 + 0.3 * i)
     put(M.boom(0.25), kw(tl, "title", "abcd"))
     t0, i0 = sc["az"]["t0"], sc["az"]["line"]
-    for n in range(1, 5):                                       # a soft pop on every letter of the fast run
+    for n in range(1, 7):                                       # a soft pop on every letter of the A to Z run
         for w in tl["lines"][i0 + n]["words"]:
             if len("".join(ch for ch in w["w"] if ch.isalpha())) == 1:
                 put(M.pop(0.09), w["s"] - 0.06, pan=0.2)

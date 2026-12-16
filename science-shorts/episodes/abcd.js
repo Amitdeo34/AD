@@ -104,7 +104,7 @@ const AB = (() => {
     const [x, y, w, h] = box, r = o.r ?? 34, k = ease(u / Math.max(0.5, d));
     const a = (cam && cam[0]) || [0.5, 0.5, 1.0], b = (cam && cam[1]) || [a[0], a[1], a[2] * 1.12];
     ctx.save();
-    ctx.translate(x + w / 2 + (o.dx || 0), y + h / 2 + (o.dy || 0)); ctx.rotate(o.rot || 0); ctx.scale(o.sc ?? 1, o.sc ?? 1); ctx.translate(-w / 2, -h / 2);
+    ctx.translate(x + w / 2 + (o.dx || 0), y + h / 2 + (o.dy || 0)); ctx.rotate(o.rot || 0); ctx.scale((o.sc ?? 1) * (o.sx ?? 1), o.sc ?? 1); ctx.translate(-w / 2, -h / 2);
     if (o.alpha !== undefined) ctx.globalAlpha *= o.alpha;
     ctx.fillStyle = 'rgba(10,30,70,0.28)'; ctx.beginPath(); ctx.roundRect(10, 18, w, h, r); ctx.fill();
     ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.roundRect(-12, -12, w + 24, h + 24, r + 10); ctx.fill();
@@ -235,7 +235,127 @@ const AB = (() => {
     ctx.lineTo(38, 30); ctx.quadraticCurveTo(35, 36, 28, 36); ctx.lineTo(-12, 36); ctx.closePath(); ctx.fill();
     ctx.restore();
   }
-  return { INK, cue, lineWords, lum, fgOn, bg, brand, sticker, forText, clipKey, pane, wcut, obj, groundShadow, inset, zzz, bubbles, rain, thumb };
+
+  // ------------------------------------------------------------------ beat, A-Z strip, letter trace, peek-a-boo, confetti
+  const BEAT = 60 / 88;                                   // the music bed (longform.py music): 88 BPM, beats from t = 0
+  const bp = (t) => Math.exp(-(((t % BEAT) + BEAT) % BEAT) * 9);
+  const ABC = 'abcdefghijklmnopqrstuvwxyz';
+  const RB = ['#FF3B3B', '#FF9800', '#FFD23F', '#2ECC40', '#1E88E5', '#9C27B0'];
+  // the A-Z progress strip along the top: letters done in colour, the current one big on a white disc
+  function strip(cur, u, t) {
+    const x0 = 404, x1 = 1858, y = 62, dx = (x1 - x0) / 25, a = clamp(u / 0.3);
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha *= a;
+    ctx.fillStyle = 'rgba(20,33,61,0.42)'; ctx.beginPath(); ctx.roundRect(x0 - 36, y - 30, x1 - x0 + 72, 60, 30); ctx.fill();
+    if (cur > 0) { ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.beginPath(); ctx.roundRect(x0 - 30, y - 24, dx * cur + 30, 48, 24); ctx.fill(); }
+    for (let i = 0; i < 26; i++) {
+      if (i === cur) continue;
+      const k = ABC[i], col = LK.spec(k).col || '#FF3B3B';
+      if (i < cur) text(k.toUpperCase(), x0 + i * dx, y + 2, { font: '900 34px Poppins', fill: col, stroke: INK, lw: 7 });
+      else text(k.toUpperCase(), x0 + i * dx, y + 2, { font: '800 30px Poppins', fill: 'rgba(255,255,255,0.6)' });
+    }
+    const k = ABC[cur], col = LK.spec(k).col || '#FF3B3B', pk = LK.pop(u, 0.05, 0.45) * (1 + 0.1 * bp(t));
+    ctx.save(); ctx.translate(x0 + cur * dx, y + 6); ctx.scale(pk, pk);
+    ctx.fillStyle = 'rgba(10,30,70,0.35)'; ctx.beginPath(); ctx.arc(3, 6, 42, 0, TAU); ctx.fill();
+    circle(0, 0, 42, '#FFFFFF', col, 7);
+    text(k.toUpperCase(), 0, 3, { font: '900 52px Poppins', fill: col, stroke: INK, lw: 8 });
+    ctx.restore();
+    ctx.restore();
+  }
+  // the big letter draws itself: a dotted guide, then every stroke of the outline grows at once (the dash restarts on
+  // each contour), from a to a + d seconds
+  function trace(str, x, y, font, col, u, a, d) {
+    if (u < a) return;
+    const k = clamp((u - a) / d);
+    ctx.save(); ctx.font = font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.globalAlpha *= 1 - clamp((u - a - d) / 0.15);
+    ctx.setLineDash([3, 20]); ctx.lineWidth = 10; ctx.strokeStyle = 'rgba(255,255,255,0.95)'; ctx.strokeText(str, x, y);
+    const L = 3200 * ease(k);
+    ctx.setLineDash([L, 9000]); ctx.lineDashOffset = 0;
+    ctx.lineWidth = 34; ctx.strokeStyle = INK; ctx.strokeText(str, x, y);
+    ctx.lineWidth = 18; ctx.strokeStyle = col; ctx.strokeText(str, x, y);
+    ctx.restore();
+  }
+  // the cover a photo hides behind before "A for ...": drawn in the panel's own coordinates (0..w, 0..h)
+  // kind 'flip': a "?" card (the caller turns it); 'shutter': rainbow slats that slide away; 'zoom': a "?" badge
+  function cover(kind, w, h, col, u, rv, t, flash = true) {
+    const qs = Math.round(Math.min(w, h) * 0.62);
+    if (kind === 'flip' && u < rv) {
+      const g = ctx.createLinearGradient(0, 0, w, h); g.addColorStop(0, col); g.addColorStop(1, '#14213D');
+      ctx.fillStyle = col; ctx.fillRect(0, 0, w, h); ctx.save(); ctx.globalAlpha *= 0.35; ctx.fillStyle = g; ctx.fillRect(0, 0, w, h); ctx.restore();
+      ctx.save(); ctx.globalAlpha *= 0.16;
+      for (let r = 0; r < 6; r++) for (let c = 0; c < 9; c++) text('?', (c + (r % 2) * 0.5) * w / 8, (r + 0.5) * h / 5.5, { font: '900 64px Poppins', fill: '#FFFFFF' });
+      ctx.restore();
+      const b = 1 + 0.08 * bp(t);
+      ctx.save(); ctx.translate(w / 2, h / 2 + 10); ctx.rotate(0.07 * Math.sin(t * 3)); ctx.scale(b, b);
+      sticker('?', 0, 0, `900 ${qs}px Poppins`, '#FFFFFF', { lw: 30 }); ctx.restore();
+    }
+    if (kind === 'shutter') {
+      const n = 6, sw = w / n;
+      for (let i = 0; i < n; i++) {
+        const q = ease((u - rv - 0.035 * i) / 0.32);
+        if (q >= 1) continue;
+        const dy = (i % 2 ? -1 : 1) * q * (h + 30);
+        ctx.fillStyle = RB[i]; ctx.fillRect(i * sw - 0.5, dy, sw + 1, h);
+        ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillRect(i * sw - 0.5, dy, 6, h);
+        ctx.fillStyle = 'rgba(10,20,50,0.25)'; ctx.fillRect((i + 1) * sw - 6, dy, 6, h);
+      }
+      if (u < rv) {
+        const b = 1 + 0.08 * bp(t);
+        ctx.save(); ctx.translate(w / 2, h / 2 + 10); ctx.rotate(0.07 * Math.sin(t * 3)); ctx.scale(b, b);
+        sticker('?', 0, 0, `900 ${qs}px Poppins`, '#FFFFFF', { lw: 30 }); ctx.restore();
+      }
+    }
+    if (kind === 'zoom' && u < rv) {
+      const b = LK.pop(u, 0.35, 0.4) * (1 + 0.1 * bp(t));
+      ctx.save(); ctx.translate(w - 100, 100); ctx.scale(b, b); ctx.rotate(0.1 * Math.sin(t * 3));
+      circle(0, 0, 70, '#FFFFFF', col, 9); text('?', 0, 6, { font: '900 100px Poppins', fill: col }); ctx.restore();
+    }
+    if (flash && u > rv && u < rv + 0.3) { ctx.fillStyle = `rgba(255,255,255,${0.6 * (1 - (u - rv) / 0.3)})`; ctx.fillRect(0, 0, w, h); }
+  }
+  // a short burst of little stars around a point (a reveal "pop")
+  function burst(x, y, u, a, r0, col) {
+    const v = u - a; if (v < 0 || v > 0.7) return;
+    const R = rng(Math.round(x + y)), f = v / 0.7;
+    ctx.save(); ctx.globalAlpha *= 1 - f * f;
+    for (let i = 0; i < 14; i++) {
+      const an = (i / 14) * TAU + R() * 0.3, d = r0 + (90 + 120 * R()) * easeOut(f), s = 10 + 10 * R();
+      const px = x + Math.cos(an) * d * 1.25, py = y + Math.sin(an) * d;
+      ctx.save(); ctx.translate(px, py); ctx.rotate(an + v * 6); ctx.fillStyle = i % 3 === 0 ? '#FFFFFF' : (i % 3 === 1 ? '#FFD23F' : col);
+      ctx.beginPath(); for (let j = 0; j < 10; j++) { const rr = j % 2 ? s * 0.45 : s; ctx.lineTo(Math.cos(j * Math.PI / 5) * rr, Math.sin(j * Math.PI / 5) * rr); } ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+  // confetti from two cannons at the bottom corners, v seconds after the shot
+  function confetti(v) {
+    if (v < 0 || v > 4) return;
+    const R = rng(4242), cols = ['#FF3B3B', '#FF9800', '#FFD23F', '#2ECC40', '#1E88E5', '#9C27B0', '#FF4081', '#FFFFFF'];
+    for (let i = 0; i < 150; i++) {
+      const r = [R(), R(), R(), R(), R(), R()];           // all of a piece's random numbers first, so nothing flickers
+      const side = i % 2 ? -1 : 1, x0 = side > 0 ? -20 : W + 20, y0 = H + 20, dl = r[0] * 0.25, vv = Math.max(0, v - dl);
+      const ang = -Math.PI / 2 + side * (0.25 + 0.45 * r[1]), sp = 1500 + 900 * r[2];
+      const drag = 1.6, e = (1 - Math.exp(-drag * vv)) / drag;
+      const x = x0 + Math.cos(ang) * sp * e + 40 * Math.sin(vv * 5 + i), y = y0 + Math.sin(ang) * sp * e + 260 * vv * vv;
+      if (vv <= 0 || y > H + 40) continue;
+      const s = 12 + 12 * r[3], rot = vv * (4 + 6 * r[4]) + i;
+      ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(1, Math.cos(vv * (6 + 6 * r[5]) + i));
+      ctx.fillStyle = cols[i % cols.length]; ctx.fillRect(-s / 2, -s * 0.3, s, s * 0.6);
+      ctx.restore();
+    }
+  }
+  // every 5th letter: SHABAASH!, confetti and "E TAK PAHUNCH GAYE!", v seconds after it starts
+  function cheer(str, v, t, col) {
+    if (v < 0) return;
+    ctx.fillStyle = `rgba(10,20,50,${0.3 * clamp(v / 0.25)})`; ctx.fillRect(0, 0, W, H);
+    confetti(v);
+    const k = easeOutBack(v / 0.45) * (1 + 0.05 * bp(t));
+    ctx.save(); ctx.translate(W / 2, 420); ctx.scale(k, k); ctx.rotate(-0.04 + 0.02 * Math.sin(v * 4));
+    sticker('SHABAASH!', 0, 0, '900 210px Poppins', '#FFD23F', { lw: 42 }); ctx.restore();
+    chip(str, W / 2, 650, v, 0.3, { bg: '#FFFFFF', fg: INK, size: 66, rot: 0.02, line: col });
+  }
+  return { INK, cue, lineWords, lum, fgOn, bg, brand, sticker, forText, clipKey, pane, wcut, obj, groundShadow, inset, zzz, bubbles, rain, thumb,
+    BEAT, bp, ABC, RB, strip, trace, cover, burst, confetti, cheer };
 })();
 
 // the templates' starry background becomes the sky in this episode (in case a template is ever used)
@@ -250,103 +370,184 @@ AB.letter = (name, u, sc, t) => {
   const p = LK.spec(name), d = LK.dur(sc), col = p.col || '#FF3B3B', L = name.toUpperCase();
   const c = (w, n = 0) => AB.cue(name, w, n);
   AB.bg(t, { tint: col, seed: name.charCodeAt(0) });
-  // ---- the visual on the right
+  const bp = AB.bp(t);
+  // ---- peek-a-boo: the picture hides (a "?" card that flips, rainbow shutters, or a tight close-up) until "A for ..."
   const VX = 1360, VY = 450, fr = c('for'), l2 = c('line2');
+  const PK = p.peekab || {}, kind = PK.kind || '', rv = LK.num(PK.at, fr - 0.08);
   const sa = p.snd ? LK.num(p.snd.at, l2 + 0.6) : 1e9, ga = u - sa;
+  let flipSx = 1;
+  if (kind === 'flip') flipSx = u < rv ? 1 - ease((u - rv + 0.16) / 0.16) : easeOutBack((u - rv) / 0.32);
+  if (p.act === 'drive' && u > rv) flipSx = 1;             // the van drives in instead of turning
+  flipSx = Math.max(0.002, flipSx);
   const ent = easeOutBack((u - 0.12) / 0.55), act = p.act || '';
+  // ---- the visual on the right
   if (p.kind === 'obj' || p.kind === 'black') {
-    const size = p.size || 560;
-    let x = VX, y = VY, rot = 0, sx = 1, sy = 1;
-    const drop = clamp((u - 0.1) / 0.6), fall = 1 - easeOutBack(drop);
-    y -= fall * 620; rot += fall * 0.4;
+    const size = p.size || 560, OB = [VX - 320, VY - 300, 640, 600], hidden = kind === 'flip' && u < rv;
+    let x = VX, y = VY, rot = 0, sx = kind === 'flip' ? flipSx : 1, sy = 1;
     if (act === 'bounce' && ga > 0) {                     // a ball bouncing on the ground, smaller each time
       const T = 0.62, n = Math.floor(ga / T), f = (ga % T) / T, amp = 300 * Math.pow(0.55, n);
-      y -= amp * 4 * f * (1 - f); if (f < 0.08 || f > 0.92) { sy = 0.9; sx = 1.08; }
+      y -= amp * 4 * f * (1 - f); if (f < 0.08 || f > 0.92) { sy = 0.9; sx *= 1.08; }
       rot += ga * 2.2 * Math.exp(-ga * 0.6);
     }
     if (act === 'bob' && ga > 0) { const k = Math.exp(-ga * 0.5); y += 36 * Math.sin(ga * 4.2) * k + 18 * (1 - k); rot += 0.08 * Math.sin(ga * 3.1) * k; }
-    if (act === 'tilt' && ga > -0.3) rot -= 0.5 * ease((ga + 0.3) / 0.5) * (1 - ease((ga - 1.8) / 0.5));
-    if (act === 'tick' && ga > 0) rot += 0.05 * Math.sign(Math.sin(ga * Math.PI * 2)) * Math.exp(-ga * 0.3);
-    if (act === 'wobble' && ga > 0) { rot += 0.12 * Math.sin(ga * 9) * Math.exp(-ga * 1.5); sy = 1 - 0.05 * Math.sin(ga * 9) * Math.exp(-ga * 1.5); }
-    if (act === 'spin' && ga > 0) rot += TAU * ease(ga / 1.1);
-    if (act === 'rays' && ga > -0.2) LK.rays(x, y, 560, u, sa - 0.2, '#FFF3A0', 0.35);
     if (act === 'pulse' && ga > 0) { const k = 1 + 0.08 * Math.sin(ga * 7) * Math.exp(-ga * 0.8); sx *= k; sy *= k; }
+    if (u > rv) { const k = 1 + 0.12 * Math.exp(-(u - rv) * 5); sx *= k; sy *= k; }      // the reveal pop
     const base = VY + size * 0.48;
-    if (p.kind === 'obj') AB.groundShadow(VX, base + 12, size * 0.42 * (1 - 0.4 * clamp((VY - y) / 400)), 0.25 * clamp(drop * 2));
-    if (p.kind === 'black') LK.glow(x, y, size * 0.8, p.glow || '#FFE082', 0.45 * clamp(drop * 2));
-    if (p.kind === 'obj') AB.obj(p.photo, x, y - size * 0.0, size, { rot, sx, sy, alpha: clamp(drop * 4), th: p.th });
-    else AB.obj(p.photo, x, y, size, { black: true, rot, alpha: clamp(drop * 4) });
+    if (!hidden) {
+      if (p.kind === 'obj') AB.groundShadow(VX, base + 12, size * 0.42 * (1 - 0.4 * clamp((VY - y) / 400)), 0.25);
+      if (p.kind === 'black') LK.glow(x, y, size * 0.8, p.glow || '#FFE082', 0.45);
+      if (p.kind === 'obj') AB.obj(p.photo, x, y, size, { rot, sx, sy, th: p.th });
+      else { ctx.save(); ctx.translate(x, y); ctx.scale(sx, sy); ctx.translate(-x, -y); AB.obj(p.photo, x, y, size, { black: true, rot }); ctx.restore(); }
+    }
+    if (u < rv + 0.6) {                                    // the card in front of the object
+      const ck = kind === 'shutter' ? 0.9 + 0.1 * LK.pop(u, 0.0, 0.4) : LK.pop(u, 0.08, 0.45);
+      ctx.save(); ctx.translate(VX, VY); ctx.scale(ck * (kind === 'flip' ? flipSx : 1), ck); ctx.rotate((1 - clamp(ent)) * -0.05); ctx.translate(-OB[2] / 2, -OB[3] / 2);
+      if (kind === 'flip' && u < rv) {
+        ctx.fillStyle = 'rgba(10,30,70,0.28)'; ctx.beginPath(); ctx.roundRect(10, 18, OB[2], OB[3], 34); ctx.fill();
+        ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.roundRect(-12, -12, OB[2] + 24, OB[3] + 24, 44); ctx.fill();
+      }
+      ctx.beginPath(); ctx.roundRect(0, 0, OB[2], OB[3], 34); ctx.clip();
+      AB.cover(kind, OB[2], OB[3], col, u, rv, t, false);
+      ctx.restore();
+    }
   } else {
     const box = p.box || [905, 125, 910, 640];
     let dx = 0, dy = 0, rot = (1 - clamp(ent)) * -0.05, zoom = 0, sc2 = 0.55 + 0.45 * ent;
     if (act === 'push' && ga > -0.2) zoom += 0.22 * ease((ga + 0.2) / 1.4);
     if (act === 'shake' && ga > 0) { const k = Math.exp(-ga * 2.6); dx += 14 * Math.sin(ga * 61) * k; dy += 10 * Math.sin(ga * 47) * k; zoom += 0.18 * ease(ga / 0.35); }
     if (act === 'hop' && ga > 0) { const T = 0.42, n = Math.floor(ga / T), f = (ga % T) / T; if (n < 4) dy -= 46 * 4 * f * (1 - f); }
-    if (act === 'drive') { dx += (1 - easeOut((u - 0.05) / 0.9)) * 1300; sc2 = 1; rot = 0; if (ga > 0 && ga < 0.6) dy -= 8 * Math.sin(ga * 30) * (1 - ga / 0.6); }
+    if (act === 'drive') { const q = (u - rv) / 0.9; dx += (1 - easeOut(q)) * 1300 * (u > rv ? 1 : 0); sc2 = 1; rot = 0; if (ga > 0 && ga < 0.6) dy -= 8 * Math.sin(ga * 30) * (1 - ga / 0.6); }
     if (act === 'sway' && ga > -0.5) rot += 0.025 * Math.sin((ga + 0.5) * 2.2);
+    if (u > rv) sc2 *= 1 + 0.06 * Math.exp(-(u - rv) * 6);  // the reveal pop
+    // the camera: for a 'zoom' reveal, a close-up that pulls out to the normal move
+    let cam = p.cam;
+    if (kind === 'zoom' && PK.peek) {
+      const a = (p.cam && p.cam[0]) || [0.5, 0.5, 1.0], b = (p.cam && p.cam[1]) || [a[0], a[1], a[2] * 1.12], k = ease(u / Math.max(0.5, d));
+      const now = [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)], pk = PK.peek;
+      const q = u < rv ? 0 : easeOutBack((u - rv) / 0.5), pz = pk[2] * (1 + 0.04 * u);
+      const z = Math.max(1, lerp(pz, now[2], q));
+      cam = [[lerp(pk[0], now[0], clamp(q)), lerp(pk[1], now[1], clamp(q)), z], [lerp(pk[0], now[0], clamp(q)), lerp(pk[1], now[1], clamp(q)), z]];
+    }
     const over = (w, h) => {
       if (p.fx === 'bubbles') AB.bubbles(w, h, u, sa - 0.2);
       if (p.fx === 'rain') AB.rain(w, h, u, sa - 0.3);
+      AB.cover(kind, w, h, col, u, rv, t);
     };
-    AB.pane(p.photo, box, u, d, p.cam, { dx, dy, rot, zoom, sc: sc2, clip: p.clip, over, swap: p.swap && { key: p.swap.photo, at: LK.num(p.swap.at, 1e9), cam: p.swap.cam } });
+    const clip = p.clip && { ...p.clip, at: Math.max(0, rv - 0.1) };
+    AB.pane(p.photo, box, u, d, cam, { dx, dy, rot, zoom, sc: sc2, sx: kind === 'flip' ? flipSx : 1, clip, over, swap: p.swap && { key: p.swap.photo, at: LK.num(p.swap.at, 1e9), cam: p.swap.cam } });
     if (p.fx === 'zzz') AB.zzz(box[0] + box[2] - 190, box[1] + 170, u, sa - 0.1);
   }
+  AB.burst(VX, VY, u, rv, 330, col);
   if (p.inset) {
     const ia = LK.num(p.inset.at, sa), q = LK.pop(u, ia, 0.45);
     AB.inset(p.inset.photo, p.inset.x ?? 1700, p.inset.y ?? 660, p.inset.r ?? 150, q, col, p.inset);
   }
-  // ---- the letter "Aa" on the left: drops in, grows a little each time it is said
-  const LX = 470, LY = 400;
-  const drop = clamp((u - 0.02) / 0.55), fall = 1 - easeOutBack(drop);
-  let pulse = 0;
-  AB.lineWords(name, 1).slice(0, 3).forEach((w) => { if (u > w.s - 0.05) pulse += Math.exp(-(u - w.s + 0.05) * 7); });
-  const land = u > 0.4 && u < 0.6 ? 1 - 0.1 * Math.sin(Math.PI * (u - 0.4) / 0.2) : 1;
-  ctx.save(); ctx.translate(LX, LY - fall * 700); ctx.rotate(fall * -0.3 + 0.03 * Math.sin(t * 1.3));
-  ctx.scale((1 + 0.13 * Math.min(1.2, pulse)) * (2 - land), (1 + 0.13 * Math.min(1.2, pulse)) * land);
-  const big = L === 'W' || L === 'M' ? 330 : 380;
-  AB.sticker(L + name, 0, 0, `900 ${big}px Poppins`, col, { lw: 36 });
-  ctx.restore();
-  // ---- "A for Apple"
+  // ---- the letter "Aa" on the left: draws itself, lands with a bounce, then grows each time it is said
+  const LX = 470, LY = 400, TA = 0.05, TD = 0.8;
+  const big = L === 'W' || L === 'M' ? 330 : 380, font = `900 ${big}px Poppins`;
+  AB.trace(L + name, LX, LY, font, col, u, TA, TD);
+  const bo = LK.num(p.bolo && p.bolo.at, 1e9), b1 = LK.num(p.bolo && p.bolo.until, 1e9);
+  if (u > bo && u < b1 + 0.6) {                          // "Ab tum bolo!": ripples go out from the letter while the kids say it
+    for (let i = 0; i < 3; i++) {
+      const f = ((u - bo) * 0.9 + i / 3) % 1, a = (1 - f) * clamp((u - bo) / 0.3) * (1 - clamp((u - b1 - 0.2) / 0.3));
+      ctx.save(); ctx.globalAlpha *= a * 0.8; ctx.strokeStyle = i % 2 ? '#FFFFFF' : col; ctx.lineWidth = 14 * (1 - f) + 4;
+      ctx.beginPath(); ctx.ellipse(LX, LY, 250 + 170 * f, 210 + 150 * f, 0, 0, TAU); ctx.stroke(); ctx.restore();
+    }
+  }
+  if (u > TA + TD - 0.08) {
+    let pulse = 0;
+    const said = AB.lineWords(name, 1).slice(0, 3).concat(p.bolo ? AB.lineWords(name, 3).slice(0, 1) : []);
+    said.forEach((w) => { if (u > w.s - 0.05 && w.s > TA + TD - 0.2) pulse += Math.exp(-(u - w.s + 0.05) * 7); });
+    const land = easeOutBack((u - TA - TD + 0.08) / 0.4), al = clamp((u - TA - TD + 0.08) / 0.1);
+    const s = (0.8 + 0.2 * land) * (1 + 0.13 * Math.min(1.2, pulse)) * (1 + 0.035 * bp);
+    ctx.save(); ctx.globalAlpha *= al; ctx.translate(LX, LY); ctx.rotate(0.03 * Math.sin(t * 1.3)); ctx.scale(s, s);
+    AB.sticker(L + name, 0, 0, font, col, { lw: 36 });
+    ctx.restore();
+  }
+  // ---- "YE KYA HAI?" while it hides, then "A for Apple" (it pulses again when the kids are asked to say it)
+  chip('YE KYA HAI?', LX, 790, u, 0.3, { bg: '#FFFFFF', fg: AB.INK, size: 64, rot: -0.03, line: col, until: rv - 0.3 });
   if (u > fr - 0.1) {
-    const k = easeOutBack((u - fr + 0.1) / 0.4);
+    let k = easeOutBack((u - fr + 0.1) / 0.4);
+    if (p.bolo) {
+      const r3 = c('line3');
+      if (u > bo && u < r3) k *= 1 + 0.06 * Math.abs(Math.sin((u - bo) * 4));
+      if (u > r3 - 0.05) k *= 1 + 0.15 * Math.exp(-(u - r3 + 0.05) * 5);
+    }
     ctx.save(); ctx.translate(LX, 790); ctx.scale(k, k);
     AB.forText(L, p.word || '', 0, 0, col, 112, 800);
     ctx.restore();
   }
+  // ---- "AB TUM BOLO!": a big pulsing sticker, and three dots that light up while the kids say it
+  if (p.bolo && u > bo && u < b1 + 0.5) {
+    const lw2 = AB.lineWords(name, 2), g0 = lw2.length ? lw2[lw2.length - 1].e : bo + 0.8;
+    const out = 1 - ease((u - b1 - 0.1) / 0.3), k = LK.pop(u, bo, 0.4) * out * (1 + 0.06 * bp);
+    ctx.save(); ctx.translate(1300, 852); ctx.scale(k, k); ctx.rotate(-0.03 + 0.025 * Math.sin(u * 5));
+    AB.sticker('AB TUM BOLO!', 0, 0, '900 86px Poppins', '#FFD23F', { lw: 22 });
+    ctx.restore();
+    for (let i = 0; i < 3; i++) {
+      const on = u > g0 + (i + 0.3) * (b1 - g0) / 3.3, q = LK.pop(u, bo + 0.2 + i * 0.08, 0.3) * out;
+      if (q <= 0.01) continue;
+      ctx.save(); ctx.translate(1700 + i * 56, 852); ctx.scale(q * (on ? 1.15 : 1), q * (on ? 1.15 : 1));
+      circle(0, 0, 19, on ? '#2EE67A' : '#FFFFFF', AB.INK, 5); ctx.restore();
+    }
+  }
   // ---- the funny moment: a small sound word, and the fact in a few words under the picture
   if (p.snd) chip(p.snd.text, p.snd.x ?? 1700, p.snd.y ?? 170, u, sa, { bg: col, fg: AB.fgOn(col), size: p.snd.size || 50, rot: p.snd.rot ?? 0.07, line: '#FFFFFF' });
   if (p.fact) chip(p.fact.text, p.fact.x ?? 1360, p.fact.y ?? 842, u, LK.num(p.fact.at, l2), { bg: '#FFFFFF', fg: AB.INK, size: 36, line: col });
+  if (p.cheer) AB.cheer(p.cheer.text, u - LK.num(p.cheer.at, 1e9), t, col);
+  AB.strip(p.idx ?? AB.ABC.indexOf(name), u, t);
   AB.brand(t);
 };
 
 // ======================================================================= hook: a fast tease of funny moments
 S.hook = (u, sc, t) => {
-  const d = LK.dur(sc), c = (w, n = 0) => AB.cue('hook', w, n), l2 = c('line2') - 0.2;
-  const M = [['cat', 'ZZZ...', [0.5, 0.5, 1.0]], ['elephant', 'SPLASH!', [0.5, 0.45, 1.0]], ['lion', 'ROAR!', [0.5, 0.4, 1.0]],
-             ['zebra', 'WOW!', [0.5, 0.5, 1.0]], ['parrot', 'HELLO!', [0.5, 0.4, 1.0]], ['ball', 'BOING!', [0.68, 0.6, 1.9]]];
-  if (u < l2 + 0.35) {
-    const step = Math.max(0.45, (l2 - 0.1) / M.length), i = Math.min(M.length - 1, Math.floor(u / step)), v = u - i * step;
-    const [key, snd, cm] = M[i];
-    ctx.save(); ctx.globalAlpha *= 1 - clamp((u - l2) / 0.35);
+  const d = LK.dur(sc), c = (w, n = 0) => AB.cue('hook', w, n), qz = c('quiz') - 0.3, l2 = c('line2') - 0.1, bp = AB.bp(t);
+  // part 1 (up to "quiz"): fast cuts of the funniest photos, each with its sound word
+  const M = [['elephant', 'SPLASH!'], ['lion', 'ROAR!'], ['goat', 'CHOMP!'], ['ball', 'BOING!'], ['parrot2', 'HELLO!'], ['zebra', 'WOW!'], ['cat', 'ZZZ...']];
+  const CM = { elephant: [0.55, 0.5, 1.0], lion: [0.52, 0.55, 1.6], goat: [0.5, 0.5, 1.0], ball: [0.68, 0.6, 1.9], parrot2: [0.6, 0.4, 1.0], zebra: [0.5, 0.5, 1.0], cat: [0.55, 0.5, 1.0] };
+  if (u < qz + 0.35) {
+    const step = Math.max(0.42, qz / M.length), i = Math.min(M.length - 1, Math.floor(u / step)), v = u - i * step;
+    const [key, snd] = M[i], cm = CM[key];
+    ctx.save(); ctx.globalAlpha *= 1 - clamp((u - qz) / 0.35);
     if (IMG[key]) LK.camera(key, v, step, [cm, [cm[0], cm[1], cm[2] * 1.15]], undefined, { filter: 'saturate(1.15) contrast(1.05)' });
     if (v < 0.09) { ctx.fillStyle = `rgba(255,255,255,${0.7 * (1 - v / 0.09)})`; ctx.fillRect(0, 0, W, H); }
-    const g = ctx.createLinearGradient(0, 0, 0, 400); g.addColorStop(0, 'rgba(10,20,50,0.65)'); g.addColorStop(1, 'rgba(10,20,50,0)');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, 400);
-    chip(snd, 1500 + (i % 2) * 80, 640 - (i % 3) * 60, v, 0.05, { bg: ['#FFD23F', '#4FC3F7', '#FF7043', '#B2FF59', '#FF80AB', '#FFD23F'][i], fg: AB.INK, size: 54, rot: i % 2 ? -0.07 : 0.07, line: '#FFFFFF' });
-    AB.sticker('A SE Z TAK!', W / 2, 170, '900 140px Poppins', '#FFD23F', { lw: 30 });
-    if (u > c('har') - 0.1) { const k = LK.pop(u, c('har') - 0.1, 0.4); ctx.save(); ctx.translate(W / 2, 320); ctx.scale(k, k); AB.sticker('HAR LETTER, EK SURPRISE!', 0, 0, '900 72px Poppins', '#FFFFFF', { lw: 20 }); ctx.restore(); }
-    chip('TAIYAAR HO?', W / 2, 460, u, c('taiyaar') - 0.1, { bg: '#FF3B3B', fg: '#FFFFFF', size: 64, rot: -0.03, line: '#FFFFFF' });
+    const g = ctx.createLinearGradient(0, 0, 0, 420); g.addColorStop(0, 'rgba(10,20,50,0.6)'); g.addColorStop(1, 'rgba(10,20,50,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, 420);
+    chip(snd, 1500 + (i % 2) * 80, 640 - (i % 3) * 60, v, 0.05, { bg: ['#4FC3F7', '#FFD23F', '#B2FF59', '#FF7043', '#FF80AB', '#FFD23F', '#4FC3F7'][i], fg: AB.INK, size: 58, rot: i % 2 ? -0.07 : 0.07, line: '#FFFFFF' });
+    const tk = LK.pop(u, 0.05, 0.4) * (1 + 0.04 * bp);
+    ctx.save(); ctx.translate(W / 2, 175); ctx.scale(tk, tk); AB.sticker('A SE Z TAK!', 0, 0, '900 150px Poppins', '#FFD23F', { lw: 32 }); ctx.restore();
+    const mk = LK.pop(u, c('masti') - 0.1, 0.4);
+    if (mk > 0.01) { ctx.save(); ctx.translate(W / 2, 330); ctx.scale(mk, mk); ctx.rotate(-0.03); AB.sticker('MASTI HI MASTI!', 0, 0, '900 84px Poppins', '#FFFFFF', { lw: 22 }); ctx.restore(); }
     ctx.restore();
   }
-  if (u > l2) {
-    ctx.save(); ctx.globalAlpha *= clamp((u - l2) / 0.35);
-    AB.bg(t);
-    const a1 = c('soond') - 0.15, a2 = c('kaagaz') - 0.15;
-    const k1 = easeOutBack((u - l2) / 0.5), k2 = easeOutBack((u - l2 - 0.15) / 0.5);
-    AB.pane('elephant', [110, 150, 800, 600], u - l2, d - l2, [[0.5, 0.45, 1.0], [0.5, 0.42, 1.2]], { sc: 0.6 + 0.4 * k1, zoom: u > a1 ? 0.12 * ease((u - a1) / 1) : 0, clip: LK.spec('e').clip });
-    AB.pane('goat', [1010, 150, 800, 600], u - l2, d - l2, [[0.5, 0.45, 1.0], [0.5, 0.45, 1.2]], { sc: 0.6 + 0.4 * k2, zoom: u > a2 ? 0.12 * ease((u - a2) / 1) : 0, clip: LK.spec('g').clip });
-    chip('SOOND SE SNAAN!', 510, 820, u, a1, { bg: '#4FC3F7', fg: AB.INK, size: 44, rot: -0.04, line: '#FFFFFF' });
-    chip('KAAGAZ BHI?!', 1410, 820, u, a2, { bg: '#FFD23F', fg: AB.INK, size: 44, rot: 0.04, line: '#FFFFFF' });
+  // part 2: the quiz tease, five "?" cards; then "how many will you get?" and five stars
+  if (u > qz) {
+    ctx.save(); ctx.globalAlpha *= clamp((u - qz) / 0.3);
+    AB.bg(t, { tint: '#FFD23F', tx: W / 2, ty: 300 });
+    const k = easeOutBack((u - qz) / 0.45) * (1 + 0.05 * bp);
+    ctx.save(); ctx.translate(W / 2, 230); ctx.scale(k, k); ctx.rotate(-0.04 + 0.03 * Math.sin(u * 6));
+    AB.sticker('END MEIN QUIZ!', 0, 0, '900 150px Poppins', '#FF3B3B', { lw: 34 }); ctx.restore();
+    AB.RB.slice(0, 5).forEach((col, i) => {
+      const q = LK.pop(u, qz + 0.25 + i * 0.1, 0.4), x = W / 2 + (i - 2) * 260;
+      if (q <= 0.01) return;
+      const sh = 0.06 * Math.sin(t * 9 + i * 1.3) * Math.exp(-Math.max(0, u - qz - 0.8) * 0.3);
+      ctx.save(); ctx.translate(x, 560 + 10 * Math.sin(t * 3 + i)); ctx.scale(q, q); ctx.rotate((i - 2) * 0.04 + sh);
+      ctx.fillStyle = 'rgba(10,30,70,0.3)'; ctx.beginPath(); ctx.roundRect(-95 + 8, -115 + 12, 190, 230, 26); ctx.fill();
+      ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.roundRect(-95, -115, 190, 230, 26); ctx.fill();
+      ctx.strokeStyle = col; ctx.lineWidth = 9; ctx.stroke();
+      text('?', 0, 8, { font: '900 160px Poppins', fill: col });
+      ctx.restore();
+    });
+    chip('TUM KITNE JAWAB DOGE?', W / 2, 790, u, l2, { bg: '#FFFFFF', fg: AB.INK, size: 56, rot: 0.02, line: '#FF3B3B' });
+    for (let i = 0; i < 5; i++) {                          // five stars light up one by one
+      const a = l2 + 0.5 + i * 0.28, q = LK.pop(u, l2 + 0.2 + i * 0.06, 0.35), on = u > a;
+      if (q <= 0.01) continue;
+      const x = W / 2 + (i - 2) * 92, s = q * (on ? 1 + 0.3 * Math.exp(-(u - a) * 6) : 0.85);
+      ctx.save(); ctx.translate(x, 888); ctx.scale(s, s); ctx.beginPath();
+      for (let j = 0; j < 10; j++) { const r = j % 2 ? 15 : 36, an = -Math.PI / 2 + j * Math.PI / 5; ctx.lineTo(Math.cos(an) * r, Math.sin(an) * r); }
+      ctx.closePath(); ctx.fillStyle = on ? '#FFD23F' : 'rgba(255,255,255,0.7)'; ctx.fill(); ctx.strokeStyle = AB.INK; ctx.lineWidth = 5; ctx.stroke();
+      ctx.restore();
+    }
     ctx.restore();
   }
   AB.brand(t);
@@ -387,10 +588,10 @@ S.guess = (u, sc, t) => {
   AB.sticker('GUESS KARO!', 0, 0, '900 190px Poppins', '#FFD23F', { lw: 40 });
   ctx.restore();
   chip('PHOTO DEKHO, LETTER BATAO!', W / 2, 520, u, c('photo') - 0.1, { bg: '#FFFFFF', fg: AB.INK, size: 48, line: '#FF3B3B' });
-  ['#FF3B3B', '#2ECC40', '#1E88E5', '#9C27B0'].forEach((col, i) => {
-    const q = LK.pop(u, 0.5 + i * 0.15, 0.45), x = W / 2 + (i - 1.5) * 270;
+  ['#FF3B3B', '#FF9800', '#2ECC40', '#1E88E5', '#9C27B0'].forEach((col, i) => {
+    const q = LK.pop(u, 0.5 + i * 0.15, 0.45) * (1 + 0.05 * AB.bp(t)), x = W / 2 + (i - 2) * 250;
     if (q <= 0.01) return;
-    ctx.save(); ctx.translate(x, 720 + 8 * Math.sin(t * 3 + i)); ctx.scale(q, q); ctx.rotate((i - 1.5) * 0.04);
+    ctx.save(); ctx.translate(x, 720 + 8 * Math.sin(t * 3 + i)); ctx.scale(q, q); ctx.rotate((i - 2) * 0.04);
     ctx.fillStyle = 'rgba(10,30,70,0.3)'; ctx.beginPath(); ctx.roundRect(-95 + 8, -110 + 12, 190, 220, 26); ctx.fill();
     ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.roundRect(-95, -110, 190, 220, 26); ctx.fill();
     ctx.strokeStyle = col; ctx.lineWidth = 8; ctx.stroke();
@@ -407,7 +608,17 @@ AB.quiz = (name, u, sc, t) => {
   AB.bg(t, { tint: col, tx: W / 2, ty: 450 });
   const k = easeOutBack((u - 0.05) / 0.5);
   const box = [500, 140, 920, 600];
-  AB.pane(p.photo, box, u, d, p.cam, { sc: 0.6 + 0.4 * k, ring: shown ? '#2EE67A' : null, clip: p.clip });
+  let cam = p.cam;
+  if (p.peek) {                                            // the tricky one: a close-up until the answer, then it pulls out
+    const a = (p.cam && p.cam[0]) || [0.5, 0.5, 1.0], b = (p.cam && p.cam[1]) || a, kk = ease(u / Math.max(0.5, d));
+    const now = [lerp(a[0], b[0], kk), lerp(a[1], b[1], kk), lerp(a[2], b[2], kk)], q = u < rv ? 0 : easeOutBack((u - rv) / 0.6);
+    const z = Math.max(1, lerp(p.peek[2] * (1 + 0.03 * u), now[2], q)), cx = lerp(p.peek[0], now[0], clamp(q)), cy = lerp(p.peek[1], now[1], clamp(q));
+    cam = [[cx, cy, z], [cx, cy, z]];
+  }
+  const over = (w, h) => { if (u > rv && u < rv + 0.3) { ctx.fillStyle = `rgba(255,255,255,${0.55 * (1 - (u - rv) / 0.3)})`; ctx.fillRect(0, 0, w, h); } };
+  AB.pane(p.photo, box, u, d, cam, { sc: (0.6 + 0.4 * k) * (u > rv ? 1 + 0.05 * Math.exp(-(u - rv) * 6) : 1), ring: shown ? '#2EE67A' : null, clip: p.clip, over });
+  chip(`SAWAAL ${p.n || 1}/5`, W / 2, 62, u, 0.1, { bg: '#14213D', fg: '#FFD23F', size: 40, line: '#FFFFFF' });
+  AB.burst(W / 2, 440, u, rv, 320, col);
   // the question mark, then the answer letter (left)
   const qk = LK.pop(u, 0.3, 0.4) * (1 - clamp((u - rv) / 0.2));
   if (qk > 0.01) { ctx.save(); ctx.translate(260, 440); ctx.scale(qk, qk); circle(0, 0, 150, '#FFFFFF', AB.INK, 10); text('?', 0, 10, { font: '900 220px Poppins', fill: col }); ctx.restore(); }
@@ -546,6 +757,6 @@ S.end = (u, sc, t) => {
   }
 };
 
-// every letter scene, and the four quiz photos
+// every letter scene, and the five quiz photos
 for (const k of 'abcdefghijklmnopqrstuvwxyz') S[k] = (u, sc, t) => AB.letter(k, u, sc, t);
-for (const q of ['q1', 'q2', 'q3', 'q4']) S[q] = (u, sc, t) => AB.quiz(q, u, sc, t);
+for (const q of ['q1', 'q2', 'q3', 'q4', 'q5']) S[q] = (u, sc, t) => AB.quiz(q, u, sc, t);

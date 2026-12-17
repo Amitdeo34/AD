@@ -205,7 +205,7 @@ AZURE_VOICE = "hi-IN-MadhurNeural"
 F5_VOICE = "m1"                       # the series narrator
 _IDX = {s: i for i, (s, _, _) in reversed(list(enumerate(LINES)))}      # first line of each scene
 # per-line seeds and speeds, chosen by faster-whisper checks of every line (others: seed 7, speed 1.05).
-F5_SEEDS = {0: 11, 16: 23, 37: 11, 67: 11, 22: 11, 75: 11}   # hook, F, N, Y, the H repeat, the Lion answer
+F5_SEEDS = {0: 11, 16: 23, 29: 23, 37: 11, 67: 11, 22: 11, 75: 11, 81: 11}   # hook, F, K, N, Y, the H repeat, Lion and Cat answers
 # F5 sets a line's length from its text length, so the short "A, A! A for Apple!" lines came out rushed (about 1.3 s,
 # a letter dropped): each gets a slower speed for about 2.5 s, so small kids hear the letter twice and can join in.
 # Much slower makes F5 leak the end of its reference clip ("...ka tha") before the line.
@@ -224,7 +224,8 @@ F5_SPEEDS = {**{_IDX[k]: _LSPEED[k] for k, *_ in LETTERS},
 PAUSE = {**{_IDX[q]: 3.3 for q in ("q1", "q2", "q3", "q4", "q5")},   # quiz: thinking time (a 3-2-1 countdown)
          **{_BOLO_IDX[k]: 1.5 for k in BOLO}}                        # "Ab tum bolo!": time for the kids to say it
 GAP, SCENE_GAP = 0.28, 0.4
-HOLD = {**{k: 0.7 for k, *_ in LETTERS}, **{k: 1.0 for k in CHEER}, "az": 0.6}   # the funny moment lands; confetti
+HOLD = {**{k: 0.7 for k, *_ in LETTERS}, **{k: 1.0 for k in CHEER}, "az": 0.6,   # the funny moment lands; confetti
+        "title": 0.8}   # so the Intro chapter lasts at least 10 s (a YouTube rule)
 TAIL = 3.4
 
 GROUPS = {"a": "A se E", "f": "F se J", "k": "K se O", "p": "P se T", "u": "U se Z"}

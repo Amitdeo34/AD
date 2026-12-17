@@ -229,6 +229,9 @@ ASSETS = {
     "coollava": ("File:Creeping Hot (49818375707).jpg", "CC BY 2.0", "G. Lamar"),
     "compass": ("File:Needle in compass.jpg", "CC BY 4.0", "Gabriel Fredrick Sindahnai"),
     "plates": ("File:Plates tect2 en.svg", "Public domain", "Map: USGS; description: Scott Nash"),
+    # a short piece of a video, as frames vlava_000.jpg ... (15 per second, 1280 px wide, from 0:11 to 0:17; S.volcano plays them)
+    "vlava": ("File:April 22, 2025 — Kīlauea Episode 18 Lava Fountaining Video.webm", "Public domain",
+              "USGS video by H. Winslow and M. Patrick"),
 }
 
 AZURE_VOICE = "hi-IN-MadhurNeural"

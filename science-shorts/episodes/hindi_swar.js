@@ -475,7 +475,7 @@ HS.letter = (k, u, sc, t) => {
   const rv = LK.num(p.at, 3), fa = LK.num(p.sub_at, rv + 1.5), st = p.st || [[0.2, 1.6]], dEnd = st[st.length - 1][1];
   HS.bg(t, col, { seed: 11 + i0 * 3, tx: 470, ty: 500 });
   // ---- the letter card (left): guide lines, a faint dotted letter, then the letter written stroke by stroke
-  const CX = 470, CY = 500, S = 560, BY = 696, ck = easeOutBack(u / 0.45);
+  const CX = 470, CY = 500, S = 560, BY = 718, ck = easeOutBack(u / 0.45);
   ctx.save(); ctx.translate(CX, CY); ctx.scale(ck, ck); ctx.translate(-CX, -CY);
   ctx.fillStyle = 'rgba(20,30,70,0.22)'; ctx.beginPath(); ctx.roundRect(CX - 350 + 10, CY - 360 + 16, 700, 720, 40); ctx.fill();
   ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.roundRect(CX - 350, CY - 360, 700, 720, 40); ctx.fill();
@@ -545,10 +545,10 @@ HS.letter = (k, u, sc, t) => {
     else HS.word(p.letter, p.letter, 0, 0, 118, col, 820);
     ctx.restore();
     const lab = p.roman ? `${p.roman} · ${p.en}` : 'बोलो: AH!';
-    HS.pill(lab, 1370, 884, u, rv + 0.25, { bg: col, fg: '#FFFFFF', size: 40, line: '#FFFFFF' });
+    HS.pill(lab, 1370, 890, u, rv + 0.25, { bg: col, fg: '#FFFFFF', size: 46, line: '#FFFFFF' });
   }
   // ---- the fun chip
-  chip(p.chip || '', 1640, 175, u, fa + 0.05, { bg: '#FFD23F', fg: HS.INK, size: 50, rot: 0.06, line: '#FFFFFF' });
+  chip(p.chip || '', 1530, 170, u, fa + 0.05, { bg: '#FFD23F', fg: HS.INK, size: 50, rot: 0.06, line: '#FFFFFF' });
   HS.strip(i0, u, t);
   HS.brand(t);
 };
@@ -669,11 +669,15 @@ S.gaao = (u, sc, t) => {
     const q = LK.pop(u, ta, 0.35) * (1 + (on ? 0.18 * bp : 0));
     ctx.save(); ctx.translate(W / 2, 600); ctx.scale(q, q); ctx.rotate(on ? 0.05 : -0.05);
     HS.sticker('TAALI!', 0, 0, '900 110px Poppins', '#FF4081', { lw: 26 }); ctx.restore();
-    for (const sd of [-1, 1]) HS.clap(W / 2 + sd * 330, 600, sd, on ? bp : 0, q);
+    if (on && bp > 0.04) {                               // a burst of rays on each clap
+      ctx.save(); ctx.globalAlpha *= Math.min(1, bp * 1.4) * clamp(q); ctx.strokeStyle = '#FFD23F'; ctx.lineCap = 'round'; ctx.lineWidth = 14;
+      for (let r = 0; r < 14; r++) { const an = r / 14 * TAU + 0.1, r0 = 250 + 70 * (1 - bp), r1 = r0 + 80; ctx.beginPath(); ctx.moveTo(W / 2 + Math.cos(an) * r0 * 1.2, 600 + Math.sin(an) * r0 * 0.5); ctx.lineTo(W / 2 + Math.cos(an) * r1 * 1.2, 600 + Math.sin(an) * r1 * 0.5); ctx.stroke(); }
+      ctx.restore();
+    }
   }
   // music notes floating up
   for (let i = 0; i < 8; i++) {
-    const f = ((u * 0.35 + i / 8) % 1), x = 260 + i * 200 + 40 * Math.sin(u * 2 + i), y = 900 - 700 * f;
+    const f = ((u * 0.35 + i / 8) % 1), x = (i % 2 ? 1450 : 150) + (i >> 1) * 100 + 30 * Math.sin(u * 2 + i), y = 960 - 520 * f;
     HS.note(x, y, 1.1, HS.RB[i % 6], Math.min(1, f * 5, (1 - f) * 3) * clamp(u / 0.4), i % 2);
   }
   HS.brand(t);
@@ -710,15 +714,15 @@ S.chant = (u, sc, t) => {
     const pq = easeOutBack((v - 0.12) / 0.3);
     if (pq > 0.01) {
       const cm = (sp.cam && sp.cam[1]) || [0.5, 0.5, 1.1];
-      if (!round2) HS.pane(sp.photo, [PX - 330, 205, 660, 450], [cm[0], cm[1], cm[2]], { sc: pq * (1 + 0.03 * bp), rot: 0.03 * Math.sin(cur.b) });
+      if (!round2) HS.pane(sp.photo, [PX - 310, 222, 620, 400], [cm[0], cm[1], cm[2]], { sc: pq * (1 + 0.03 * bp), rot: 0.03 * Math.sin(cur.b) });
       else {
         ctx.save(); ctx.translate(PX, 440); ctx.scale(pq * (1 + 0.03 * bp), pq * (1 + 0.03 * bp));
         ctx.fillStyle = 'rgba(20,30,70,0.28)'; ctx.beginPath(); ctx.arc(8, 14, 240, 0, TAU); ctx.fill();
         circle(0, 0, 240, '#FFFFFF'); LK.disc(sp.photo, 0, 0, 226, cm[0], cm[1], cm[2]); circle(0, 0, 228, null, col, 10);
         ctx.restore();
       }
-      if (sp.word) { ctx.save(); ctx.translate(PX, 790); ctx.scale(pq, pq); HS.word(sp.word, sp.letter, 0, 0, 120, col, 640); ctx.restore(); }
-      else { ctx.save(); ctx.translate(PX, 790); ctx.scale(pq, pq); HS.word('अः', 'अः', 0, 0, 120, col, 640); ctx.restore(); }
+      if (sp.word) { ctx.save(); ctx.translate(PX, 812); ctx.scale(pq, pq); HS.word(sp.word, sp.letter, 0, 0, 120, col, 640); ctx.restore(); }
+      else { ctx.save(); ctx.translate(PX, 812); ctx.scale(pq, pq); HS.word('अः', 'अः', 0, 0, 120, col, 640); ctx.restore(); }
     }
     HS.burst(LX, 420, u, cur.T, 180, col);
   } else if (cur.kind === 'mid') {
@@ -838,7 +842,7 @@ S.yaad = (u, sc, t) => {
     ctx.restore();
     if (on && v < 0.6) HS.burst(x, y, u, L2[i].s - 0.04, 90, col);
   });
-  if (u < l2) chip('TERAH SWAR', W / 2, 875, u, 0.5, { bg: '#1B2340', fg: '#FFD23F', size: 44, line: '#FFFFFF' });
+  if (u < l2) chip('TERAH SWAR', W / 2, 905, u, 0.5, { bg: '#1B2340', fg: '#FFD23F', size: 44, line: '#FFFFFF' });
   HS.brand(t);
 };
 
@@ -854,9 +858,9 @@ S.end = (u, sc, t) => {
     const a = 1 - clamp((u - lk) / 0.3);
     ctx.save(); ctx.globalAlpha *= a;
     const sk = LK.pop(u, 0.3, 0.45);
-    ctx.save(); ctx.translate(W / 2, 690); ctx.scale(sk, sk); ctx.rotate(-0.03); HS.sticker('SHABAASH!', 0, 0, '900 150px Poppins', '#FFD23F', { lw: 34 }); ctx.restore();
+    ctx.save(); ctx.translate(W / 2, 690); ctx.scale(sk, sk); ctx.rotate(-0.03); HS.sticker('SHABAASH!', 0, 0, '900 118px Poppins', '#FFD23F', { lw: 30 }); ctx.restore();
     ['a', 'aa', 'u', 'am'].forEach((key, i) => {
-      const sp = LK.spec(key), q = LK.pop(u, 0.6 + i * 0.12, 0.4), x = [170, 410, 1510, 1750][i];
+      const sp = LK.spec(key), q = LK.pop(u, 0.6 + i * 0.12, 0.4), x = [170, 390, 1530, 1750][i];
       if (q <= 0.01) return;
       const cm = (sp.cam && sp.cam[1]) || [0.5, 0.5, 1.1];
       ctx.save(); ctx.translate(x, 690); ctx.scale(q, q); circle(0, 0, 104, '#FFFFFF'); LK.disc(sp.photo, 0, 0, 94, cm[0], cm[1], cm[2]); circle(0, 0, 96, null, sp.col, 8);

@@ -324,7 +324,7 @@ CAM = {"dog": [[0.55, 0.5, 1.02], [0.62, 0.45, 1.12]], "cat": [[0.42, 0.5, 1.05]
        "peacock": [[0.5, 0.55, 1.05], [0.5, 0.6, 1.15]], "frog": [[0.45, 0.4, 1.05], [0.42, 0.38, 1.15]],
        "bee": [[0.38, 0.45, 1.1], [0.32, 0.42, 1.3]]}
 FACT_X = {"donkey": 0.7, "rooster": 0.3, "monkey": 0.3}   # the fact label moves off-centre where the head is at the top middle
-CALL_UP = {"elephant", "frog"}   # the call label goes above the name block, clear of the trunk / the vocal sac
+CALL_UP = {"cow", "elephant", "frog"}   # the call label goes above the name block, clear of the face / trunk / vocal sac
 ORDER = [k for _, g, *_ in GROUPS for k, a in ANIMALS.items() if a[0] == g]
 SCENES = {
     "hook": {"chapter": "Intro", "photo": "peacock", "d": _dur("hook"), "env": _env("hook"), "at": HOOK_AT},

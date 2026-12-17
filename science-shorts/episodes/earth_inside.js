@@ -1219,7 +1219,7 @@ S.himalaya = (u, sc, t) => {
 };
 
 // ======================================================================= volcano: magma comes out through cracks; lava cools into new rock
-const VLAVA = { fps: 12, n: 0 };
+const VLAVA = { fps: 15, n: 0 };
 function lavaClip(u, a, box, o = {}) {
   if (!VLAVA.n) { while (IMG['vlava_' + String(VLAVA.n).padStart(3, '0')]) VLAVA.n++; VLAVA.n = VLAVA.n || -1; }
   if (VLAVA.n > 0) {
@@ -1245,7 +1245,7 @@ S.volcano = (u, sc, t) => {
       EI.arrow(X + Math.cos(an) * r0, Y + Math.sin(an) * r0, X + Math.cos(an) * r1, Y + Math.sin(an) * r1, 1, '#FFE08A', 10);
       ctx.restore();
     }
-    EI.pill('ANDAR KI GARMI', 960, 880 - 60, u, c('garmi') - 0.1, { size: 40, col: '#FF9A3C' });
+    EI.pill('ANDAR KI GARMI', 960, 800, u, c('garmi') - 0.1, { size: 40, col: '#FF9A3C' });
     chip('BAHAR KAISE?', 1530, 300, u, c('bahar') - 0.1, { bg: C.yellow, fg: C.ink, size: 56, rot: 0.03 });
     ctx.restore();
   }
@@ -1378,7 +1378,7 @@ S.magnet = (u, sc, t) => {
   LK.glow(X, Y, R * 2.2, '#7CF2D8', 0.18 * fq);
   fieldLines(X, Y, R, fq, t, LK.rgba('#7CF2D8', 0.85));
   EI.earthCut(X, Y, R, t, { open: op, a0: -Math.PI, span: Math.PI / 2, hl: 'outer', hlk: 0.8 * op, flow: 2.5 });
-  EI.pill('GHOOMTA PIGHLA LOHA', X, 860 - 30, u, c('ghoomta') + 0.2, { size: 36, col: EC.outer, until: c('magnet') - 0.2 });
+  EI.pill('GHOOMTA PIGHLA LOHA', X, 805, u, c('ghoomta') + 0.2, { size: 36, col: EC.outer, until: c('magnet') - 0.2 });
   LK.slam('BADA MAGNET!', X, 150, u, c('magnet') - 0.1, { font: '400 110px Anton', fill: '#7CF2D8', ls: '6px' });
   const ca = LK.pop(u, c('compass') - 0.2, 0.5);
   if (ca > 0.01) {

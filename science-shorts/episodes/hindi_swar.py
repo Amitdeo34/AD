@@ -155,10 +155,10 @@ ASSETS = {
     "rishi": ("File:Sage Narada at the hermitage of Sage Valmiki requesting him to write the Story of Rama.jpg", "Public domain",
               "anonymous (Pahari painting)"),
     "edi": ("File:Newborn-Baby-Feet.jpg", "Public domain", "Evan-Amos"),
-    "ainak": ("File:Elegant glasses (Unsplash).jpg", "CC0", "Clem Onojeghuo"),
+    "ainak": ("File:A pair of black-framed glasses.jpg", "CC BY 2.0", "Shixart1985"),     # rotated 90 degrees
     "ainak2": ("File:A wide range of eyeglasses in different shapes.jpg", "CC BY 2.0", "Shixart1985"),
     "okhli": ("File:Indian Kundi Sota traditional manual mortar and pestle.jpg", "CC BY 4.0", "Harvinder Chandigarh"),
-    "auzaar": ("File:Bosch hand tool kit x12 pieces (51212186613).jpg", "CC BY 2.0", "Mike Prince from Bangalore, India"),
+    "auzaar": ("File:Hand-tool set with bits and accessories arranged on a white surface..jpg", "CC0", "Wilfredo Rodríguez (Wilfredor)"),
     "angoor": ("File:Green grape cluster on a white background.jpg", "CC0", "Endotoo"),
     "angoor2": ("File:Ripe grapes.jpg", "Public domain", "USDA photo by Scott Bauer"),
     "paani": ("File:Bubbles in glass of water.jpg", "Public domain", "Paolo Neo"),
@@ -286,8 +286,8 @@ CAM = {             # per-letter [[cx, cy, zoom], [cx, cy, zoom]] for the photo 
     "aa": [[0.5, 0.5, 1.0], [0.5, 0.45, 1.2]],
     "ii": [[0.5, 0.55, 1.0], [0.5, 0.62, 1.18]],
     "u": [[0.42, 0.42, 1.05], [0.42, 0.36, 1.3]],         # barn owl: onto the face
-    "ai": [[0.6, 0.6, 1.15], [0.6, 0.6, 1.35]],
-    "au": [[0.5, 0.68, 1.0], [0.48, 0.7, 1.15]],          # the tools, not the lid (no logo)
+    "ai": [[0.44, 0.36, 1.05], [0.45, 0.34, 1.3]],
+    "au": [[0.5, 0.5, 1.0], [0.42, 0.5, 1.2]],            # hammer, pliers, spanner
     "ri": [[0.55, 0.55, 1.05], [0.63, 0.64, 1.9]],        # the painting, then onto the sages at the hut
     "i": [[0.5, 0.5, 1.0], [0.45, 0.45, 1.2]],
     "uu": [[0.6, 0.5, 1.0], [0.66, 0.52, 1.25]],
@@ -297,7 +297,7 @@ CAM = {             # per-letter [[cx, cy, zoom], [cx, cy, zoom]] for the photo 
     "ah": [[0.5, 0.5, 1.0], [0.5, 0.55, 1.2]],
 }
 TEASE = {           # per-letter [cx, cy, zoom] of the tight detail shown before the reveal (zoom style)
-    "a": [0.83, 0.45, 3.2], "ii": [0.5, 0.78, 3.2], "ai": [0.5, 0.58, 3.4],
+    "a": [0.83, 0.45, 3.2], "ii": [0.5, 0.78, 3.2], "ai": [0.47, 0.3, 3.2],
 }
 WORD_AT = {k: (SW[k][3].lower() if SW[k][3] else "paani") for k in KEYS}   # the caption word of the reveal
 # fun line: the photo bumps on these words; MARK: a ring on a spot of the photo [x, y (0..1), label]

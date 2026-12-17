@@ -409,7 +409,7 @@ S.hook = (u, sc, t) => {
     ctx.fillStyle = '#FF3B3B'; ctx.fillRect(bx - 26, by0, 52, 5);           // 12 km: thinner than this line
     EI.callout(bx + 30, by0 + 3, bx + 330, 250, 'SABSE GEHRA GADDHA', u, c('sabse') - 0.1, '#FF6B6B', { sub: 'LAGBHAG 12 KM', size: 38 });
     if (fill > 0.05) {
-      text('LAGBHAG', bx + 70, by0 + (by1 - by0) * fill - 40, { font: '800 26px Poppins', align: 'left', ls: '3px', fill: '#fff', alpha: clamp(fill * 3) });
+      text('LAGBHAG', bx + 70, by0 + (by1 - by0) * fill - 62, { font: '800 26px Poppins', align: 'left', ls: '3px', fill: '#fff', alpha: clamp(fill * 3) });
       text(EI.fmt(6400 * fill) + ' KM', bx + 70, by0 + (by1 - by0) * fill + 6, { font: '400 70px Anton', align: 'left', fill: C.yellow, ls: '1px', stroke: '#000', lw: 8, alpha: clamp(fill * 3) });
     }
     // the way down on the Earth: surface point to the centre
@@ -864,11 +864,11 @@ S.inner = (u, sc, t) => {
     const pq = LK.fin(u, c('kyunki') - 0.2, 0.4);
     for (let i = 0; i < 8; i++) {
       const an = i * TAU / 8 + 0.2, pul = 18 * Math.sin(t * 6 + i);
-      const r0 = 470 + pul, r1 = 260 + pul;
-      EI.arrow(1080 + Math.cos(an) * r0, 500 + Math.sin(an) * r0, 1080 + Math.cos(an) * r1, 500 + Math.sin(an) * r1, pq, '#FFFFFF', 13);
+      const r0 = 470 + pul, r0y = 290 + pul * 0.6, r1 = 258 + pul * 0.5;   // an oval, so no arrow reaches the labels or the captions
+      EI.arrow(1080 + Math.cos(an) * r0, 500 + Math.sin(an) * r0y, 1080 + Math.cos(an) * r1, 500 + Math.sin(an) * r1, pq, '#FFFFFF', 13);
     }
-    chip('PIGHALTA NAHI!', 1080, 160, u, c('pighalta') - 0.1, { bg: C.yellow, fg: C.ink, size: 54, rot: -0.03 });
-    EI.pill('BAHUT ZYAADA DABAAV', 1080, 820, u, c('dabaati') - 0.15, { size: 42, col: '#FFFFFF' });
+    chip('PIGHALTA NAHI!', 1080, 112, u, c('pighalta') - 0.1, { bg: C.yellow, fg: C.ink, size: 54, rot: -0.03 });
+    EI.pill('BAHUT ZYAADA DABAAV', 610, 795, u, c('dabaati') - 0.15, { size: 42, col: '#FFFFFF' });
     ctx.restore();
   }
   if (aC > 0.01) {
@@ -1049,7 +1049,7 @@ S.plates = (u, sc, t) => {
     // the plate edges glow one after another
     if (v) {
       const tk = c('tukdon') - 0.2;
-      [[0.5, 0.42], [0.94, 0.47], [0.31, 0.62], [0.74, 0.57], [0.6, 0.18]].forEach(([fx, fy], i) => {
+      [[0.5, 0.42], [0.92, 0.52], [0.297, 0.425], [0.74, 0.57], [0.786, 0.289]].forEach(([fx, fy], i) => {
         const [px, py] = v.pt(fx, fy), k = LK.pop(u, tk + i * 0.18, 0.35);
         if (k > 0.01) { ctx.save(); ctx.globalAlpha *= 0.9; circle(px, py, 18 * k, '#FFFFFF', '#0B0F1A', 4); ctx.restore(); }
       });
@@ -1110,7 +1110,7 @@ S.nail = (u, sc, t) => {
   const d = LK.dur(sc), c = (w, n = 0) => EI.cue('nail', w, n);
   EI.bg(t, { heat: 0.5 });
   const nk = c('naakhun') - 0.3, g = ease((u - nk + 0.4) / Math.max(1, d - nk));
-  LK.slam('KITNI DHEERE?', 960, 175, u, 0.1, { font: '400 120px Anton', ls: '4px', until: c('utni') + 0.3 });
+  LK.slam('KITNI DHEERE?', 960, 470, u, 0.1, { font: '400 170px Anton', ls: '4px', until: c('utni') - 0.05 });   // a question card in the middle, then the nail comes in
   const a = LK.fin(u, c('utni') - 0.3, 0.5);
   if (a > 0.01) {
     ctx.save(); ctx.globalAlpha *= a;
@@ -1178,8 +1178,10 @@ S.india = (u, sc, t) => {
   const oy = lerp(520, 0, k) + (u > hit ? -6 * ease((u - hit) / 0.6) : 0);
   const pts = INDIA.map(([a, b]) => [fx + a * wI, fy + oy + b * hI]);
   landPoly(pts, '#C98F55', '#6A4120');
-  EI.pill('BHARAT KI PLATE', fx + wI * 0.47, fy + oy + hI * 0.45, u, 0.3, { size: 34, col: '#FF8A65' });
-  if (u < hit) EI.arrow(fx + wI * 0.47, fy + oy + hI * 0.98, fx + wI * 0.47, fy + oy + hI * 0.66, LK.fin(u, 0.5, 0.4), '#FFFFFF', 12);
+  // the label and the arrow show only above the caption band, while India rises
+  const pyI = fy + oy + hI * 0.45, pa = clamp((830 - pyI) / 80);
+  if (pa > 0.01) { ctx.save(); ctx.globalAlpha *= pa; EI.pill('BHARAT KI PLATE', fx + wI * 0.47, pyI, u, 0.3, { size: 34, col: '#FF8A65' }); ctx.restore(); }
+  if (u < hit) { ctx.save(); ctx.beginPath(); ctx.rect(-40, -40, W + 80, 880); ctx.clip(); EI.arrow(fx + wI * 0.47, fy + oy + hI * 0.98, fx + wI * 0.47, fy + oy + hI * 0.66, LK.fin(u, 0.5, 0.4), '#FFFFFF', 12); ctx.restore(); }
   mountains(800, 1180, 392, 110, ease((u - c('upar') + 0.3) / 1.4));
   ctx.restore();
   chip('KARODON SAAL PEHLE', 1480, 760, u, c('karodon') - 0.05, { bg: '#FFFFFF', fg: C.ink, size: 42, rot: 0.02, until: l2 });
@@ -1342,10 +1344,10 @@ S.quake = (u, sc, t) => {
     ctx.save(); ctx.globalAlpha *= a2;
     EI.bg(t, { heat: 0.35 });
     const s0 = Math.floor((t - 0.3) / 2.6) * 2.6 + 0.3;
-    seismo(330, 230, 900, 440, t, 1, [s0 - 2.6, s0], { label: 'BHOOKAMP KI MACHINE' });
-    EI.pill('VAIGYANIK NAZAR RAKHTE HAIN', 1520, 330, u, c('vaigyanik') - 0.1, { size: 34, col: '#7CFFB8' });
+    seismo(250, 230, 860, 440, t, 1, [s0 - 2.6, s0], { label: 'BHOOKAMP KI MACHINE' });
+    EI.pill('VAIGYANIK NAZAR RAKHTE HAIN', 1540, 330, u, c('vaigyanik') - 0.1, { size: 34, col: '#7CFFB8' });
     const tk = LK.pop(u, c('surakshit') - 0.1, 0.45);
-    if (tk > 0.01) { ctx.save(); ctx.translate(1520, 560); ctx.scale(tk, tk); LK.tickMark(-150, 0, 1.6); text('SURAKSHIT!', 40, 6, { font: '400 90px Anton', fill: '#2EE67A', stroke: '#000', lw: 8, ls: '3px' }); ctx.restore(); }
+    if (tk > 0.01) { ctx.save(); ctx.translate(1480, 560); ctx.scale(tk, tk); LK.tickMark(-170, 0, 1.6); text('SURAKSHIT!', -100, 6, { font: '400 90px Anton', align: 'left', fill: '#2EE67A', stroke: '#000', lw: 8, ls: '3px' }); ctx.restore(); }
     ctx.restore();
   }
 };

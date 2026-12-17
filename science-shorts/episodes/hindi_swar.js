@@ -62,7 +62,7 @@ const HS = (() => {
       let wi = 0;
       for (const [beat, kind, what] of ch.grid) {
         const T = t0 + beat * B, n = kind === 'ph' ? (what === 'ah' ? 2 : 3) : kind === 'mid' ? 4 : 1;
-        const offs = { 3: [0, 0.3, 0.52], 2: [0, 0.5], 4: [0, 0.32, 0.86, 1.18], 1: [0] }[n];
+        const offs = { 3: [0, 0.28, B], 2: [0, B], 4: [0, 0.22, 0.45, 0.68], 1: [0] }[n];   // the word itself lands on the next beat
         const span = kind === 'mid' ? 3 * B : kind === 'end' ? 2 * B : 1.9 * B;
         for (let j = 0; j < n && wi < L.words.length; j++, wi++) {
           L.words[wi].s = +(T + offs[j]).toFixed(3);

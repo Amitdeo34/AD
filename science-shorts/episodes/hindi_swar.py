@@ -81,7 +81,9 @@ for _k, _L, _w, _wr, _en, _col, _fc, _fv, _chip in SWAR:
     if _k == "ah":
         LINES.append((_k, "Thanda paani piyo, aur bolo, अः!", "ठंडा पानी पियो, और बोलो, अः!"))
     else:
-        LINES.append((_k, f"{_L} se {_wr}!", f"{_L} से {_w}!"))
+        # the comma gives a short pause before the word (whisper heard the words far better), and splits the
+        # caption so the word is not shown before the photo is revealed
+        LINES.append((_k, f"{_L} se, {_wr}!", f"{_L} से, {_w}!"))
     LINES.append((_k, _fc, _fv))
 
 # the chant: two rounds of "अ से अनार, आ से आम, ...", each half-line on two beats of a 104 BPM grid
@@ -155,7 +157,7 @@ ASSETS = {
     "rishi": ("File:Sage Narada at the hermitage of Sage Valmiki requesting him to write the Story of Rama.jpg", "Public domain",
               "anonymous (Pahari painting)"),
     "edi": ("File:Newborn-Baby-Feet.jpg", "Public domain", "Evan-Amos"),
-    "ainak": ("File:A pair of black-framed glasses.jpg", "CC BY 2.0", "Shixart1985"),     # rotated 90 degrees
+    "ainak": ("File:A pair of black-framed glasses.jpg", "CC BY 2.0", "Shixart1985"),     # rotated 90 degrees, the frame's brand print painted out
     "ainak2": ("File:A wide range of eyeglasses in different shapes.jpg", "CC BY 2.0", "Shixart1985"),
     "okhli": ("File:Indian Kundi Sota traditional manual mortar and pestle.jpg", "CC BY 4.0", "Harvinder Chandigarh"),
     "auzaar": ("File:Hand-tool set with bits and accessories arranged on a white surface..jpg", "CC0", "Wilfredo Rodríguez (Wilfredor)"),
@@ -172,7 +174,7 @@ _IDX = {s: i for i, (s, _, _) in reversed(list(enumerate(LINES)))}      # first 
 # F5 sets a take's length from its text: about 0.0277 s per UTF-8 byte / speed. At 1.05 the short "अ से अनार!" came
 # out rushed (0.4 s of voice), so every line gets a speed for a calm pace small kids can follow: the "X से Y!" lines
 # about 1.35 s, the rest about 0.75-0.9. Much slower (under ~0.45) makes F5 leak the end of its reference clip.
-F5_SEEDS = {}
+F5_SEEDS = {_IDX["pehchano"]: 11}       # seed 7 put a stray "a" before "pehchano" (faster-whisper small + medium)
 
 
 def _sp(text, secs, lo=0.45, hi=0.9):

@@ -68,7 +68,7 @@ ANIMALS = {
             ("Ye hai kutta! Kutta bolta hai, bhau bhau!", "ये है कुत्ता! कुत्ता बोलता है, भौं भौं!"),
             ("Kutte ki naak, bahut tez hoti hai!", "कुत्ते की नाक, बहुत तेज होती है!")),
     "cat": ("ghar", "BILLI", "CAT", "MEOW!", "HUMSE BAAT KARTI HAI",
-            ("Ye kaun hai?", "ये कौन है?"),
+            ("Batao batao, ye kaun hai?", "बताओ बताओ, ये कौन है?"),
             ("Ye hai billi! Billi bolti hai, meow!", "ये है बिल्ली! बिल्ली बोलती है, म्याऊँ!"),
             ("Billi humse baat karne ke liye, meow karti hai!", "बिल्ली हमसे बात करने के लिए, म्याऊँ करती है!")),
     "cow": ("khet", "GAAY", "COW", "MAA!", "BACHCHA = BACHHDA",
@@ -76,7 +76,7 @@ ANIMALS = {
             ("Ye hai gaay! Gaay bolti hai, maa!", "ये है गाय! गाय बोलती है, माँ!"),
             ("Gaay ke bachche ko, bachhda kehte hain!", "गाय के बच्चे को, बछड़ा कहते हैं!")),
     "goat": ("khet", "BAKRI", "GOAT", "MEIN MEIN!", "DOODH DETI HAI",
-             ("Ye kaun bol raha hai?", "ये कौन बोल रहा है?"),
+             ("Batao, kaun bol raha hai?", "बताओ, कौन बोल रहा है?"),
              ("Ye hai bakri! Bakri bolti hai, mein mein!", "ये है बकरी! बकरी बोलती है, में में!"),
              ("Bakri bhi humein doodh deti hai!", "बकरी भी हमें दूध देती है!")),
     "horse": ("khet", "GHODA", "HORSE", "HIN HIN HIN!", "KHADE KHADE SOTA HAI",
@@ -84,7 +84,7 @@ ANIMALS = {
               ("Ye hai ghoda! Ghoda hinhinaata hai!", "ये है घोड़ा! घोड़ा हिनहिनाता है!"),
               ("Ghoda khade khade bhi so sakta hai!", "घोड़ा खड़े खड़े भी सो सकता है!")),
     "donkey": ("khet", "GADHA", "DONKEY", "DHENCHU DHENCHU!", "BAHUT MEHNATI",
-               ("Ye awaaz pehchaano!", "ये आवाज पहचानो!"),
+               ("Batao, ye kaun sa janwar hai?", "बताओ, ये कौन सा जानवर है?"),
                ("Ye hai gadha! Gadha bolta hai, dhenchu dhenchu!", "ये है गधा! गधा बोलता है, ढेंचू ढेंचू!"),
                ("Gadha bahut mehnati hota hai!", "गधा बहुत मेहनती होता है!")),
     "rooster": ("khet", "MURGA", "ROOSTER", "KUKDOO KOO!", "SUBAH SABKO JAGAATA HAI",
@@ -96,7 +96,7 @@ ANIMALS = {
              ("Ye hai sher! Sher zor se dahaadta hai!", "ये है शेर! शेर जोर से दहाड़ता है!"),
              ("Sher ki dahaad, bahut door tak sunaai deti hai!", "शेर की दहाड़, बहुत दूर तक सुनाई देती है!")),
     "elephant": ("jungle", "HAATHI", "ELEPHANT", "CHINGHAAD!", "SABSE BADA ZAMEENI JANWAR",
-                 ("Ye kaun hai?", "ये कौन है?"),
+                 ("Batao batao, ye kaun hai?", "बताओ बताओ, ये कौन है?"),
                  ("Ye hai haathi! Haathi chinghaadta hai!", "ये है हाथी! हाथी चिंघाड़ता है!"),
                  ("Haathi, zameen ka sabse bada janwar hai!", "हाथी, जमीन का सबसे बड़ा जानवर है!")),
     "monkey": ("jungle", "BANDAR", "MONKEY", "KHEE KHEE!", "PEDON PAR UCHHAL KOOD",
@@ -104,7 +104,7 @@ ANIMALS = {
                ("Ye hai bandar! Bandar bolta hai, khee khee!", "ये है बंदर! बंदर बोलता है, खी खी!"),
                ("Bandar, pedon par uchhal kood karta hai!", "बंदर, पेड़ों पर उछल कूद करता है!")),
     "tiger": ("jungle", "BAAGH", "TIGER", "DAHAAD!", "RASHTRIYA PASHU",
-              ("Ye kaun bol raha hai?", "ये कौन बोल रहा है?"),
+              ("Batao, kaun bol raha hai?", "बताओ, कौन बोल रहा है?"),
               ("Ye hai baagh! Baagh bhi dahaadta hai!", "ये है बाघ! बाघ भी दहाड़ता है!"),
               ("Baagh hamara rashtriya pashu hai!", "बाघ हमारा राष्ट्रीय पशु है!")),
     "crow": ("pakshi", "KAUWA", "CROW", "KAANV KAANV!", "BAHUT HOSHIYAAR",
@@ -117,7 +117,7 @@ ANIMALS = {
                 ("Shuru waali awaaz, mor ki thi! Mor hamara rashtriya pakshi hai.",
                  "शुरू वाली आवाज, मोर की थी! मोर हमारा राष्ट्रीय पक्षी है।")),
     "frog": ("pakshi", "MENDHAK", "FROG", "TARR TARR!", "BAARISH MEIN KHOOB BOLTA HAI",
-             ("Ye awaaz pehchaano!", "ये आवाज पहचानो!"),
+             ("Batao, ye kaun sa janwar hai?", "बताओ, ये कौन सा जानवर है?"),
              ("Ye hai mendhak! Mendhak bolta hai, tarr tarr!", "ये है मेंढक! मेंढक बोलता है, टर्र टर्र!"),
              ("Mendhak baarish mein, khoob tarr tarr karte hain!", "मेंढक बारिश में, खूब टर्र टर्र करते हैं!")),
     "bee": ("pakshi", "MADHUMAKKHI", "HONEY BEE", "BHIN BHIN!", "PHOOLON SE SHAHAD",
@@ -135,9 +135,9 @@ GROUP_LINE = {"ghar": ("Ghar ke doston se milo!", "घर के दोस्त
               "khet": ("Khet ke janwaron se milo!", "खेत के जानवरों से मिलो!"),
               "jungle": ("Jungle ke janwaron se milo!", "जंगल के जानवरों से मिलो!"),
               "pakshi": ("Pakshi aur chhote jeevon se milo!", "पक्षी और छोटे जीवों से मिलो!")}
-QUIZ = [("q1", "donkey", ("Awaaz number ek!", "आवाज नंबर एक!"), ("Sahi jawaab, gadha!", "सही जवाब, गधा!")),
-        ("q2", "crow", ("Awaaz number do!", "आवाज नंबर दो!"), ("Sahi jawaab, kauwa!", "सही जवाब, कौआ!")),
-        ("q3", "lion", ("Awaaz number teen!", "आवाज नंबर तीन!"), ("Sahi jawaab, sher!", "सही जवाब, शेर!"))]
+QUIZ = [("q1", "donkey", ("Awaaz number ek! Dhyaan se suno!", "आवाज नंबर एक! ध्यान से सुनो!"), ("Sahi jawaab! Ye tha gadha!", "सही जवाब! ये था गधा!")),
+        ("q2", "crow", ("Awaaz number do! Dhyaan se suno!", "आवाज नंबर दो! ध्यान से सुनो!"), ("Sahi jawaab! Ye tha kauwa!", "सही जवाब! ये था कौआ!")),
+        ("q3", "lion", ("Awaaz number teen! Dhyaan se suno!", "आवाज नंबर तीन! ध्यान से सुनो!"), ("Sahi jawaab! Ye tha sher!", "सही जवाब! ये था शेर!"))]
 
 # ---------------------------------------------------------------- the real recordings
 # clip -> (Freesound id, start s, end s, loudness offset dB): <animal>_a is the first play (the guess),
@@ -221,7 +221,7 @@ def _env(clip, fps=30):
 
 
 # ---------------------------------------------------------------- game timing (seconds)
-S1_GAP, CD_GAP, COUNT, REV_LEAD, S2_GAP, AFTER2 = 0.2, 0.3, 3.0, 0.15, 0.3, 0.45
+S1_GAP, CD_GAP, COUNT, REV_LEAD, S2_GAP, AFTER2 = 0.2, 0.3, 3.0, 0.15, 0.3, 0.35
 GAP, SCENE_GAP = 0.22, 0.42
 HOOK_AT = 0.3                                    # the peacock is heard almost at once
 LEAD = HOOK_AT + _dur("hook") + 0.25
@@ -246,14 +246,14 @@ for ch, grp, *_ in GROUPS:
         LINES += [(key, *a[5]), (key, *a[6]), (key, *a[7])]
         PAUSE[i] = S1_GAP + _dur(key + "_a") + CD_GAP + COUNT + REV_LEAD - GAP
         PAUSE[i + 1] = S2_GAP + _dur(key + "_b") + AFTER2 - GAP
-        HOLD[key] = 0.8
+        HOLD[key] = 0.6
 LINES.append(("quiz", "Ab tumhari baari! Bina photo ke pehchaano!", "अब तुम्हारी बारी! बिना फोटो के पहचानो!"))
 HOLD["quiz"] = 0.5
 for q, key, ask, ans in QUIZ:
     i = len(LINES)
     LINES += [(q, *ask), (q, *ans)]
     PAUSE[i] = S1_GAP + _dur(q) + CD_GAP + COUNT + REV_LEAD - GAP
-    HOLD[q] = 0.7
+    HOLD[q] = 0.5
 LINES += [
     ("recap", "Shaabaash! Aaj humne pandrah janwaron ki awaaz suni!", "शाबाश! आज हमने पंद्रह जानवरों की आवाज सुनी!"),
     ("recap", "Har janwar ki, apni alag awaaz hoti hai!", "हर जानवर की, अपनी अलग आवाज होती है!"),
@@ -263,7 +263,7 @@ LINES += [
     ("end", "Video achha laga toh like karo, aur aise hi mazedaar padhai ke liye Masti Lab ko subscribe karo!",
      "वीडियो अच्छा लगा तो लाइक करो, और ऐसे ही मजेदार पढ़ाई के लिए मस्ती लैब को सब्सक्राइब करो!"),
 ]
-HOLD["recap"] = 2.3
+HOLD["recap"] = 1.7
 
 # words to colour in the captions (lower case, matched without punctuation)
 HIGHLIGHT = {"suno", "awaaz", "kutta", "kutte", "billi", "gaay", "bakri", "ghoda", "gadha", "murga", "sher", "haathi",
@@ -304,8 +304,13 @@ THUMB_ASSETS = {
 
 AZURE_VOICE = "hi-IN-MadhurNeural"
 F5_VOICE = "m1"                       # the series narrator
-F5_SEEDS = {}
-F5_SPEEDS = {}
+# takes checked with faster-whisper (small, then medium); a few line starts needed another seed or a slower read
+F5_SEEDS = {0: 11, 5: 11, 8: 11, 31: 11, 15: 11, 37: 11, 21: 11, 47: 11, 22: 11, 23: 11, 24: 11, 29: 11, 35: 11,
+            38: 11, 42: 23, 45: 11, 56: 11, 58: 11, 26: 11, 32: 11}
+F5_SPEEDS = {0: 0.9, 5: 0.9, 2: 0.9, 12: 0.9, 34: 0.9, 13: 0.9, 15: 0.9, 37: 0.9, 18: 0.9, 41: 0.9,
+             22: 0.9, 28: 0.9, 33: 0.9, 38: 0.9, 60: 0.9, 8: 0.9, 31: 0.9, 21: 0.9, 47: 0.9, 23: 0.9, 24: 0.9,
+             29: 0.9, 35: 0.9, 42: 0.9, 45: 0.9, 55: 0.9, 54: 0.9, 56: 0.9, 58: 0.9, 57: 0.8, 59: 0.8,
+             26: 0.9, 32: 0.9}
 
 # ---------------------------------------------------------------- scene specs (drawn in episodes/animal_sounds.js)
 TM = [S1_GAP, CD_GAP, COUNT, REV_LEAD, S2_GAP]

@@ -1,6 +1,7 @@
 # Topic backlog
 
-The daily plan is 3 uploads: 1 long video (16:9, 3-5 min) and 2 Shorts (9:16, 45-60 s).
+The daily plan (from 2026-12-17): up to 3-4 long videos (16:9, 3-5 min) and 2-4 Shorts
+(9:16, 45-60 s) a day, mixing science explainers and kids-learning videos.
 Take the next topics from the top of each list. Move a topic to "Done" once it is
 published, so no topic is made twice.
 
@@ -25,34 +26,40 @@ and in the description. A YouTube description must not contain `<` or `>` (write
 | water_cycle | Long | Paani ka safar: baadal se nal tak | 2026-12-16 |
 | lightning | Short | Bijli kaise chamakti hai? | 2026-12-16 |
 | octopus | Short | Octopus ke 3 dil aur neela khoon | 2026-12-16 |
+| honey | Short | Shahad kabhi kharab kyun nahi hota? | 2026-12-17 |
+| onion | Short | Pyaaz kaatne par aansu kyun aate hain? | 2026-12-17 |
+| abcd | Long | A for Apple: funny, realistic A to Z alphabet | 2026-12-17 |
+| rainbow | Short | Indradhanush kaise banta hai? | 2026-12-17 |
+| seasons | Long | Garmi aur sardi kyun aati hai? | 2026-12-17 |
+| moon_face | Short | Chaand ka ek hi chehra kyun dikhta hai? | 2026-12-17 |
 
 ## Built, waiting to publish
 
-| Slug | Format | Topic | Planned |
+All of these are uploaded and scheduled on YouTube (private until the time shown). Do not upload them again.
+
+| Slug | Format | Topic | Goes public |
 |---|---|---|---|
-| honey | Short | Shahad kabhi kharab kyun nahi hota? | on hold (Shorts paused) |
-| abcd | Long | A for Apple: funny, realistic A to Z alphabet (building) | 2026-12-17 14:30 IST |
-| seasons | Long | Garmi aur sardi kyun aati hai? | 2026-12-17 18:00 IST |
-| animal_sounds | Long | Janwaron ki awaaz: realistic animal sounds quiz (building) | 2026-12-18 14:30 IST |
-| onion | Short | Pyaaz kaatne par aansu kyun aate hain? | on hold (Shorts paused) |
-| rainbow | Short | Indradhanush kaise banta hai? | on hold (Shorts paused) |
+| camel_hump | Short | Oont ke kubad mein paani? (Nahi!) | 2026-12-18 08:00 IST |
+| earth_inside | Long | Prithvi ke andar kya hai? | 2026-12-18 10:00 IST |
+| peacock | Short | Mor ke pankh itne chamkile kyun? | 2026-12-18 12:00 IST |
+| animal_sounds | Long | Janwaron ki awaaz: realistic animal sounds quiz | 2026-12-18 14:30 IST |
+| popcorn | Short | Popcorn kaise banta hai? | 2026-12-18 16:30 IST |
 | photosynthesis | Long | Ped khana kaise banate hain? | 2026-12-18 18:00 IST |
-| moon_face | Short | Chaand ka ek hi chehra kyun dikhta hai? | on hold (Shorts paused) |
+| hindi_swar | Long | अ से अनार, आ से आम: Hindi varnamala swar | 2026-12-18 20:30 IST |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).
 
-## Shorts, next up (PAUSED since 2026-12-16: the user asked for long videos only, for watch time)
+## Shorts, next up
+
+Shorts were paused on 2026-12-16 and resumed on 2026-12-17 at the user's request.
 
 | # | Slug | Hook (Hinglish) | Key fact to check |
 |---|---|---|---|
 | 1 | fish_breath | Machhli paani mein saans kaise leti hai? | Gills take dissolved oxygen out of water |
 | 2 | ice_float | Barf paani par kyun tairti hai? | Ice is about 9% less dense than liquid water |
 | 3 | ant_line | Cheentiyan line mein kyun chalti hain? | They follow a scent trail (pheromone) left by other ants |
-| 4 | camel_hump | Oont ke kubad mein paani hota hai? (Nahi!) | The hump stores fat, not water |
 | 5 | snake_tongue | Saanp baar baar jeebh kyun nikalta hai? | It collects smells for the Jacobson's organ in its mouth |
-| 6 | popcorn | Makka phootkar popcorn kaise banta hai? | Water inside turns to steam; pressure bursts the hull near 180 °C |
-| 7 | peacock | Mor ke pankh itne chamkile kyun? | Structural colour: tiny structures reflect light, little pigment |
 | 8 | giraffe_neck | Giraffe ki lambi gardan mein kitni haddiyan? | 7 neck bones, same number as humans |
 | 9 | sunlight_time | Sooraj ki roshni humein 8 minute purani milti hai! | About 8 min 20 s from Sun to Earth |
 | 10 | twinkle | Taare timtimaate kyun hain? | Moving layers of air bend starlight; planets twinkle less |
@@ -78,7 +85,6 @@ Never put other channels' or shows' names in titles or tags.
 
 | # | Slug | Title idea | Notes |
 |---|---|---|---|
-| 1 | hindi_swar | अ से अनार, आ से आम: Hindi varnamala swar | Brief ready: scratchpad/hindi_swar_prompt.txt |
 | 2 | hindi_vyanjan | क से कबूतर, ख से खरगोश: Hindi consonants | Same shape as hindi_swar, 36 letters, may run 6-7 min |
 | 3 | hindi_ginti_1_10 | Ek do teen: Hindi number rhyme 1 to 10 | Real objects to count, original chant lyrics |
 | 4 | hindi_rhymes_lkg | Original Hindi nursery chants for LKG | Original or clearly traditional lyrics only; no film songs |
@@ -91,7 +97,6 @@ Science explainers (18:00 IST):
 
 | # | Slug | Title idea | Chapters |
 |---|---|---|---|
-| 1 | earth_inside | Dharti ke andar kya hai? | Crust, mantle, core, earthquakes, volcanoes |
 | 2 | moon_phases | Chaand roz shakal kyun badalta hai? | Orbit, sunlight, phases, eclipse |
 | 3 | dinosaurs | Dinosaur kahan gaye? | When they lived, kinds, asteroid, birds today |
 | 4 | eye | Aankh kaise dekhti hai? | Light, lens, retina, brain, colours |

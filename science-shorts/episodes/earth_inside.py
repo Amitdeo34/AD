@@ -229,7 +229,11 @@ ASSETS = {
     "coollava": ("File:Creeping Hot (49818375707).jpg", "CC BY 2.0", "G. Lamar"),
     "compass": ("File:Needle in compass.jpg", "CC BY 4.0", "Gabriel Fredrick Sindahnai"),
     "plates": ("File:Plates tect2 en.svg", "Public domain", "Map: USGS; description: Scott Nash"),
-    # a short piece of a video, as frames vlava_000.jpg ... (15 per second, 1280 px wide, from 0:11 to 0:17; S.volcano plays them)
+}
+# A short piece of a video, used as frames assets/earth_inside/vlava_000.jpg ... vlava_089.jpg (S.volcano plays them;
+# without them it shows the 'lava' photo). Kept out of ASSETS because fetch_assets.py reads only photos. To remake them,
+# download the video from Commons and run:  ffmpeg -ss 11 -t 6 -i video.webm -vf fps=15,scale=1280:-2 -q:v 4 -start_number 0 vlava_%03d.jpg
+VIDEO_ASSETS = {
     "vlava": ("File:April 22, 2025 — Kīlauea Episode 18 Lava Fountaining Video.webm", "Public domain",
               "USGS video by H. Winslow and M. Patrick"),
 }
@@ -238,8 +242,9 @@ AZURE_VOICE = "hi-IN-MadhurNeural"
 F5_VOICE = "m1"                       # the series narrator
 # per-line seeds and speeds, chosen by faster-whisper checks of every line (others: seed 7, speed 1.05).
 # Voice text avoids ':' (F5 voices it as a breathy 'h'); commas instead.
-F5_SEEDS = {}
-F5_SPEEDS = {15: 0.9, 19: 0.9, 23: 0.9, 61: 0.9, 66: 0.9}   # slower for a short word at a line start (और, दूसरा, तो)
+F5_SEEDS = {4: 11, 11: 13, 36: 11}   # 4: चलो was dropped, 11: पहाड़ was dropped, 36: कितनी stuttered
+F5_SPEEDS = {15: 0.9, 19: 0.9, 23: 0.9, 61: 0.9, 66: 0.9,   # slower for a short word at a line start (और, दूसरा, तो)
+             4: 0.9, 11: 0.95, 16: 0.9, 20: 0.9, 60: 0.95}  # 16/20: है was dropped, 60: क्रस्ट (the quiz answer) was dropped
 PAUSE = {[l[0] for l in LINES].index(q): 3.4 for q in ("quiz", "quiz2", "quiz3")}   # quiz: thinking time after the question
 GAP, SCENE_GAP = 0.26, 0.42           # a little more air between lines than longform.TIMING (kids 5-10)
 HOLD = {"egg": 0.4, "dig4": 0.4, "inner": 0.5, "waves": 0.4, "india": 0.4}   # a moment to see the diagram

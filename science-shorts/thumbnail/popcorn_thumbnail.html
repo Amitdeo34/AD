@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+@font-face{font-family:"PopXB";src:url("../engine/fonts/Poppins-ExtraBold.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1080px;height:1920px;overflow:hidden;background:#2a2016;}
+/* kernels popping in the pan (the 'pan' photo), the middle of the pan in the frame */
+#photo{position:absolute;left:-960px;top:0;width:2880px;height:1920px;background:url("../assets/popcorn/pan.jpg") 0 0/100% 100%;
+  filter:saturate(1.25) contrast(1.1);}
+#shadeTop{position:absolute;left:0;right:0;top:0;height:820px;
+  background:linear-gradient(180deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.48) 64%,rgba(0,0,0,0) 100%);}
+#shadeBot{position:absolute;left:0;right:0;bottom:0;height:460px;
+  background:linear-gradient(0deg,rgba(0,0,0,.75),rgba(0,0,0,0));}
+.brand{position:absolute;left:64px;top:70px;font-family:"PopBlack";font-size:34px;letter-spacing:3px;color:#fff;
+  border-left:8px solid #FFD60A;padding-left:16px;line-height:1.05;}
+.brand small{display:block;font-family:"PopXB";font-size:18px;letter-spacing:4px;color:#d6dde6;}
+.head{position:absolute;left:0;right:0;top:440px;text-align:center;font-family:"Anton";line-height:1.0;}
+.l3{display:inline-block;font-size:96px;color:#fff;background:#E0201B;padding:6px 34px 14px;
+  text-shadow:0 6px 0 rgba(0,0,0,.35);border-radius:14px;transform:rotate(-2deg);
+  box-shadow:0 10px 0 rgba(0,0,0,.45);}
+.pill{position:absolute;left:50%;transform:translateX(-50%);top:1730px;white-space:nowrap;
+  font-family:"PopBlack";font-size:50px;color:#111;background:#FFE08A;border:6px solid #000;border-radius:80px;
+  padding:14px 38px 10px;box-shadow:0 10px 0 rgba(0,0,0,.55);}
+.pill b{color:#1E6FD0;}
+.tag{position:absolute;font-family:"PopBlack";font-size:44px;color:#111;background:#FFD60A;border:5px solid #000;border-radius:16px;
+  padding:4px 22px 0;box-shadow:0 7px 0 rgba(0,0,0,.5);white-space:nowrap;}
+.card{position:absolute;border-radius:40px;background:rgba(14,12,10,.74);border:4px solid rgba(255,255,255,.35);
+  box-shadow:0 18px 30px rgba(0,0,0,.5);}
+svg{position:absolute;overflow:visible;}
+</style></head>
+<body><div id="t">
+<div id="photo"></div>
+<div id="shadeTop"></div>
+<div id="shadeBot"></div>
+<!-- the big title: butter-yellow letters with a thick black outline -->
+<svg style="left:0;top:160px;" width="1080" height="290" viewBox="0 0 1080 290">
+  <defs>
+    <linearGradient id="bt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFBE6"/><stop offset=".5" stop-color="#FFE27A"/><stop offset="1" stop-color="#F5B52E"/>
+    </linearGradient>
+  </defs>
+  <text x="540" y="250" text-anchor="middle" font-family="Anton" font-size="240" letter-spacing="10"
+        textLength="900" lengthAdjust="spacingAndGlyphs"
+        fill="rgba(0,0,0,.5)" transform="translate(0 10)">POPCORN</text>
+  <text x="540" y="250" text-anchor="middle" font-family="Anton" font-size="240" letter-spacing="10"
+        textLength="900" lengthAdjust="spacingAndGlyphs"
+        fill="url(#bt)" stroke="#000" stroke-width="16" stroke-linejoin="round" paint-order="stroke fill">POPCORN</text>
+</svg>
+<div class="head"><span class="l3">KAISE BANTA HAI?</span></div>
+<!-- kernel with water inside -> steam pressure -> burst into a white flake -->
+<div class="card" style="left:60px;top:1090px;width:960px;height:380px;"></div>
+<svg style="left:60px;top:1090px;" width="960" height="380" viewBox="0 0 960 380">
+  <defs>
+    <radialGradient id="kn" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#FFE48A"/><stop offset=".6" stop-color="#F2A81E"/><stop offset="1" stop-color="#C76E0A"/></radialGradient>
+    <radialGradient id="fl" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#FFF6DC"/><stop offset="1" stop-color="#EBD9A8"/></radialGradient>
+    <filter id="gl"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <!-- the kernel: a hard hull with a cut-away showing water drops and soft starch -->
+  <path d="M190 350 C 150 335 72 272 68 190 C 64 108 120 52 190 52 C 260 52 316 108 312 190 C 308 272 230 335 190 350 Z"
+        fill="url(#kn)" stroke="#000" stroke-width="8"/>
+  <path d="M190 305 C 160 294 112 252 110 195 C 108 140 145 98 190 98 C 235 98 272 140 270 195 C 268 252 220 294 190 305 Z"
+        fill="#FFF3CF" stroke="#8A4B05" stroke-width="5"/>
+  <ellipse cx="190" cy="336" rx="15" ry="9" fill="#7A4106"/>
+  <g fill="#2EA8FF" stroke="#0B4F8A" stroke-width="3">
+    <path d="M160 150 C 172 170 182 180 182 192 C 182 205 172 212 160 212 C 148 212 138 205 138 192 C 138 180 148 170 160 150 Z"/>
+    <path d="M222 175 C 234 195 244 205 244 217 C 244 230 234 237 222 237 C 210 237 200 230 200 217 C 200 205 210 195 222 175 Z"/>
+    <path d="M178 228 C 190 248 200 258 200 270 C 200 283 190 290 178 290 C 166 290 156 283 156 270 C 156 258 166 248 178 228 Z" transform="translate(0 -14)"/>
+  </g>
+  <!-- arrow: heat -->
+  <line x1="350" y1="195" x2="560" y2="195" stroke="#000" stroke-width="30" stroke-linecap="round"/>
+  <line x1="350" y1="195" x2="560" y2="195" stroke="#FFD60A" stroke-width="18" stroke-linecap="round"/>
+  <path d="M545 150 L 610 195 L 545 240 Z" fill="#FFD60A" stroke="#000" stroke-width="7" stroke-linejoin="round"/>
+  <!-- the burst flake -->
+  <g filter="url(#gl)" opacity=".55"><circle cx="790" cy="190" r="150" fill="#FFF6C8"/></g>
+  <g fill="url(#fl)" stroke="#000" stroke-width="7">
+    <circle cx="730" cy="160" r="62"/><circle cx="820" cy="125" r="66"/><circle cx="870" cy="210" r="62"/>
+    <circle cx="770" cy="250" r="64"/><circle cx="700" cy="235" r="50"/><circle cx="800" cy="190" r="60" stroke="none"/>
+  </g>
+  <path d="M760 300 C 790 318 830 316 850 292 L 838 276 C 820 292 790 294 770 282 Z" fill="#F2A81E" stroke="#000" stroke-width="5"/>
+  <!-- burst lines -->
+  <g stroke="#FFD60A" stroke-width="9" stroke-linecap="round">
+    <line x1="640" y1="70" x2="665" y2="95"/><line x1="930" y1="80" x2="905" y2="105"/><line x1="945" y1="300" x2="918" y2="280"/>
+  </g>
+</svg>
+<div class="tag" style="left:80px;top:1035px;background:#BFE9FF;">PAANI &#8594; BHAAP</div>
+<div class="tag" style="left:780px;top:1030px;transform:rotate(4deg);background:#FF6A4D;color:#fff;">PHAT!</div>
+<div class="brand">MASTI LAB<small>SCIENCE EXPLAINED</small></div>
+<div class="pill">Raaz: <b>andar ki bhaap!</b></div>
+</div></body></html>

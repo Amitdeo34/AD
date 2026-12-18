@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- YouTube thumbnail (1280x720) for the long video "Ped khana kaise banate hain?".
+     node render_thumbnail.cjs photosynthesis_thumbnail.html out.png 1280 720
+     A banyan tree photo behind, a big cartoon leaf with a cooking pot on a sun-fire (the leaf kitchen), the Sun,
+     and oxygen bubbles coming out. -->
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+@font-face{font-family:"PopXB";src:url("../engine/fonts/Poppins-ExtraBold.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1280px;height:720px;overflow:hidden;background:#0b3d22;}
+#bg{position:absolute;inset:0;background:url("../assets/photosynthesis/tree.jpg") 50% 40%/cover;filter:saturate(1.35) contrast(1.08) brightness(1.05);}
+#tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,200,60,.18) 0%,rgba(20,120,40,.25) 100%);}
+#shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,22,10,.86) 0%,rgba(2,22,10,.6) 40%,rgba(2,22,10,0) 62%);}
+#sunglow{position:absolute;left:930px;top:-170px;width:460px;height:460px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,220,90,.95) 0%,rgba(255,170,30,.55) 35%,rgba(255,140,0,0) 70%);}
+#sun{position:absolute;left:1035px;top:-60px;width:250px;height:250px;}
+#beam{position:absolute;inset:0;width:1280px;height:720px;}
+#leafglow{position:absolute;left:640px;top:200px;width:620px;height:520px;border-radius:50%;
+  background:radial-gradient(circle,rgba(160,255,140,.55) 0%,rgba(80,220,90,.2) 45%,transparent 70%);}
+#leaf{position:absolute;left:600px;top:170px;width:660px;height:560px;}
+.bub{position:absolute;border-radius:50%;border:5px solid #000;font-family:"Anton";color:#fff;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 0 rgba(0,0,0,.45);paint-order:stroke fill;-webkit-text-stroke:5px #000;}
+.o2{background:#2EC4E6;}
+.co2{background:#78909C;}
+.brand{position:absolute;right:34px;bottom:22px;font-family:"PopBlack";font-size:28px;letter-spacing:3px;color:#fff;
+  border-left:7px solid #FFD60A;padding-left:14px;line-height:1.05;text-shadow:0 3px 6px rgba(0,0,0,.6);}
+.brand small{display:block;font-family:"PopXB";font-size:14px;letter-spacing:4px;color:#e3ffe8;}
+.head{position:absolute;left:46px;top:26px;font-family:"Anton";line-height:.98;}
+.l{display:block;paint-order:stroke fill;-webkit-text-stroke:12px #000;text-shadow:0 8px 0 rgba(0,0,0,.5);}
+.l1{font-size:104px;color:#fff;}
+.l1 .g{color:#7CF29A;}
+.l2{font-size:176px;color:#FFD60A;margin-top:-2px;}
+.pill{position:absolute;left:52px;top:398px;white-space:nowrap;font-family:"PopBlack";font-size:40px;color:#fff;
+  background:#E0201B;border:5px solid #000;border-radius:16px;padding:8px 26px 4px;transform:rotate(-2deg);
+  box-shadow:0 8px 0 rgba(0,0,0,.5);}
+.bubble{position:absolute;left:52px;top:560px;white-space:nowrap;font-family:"PopBlack";font-size:34px;color:#111;
+  background:#fff;border:5px solid #000;border-radius:40px;padding:8px 26px 4px;box-shadow:0 7px 0 rgba(0,0,0,.5);}
+.bubble b{color:#1E9E3A;}
+</style></head>
+<body><div id="t">
+<div id="bg"></div>
+<div id="tint"></div>
+<div id="shade"></div>
+<div id="sunglow"></div>
+<!-- sunlight falling on the leaf -->
+<svg id="beam" viewBox="0 0 1280 720">
+  <polygon points="1080,120 1160,150 1010,470 900,430" fill="rgba(255,236,140,.35)"/>
+</svg>
+<svg id="sun" viewBox="0 0 240 240">
+  <g fill="#FFC928" stroke="#000" stroke-width="5" stroke-linejoin="round">
+    <polygon points="120,0 134,40 106,40"/><polygon points="120,240 106,200 134,200"/>
+    <polygon points="0,120 40,106 40,134"/><polygon points="240,120 200,134 200,106"/>
+    <polygon points="35,35 70,55 55,70"/><polygon points="205,205 170,185 185,170"/>
+    <polygon points="205,35 185,70 170,55"/><polygon points="35,205 55,170 70,185"/>
+  </g>
+  <circle cx="120" cy="120" r="70" fill="#FFD23F" stroke="#000" stroke-width="7"/>
+  <circle cx="98" cy="112" r="9" fill="#111"/><circle cx="142" cy="112" r="9" fill="#111"/>
+  <path d="M96 140 Q 120 160 144 140" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round"/>
+</svg>
+<div id="leafglow"></div>
+<!-- the leaf kitchen: a big leaf, a handi on a sun-yellow fire -->
+<svg id="leaf" viewBox="0 0 660 560">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8EE88A"/><stop offset="1" stop-color="#2F9E3F"/></linearGradient>
+    <radialGradient id="pg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#E9A562"/><stop offset=".6" stop-color="#A9602A"/><stop offset="1" stop-color="#6E3A16"/></radialGradient>
+  </defs>
+  <g transform="rotate(-24 330 300)">
+    <path d="M40 300 C 150 70, 460 60, 640 300 C 460 540, 150 530, 40 300 Z" fill="url(#lg)" stroke="#000" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M40 300 L 600 300" stroke="#E9FFE0" stroke-width="9" stroke-linecap="round" opacity=".85"/>
+    <g stroke="#E9FFE0" stroke-width="6" stroke-linecap="round" fill="none" opacity=".75">
+      <path d="M150 300 Q 185 250 210 190"/><path d="M150 300 Q 185 350 210 410"/>
+      <path d="M270 300 Q 310 240 335 170"/><path d="M270 300 Q 310 360 335 430"/>
+      <path d="M400 300 Q 440 250 465 200"/><path d="M400 300 Q 440 350 465 400"/>
+      <path d="M510 300 Q 540 270 560 240"/><path d="M510 300 Q 540 330 560 360"/>
+    </g>
+    <path d="M40 300 L -20 330" stroke="#3E9B3E" stroke-width="22" stroke-linecap="round"/>
+  </g>
+  <!-- fire -->
+  <g stroke="#000" stroke-width="4" stroke-linejoin="round">
+    <path d="M262 420 Q 262 360 282 330 Q 300 370 302 420 Z" fill="#FF9800"/>
+    <path d="M300 420 Q 300 340 330 300 Q 360 350 362 420 Z" fill="#FFD54F"/>
+    <path d="M358 420 Q 360 365 380 335 Q 398 370 400 420 Z" fill="#FF9800"/>
+  </g>
+  <!-- handi -->
+  <ellipse cx="330" cy="330" rx="118" ry="84" fill="url(#pg)" stroke="#000" stroke-width="7"/>
+  <rect x="262" y="232" width="136" height="32" fill="#8A4A1F" stroke="#000" stroke-width="6"/>
+  <ellipse cx="330" cy="232" rx="84" ry="18" fill="#C77D3E" stroke="#000" stroke-width="6"/>
+  <ellipse cx="330" cy="232" rx="62" ry="9" fill="#3A1E0C"/>
+  <!-- sugar cubes popping out -->
+  <g stroke="#7A6630" stroke-width="3" stroke-linejoin="round">
+    <rect x="280" y="150" width="40" height="40" fill="#fff" transform="rotate(-12 300 170)"/>
+    <rect x="345" y="128" width="40" height="40" fill="#FFF6D6" transform="rotate(10 365 148)"/>
+  </g>
+</svg>
+<div class="bub o2" style="left:1110px;top:300px;width:104px;height:104px;font-size:52px;">O₂</div>
+<div class="bub o2" style="left:1170px;top:440px;width:80px;height:80px;font-size:40px;">O₂</div>
+<div class="bub co2" style="left:650px;top:150px;width:96px;height:96px;font-size:38px;">CO₂</div>
+<div class="head">
+  <span class="l l1">PED KA <span class="g">KHANA</span></span>
+  <span class="l l2">KAISE?</span>
+</div>
+<div class="pill">PATTI KI RASOI!</div>
+<div class="bubble">Dhoop + paani + hawa = <b>khana!</b></div>
+<div class="brand">MASTI LAB<small>SCIENCE EXPLAINED</small></div>
+</div></body></html>

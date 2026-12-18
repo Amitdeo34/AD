@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- YouTube thumbnail (1280x720) for the long video "अ से अनार आ से आम" (Hindi swar for kids, Masti Lab).
+     node render_thumbnail.cjs hindi_swar_thumbnail.html out.png 1280 720
+     Very bright: a sunburst, big colourful "अ आ इ ई" (Baloo 2, SIL OFL, from assets/hindi_swar/fonts/), two real
+     Wikimedia Commons photos (pomegranate, mangoes) in white cards with अ / आ badges, and "अ से अनार!".
+     No drawn faces. -->
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+@font-face{font-family:"B2";src:url("../assets/hindi_swar/fonts/baloo-2-devanagari-800-normal.woff2");font-weight:800;
+  unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+25CC,U+A830-A839,U+A8E0-A8FF;}
+@font-face{font-family:"B2";src:url("../assets/hindi_swar/fonts/baloo-2-latin-800-normal.woff2");font-weight:800;
+  unicode-range:U+0000-00FF;}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1280px;height:720px;overflow:hidden;
+  background:radial-gradient(circle at 28% 40%,#FFFDF0 0%,#FFF1A8 26%,#FFC94D 58%,#FF9A3C 100%);}
+#rays{position:absolute;left:-560px;top:-620px;width:1700px;height:1700px;border-radius:50%;opacity:.5;
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.8) 0deg 7deg,rgba(255,255,255,0) 7deg 18deg);
+  -webkit-mask-image:radial-gradient(circle,#000 0%,#000 30%,transparent 62%);}
+.dot{position:absolute;border-radius:50%;}
+.card{position:absolute;background-color:#fff;border:12px solid #fff;border-radius:30px;
+  box-shadow:0 14px 0 rgba(10,30,70,.28),0 22px 40px rgba(10,30,70,.35);background-repeat:no-repeat;}
+#anaar{left:738px;top:26px;width:500px;height:372px;transform:rotate(3deg);
+  background-image:url("../assets/hindi_swar/anaar.jpg");background-size:600px auto;background-position:-70px -40px;}
+#aam{left:806px;top:398px;width:420px;height:280px;transform:rotate(-4deg);
+  background-image:url("../assets/hindi_swar/aam.jpg");background-size:560px auto;background-position:-60px -90px;}
+.badge{position:absolute;width:118px;height:118px;border-radius:50%;background:#fff;border:8px solid #0B1F4A;
+  font-family:"B2";font-weight:800;font-size:96px;line-height:150px;text-align:center;box-shadow:0 8px 0 rgba(10,30,70,.4);}
+#bA{left:690px;top:286px;color:#F4364C;transform:rotate(-8deg);}
+#bAA{left:744px;top:560px;color:#FF8A00;transform:rotate(6deg);}
+/* the big letters: a thick navy outline layer under the coloured layer */
+.big{position:absolute;font-family:"B2";font-weight:800;font-size:290px;line-height:1;white-space:nowrap;}
+.big span{display:inline-block;position:relative;margin-right:26px;}
+.big.ol span{color:#0B1F4A;-webkit-text-stroke:34px #0B1F4A;text-shadow:0 16px 0 rgba(10,30,70,.45);}
+.big.wl span{color:#fff;-webkit-text-stroke:14px #fff;}
+.r1{left:44px;top:-26px;} .r2{left:70px;top:224px;}
+.c1{color:#F4364C;transform:rotate(-6deg);} .c2{color:#FF8A00;transform:rotate(4deg);}
+.c3{color:#8D5524;transform:rotate(-3deg);} .c4{color:#2EAD4B;transform:rotate(6deg);}
+.pill{position:absolute;left:40px;top:552px;white-space:nowrap;font-family:"B2";font-weight:800;font-size:104px;color:#fff;
+  background:#E0201B;border:8px solid #0B1F4A;border-radius:30px;padding:0 40px;transform:rotate(-3deg);
+  box-shadow:0 12px 0 rgba(10,30,70,.45);line-height:1.32;}
+.pill b{color:#FFE14D;}
+.brand{position:absolute;left:640px;bottom:14px;font-family:"Anton";font-size:32px;letter-spacing:3px;color:#fff;
+  border-left:8px solid #FFD23F;padding-left:12px;line-height:1.05;text-shadow:0 3px 8px rgba(10,30,70,.7);display:none;}
+</style></head>
+<body><div id="t">
+<div id="rays"></div>
+<div class="dot" style="left:600px;top:20px;width:40px;height:40px;background:#1E88E5;"></div>
+<div class="dot" style="left:650px;top:470px;width:30px;height:30px;background:#9C27B0;"></div>
+<div class="dot" style="left:540px;top:250px;width:26px;height:26px;background:#2ECC40;"></div>
+<div class="card" id="anaar"></div>
+<div class="card" id="aam"></div>
+<div class="badge" id="bA">अ</div>
+<div class="badge" id="bAA">आ</div>
+<div class="big ol r1"><span class="c1">अ</span><span class="c2">आ</span></div>
+<div class="big wl r1"><span class="c1">अ</span><span class="c2">आ</span></div>
+<div class="big r1"><span class="c1">अ</span><span class="c2">आ</span></div>
+<div class="big ol r2"><span class="c3">इ</span><span class="c4">ई</span></div>
+<div class="big wl r2"><span class="c3">इ</span><span class="c4">ई</span></div>
+<div class="big r2"><span class="c3">इ</span><span class="c4">ई</span></div>
+<div class="pill">अ से <b>अनार!</b></div>
+<div class="brand">MASTI LAB</div>
+</div></body></html>

@@ -32,6 +32,9 @@ and in the description. A YouTube description must not contain `<` or `>` (write
 | rainbow | Short | Indradhanush kaise banta hai? | 2026-12-17 |
 | seasons | Long | Garmi aur sardi kyun aati hai? | 2026-12-17 |
 | moon_face | Short | Chaand ka ek hi chehra kyun dikhta hai? | 2026-12-17 |
+| camel_hump | Short | Oont ke kubad mein paani? (Nahi!) | 2026-12-18 |
+| earth_inside | Long | Prithvi ke andar kya hai? | 2026-12-18 |
+| peacock | Short | Mor ke pankh itne chamkile kyun? | 2026-12-18 |
 
 ## Built, waiting to publish
 
@@ -39,13 +42,21 @@ All of these are uploaded and scheduled on YouTube (private until the time shown
 
 | Slug | Format | Topic | Goes public |
 |---|---|---|---|
-| camel_hump | Short | Oont ke kubad mein paani? (Nahi!) | 2026-12-18 08:00 IST |
-| earth_inside | Long | Prithvi ke andar kya hai? | 2026-12-18 10:00 IST |
-| peacock | Short | Mor ke pankh itne chamkile kyun? | 2026-12-18 12:00 IST |
 | animal_sounds | Long | Janwaron ki awaaz: realistic animal sounds quiz | 2026-12-18 14:30 IST |
 | popcorn | Short | Popcorn kaise banta hai? | 2026-12-18 16:30 IST |
 | photosynthesis | Long | Ped khana kaise banate hain? | 2026-12-18 18:00 IST |
 | hindi_swar | Long | अ से अनार, आ से आम: Hindi varnamala swar | 2026-12-18 20:30 IST |
+
+Building now (started 2026-12-18 08:15 UTC); each goes to the earliest free slot of its kind once it passes review:
+
+| Slug | Format | Topic |
+|---|---|---|
+| hindi_vyanjan | Long | क से कबूतर, ख से खरगोश: Hindi consonants |
+| moon_phases | Long | Chaand roz shakal kyun badalta hai? |
+| hindi_ginti_1_10 | Long | Ek do teen: Hindi ginti 1 se 10 |
+| fish_breath | Short | Machhli paani mein saans kaise leti hai? |
+| ice_float | Short | Barf paani par kyun tairti hai? |
+| ant_line | Short | Cheentiyan line mein kyun chalti hain? |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).
@@ -56,9 +67,6 @@ Shorts were paused on 2026-12-16 and resumed on 2026-12-17 at the user's request
 
 | # | Slug | Hook (Hinglish) | Key fact to check |
 |---|---|---|---|
-| 1 | fish_breath | Machhli paani mein saans kaise leti hai? | Gills take dissolved oxygen out of water |
-| 2 | ice_float | Barf paani par kyun tairti hai? | Ice is about 9% less dense than liquid water |
-| 3 | ant_line | Cheentiyan line mein kyun chalti hain? | They follow a scent trail (pheromone) left by other ants |
 | 5 | snake_tongue | Saanp baar baar jeebh kyun nikalta hai? | It collects smells for the Jacobson's organ in its mouth |
 | 8 | giraffe_neck | Giraffe ki lambi gardan mein kitni haddiyan? | 7 neck bones, same number as humans |
 | 9 | sunlight_time | Sooraj ki roshni humein 8 minute purani milti hai! | About 8 min 20 s from Sun to Earth |
@@ -85,8 +93,6 @@ Never put other channels' or shows' names in titles or tags.
 
 | # | Slug | Title idea | Notes |
 |---|---|---|---|
-| 2 | hindi_vyanjan | क से कबूतर, ख से खरगोश: Hindi consonants | Same shape as hindi_swar, 36 letters, may run 6-7 min |
-| 3 | hindi_ginti_1_10 | Ek do teen: Hindi number rhyme 1 to 10 | Real objects to count, original chant lyrics |
 | 4 | hindi_rhymes_lkg | Original Hindi nursery chants for LKG | Original or clearly traditional lyrics only; no film songs |
 | 5 | colours | Rangon ke naam: real cheezon se seekho | Red apple, yellow banana, green leaf, guess game |
 | 6 | fruits_veg | Phal aur sabziyon ke naam (Hindi + English) | Real photos, guess by shape and colour |
@@ -97,7 +103,6 @@ Science explainers (18:00 IST):
 
 | # | Slug | Title idea | Chapters |
 |---|---|---|---|
-| 2 | moon_phases | Chaand roz shakal kyun badalta hai? | Orbit, sunlight, phases, eclipse |
 | 3 | dinosaurs | Dinosaur kahan gaye? | When they lived, kinds, asteroid, birds today |
 | 4 | eye | Aankh kaise dekhti hai? | Light, lens, retina, brain, colours |
 | 5 | airplane | Hawaai jahaaz hawa mein kaise udta hai? | Lift, wings, engines, take-off and landing |

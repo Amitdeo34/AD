@@ -35,28 +35,29 @@ and in the description. A YouTube description must not contain `<` or `>` (write
 | camel_hump | Short | Oont ke kubad mein paani? (Nahi!) | 2026-12-18 |
 | earth_inside | Long | Prithvi ke andar kya hai? | 2026-12-18 |
 | peacock | Short | Mor ke pankh itne chamkile kyun? | 2026-12-18 |
+| animal_sounds | Long | Janwaron ki awaaz: realistic animal sounds quiz | 2026-12-18 |
+| popcorn | Short | Popcorn kaise banta hai? | 2026-12-18 |
+| photosynthesis | Long | Ped khana kaise banate hain? | 2026-12-18 |
+| hindi_swar | Long | अ से अनार, आ से आम: Hindi varnamala swar | 2026-12-18 |
+| fish_breath | Short | Machhli paani mein saans kaise leti hai? | 2026-12-19 |
+| moon_phases | Long | Chaand roz shakal kyun badalta hai? | 2026-12-19 |
+| ice_float | Short | Barf paani par kyun tairti hai? | 2026-12-19 |
+| ant_line | Short | Cheentiyan line mein kyun chalti hain? | 2026-12-19 |
+| snake_tongue | Short | Saanp baar baar jeebh kyun nikaalta hai? | 2026-12-20 |
+| hindi_ginti_1_10 | Long | Ek do teen: Hindi ginti 1 se 10 | 2026-12-20 |
+| giraffe_neck | Short | Giraffe ki lambi gardan mein kitni haddiyan? | 2026-12-20 |
 
-## Built, waiting to publish
+## Building now
 
-All of these are uploaded and scheduled on YouTube (private until the time shown). Do not upload them again.
-
-| Slug | Format | Topic | Goes public |
-|---|---|---|---|
-| animal_sounds | Long | Janwaron ki awaaz: realistic animal sounds quiz | 2026-12-18 14:30 IST |
-| popcorn | Short | Popcorn kaise banta hai? | 2026-12-18 16:30 IST |
-| photosynthesis | Long | Ped khana kaise banate hain? | 2026-12-18 18:00 IST |
-| hindi_swar | Long | अ से अनार, आ से आम: Hindi varnamala swar | 2026-12-18 20:30 IST |
-
-Building now (started 2026-12-18 08:15 UTC); each goes to the earliest free slot of its kind once it passes review:
+Started 2026-12-20 10:36 UTC; each goes to the earliest free slot of its kind once it passes review:
 
 | Slug | Format | Topic |
 |---|---|---|
-| hindi_vyanjan | Long | क से कबूतर, ख से खरगोश: Hindi consonants |
-| moon_phases | Long | Chaand roz shakal kyun badalta hai? |
-| hindi_ginti_1_10 | Long | Ek do teen: Hindi ginti 1 se 10 |
-| fish_breath | Short | Machhli paani mein saans kaise leti hai? |
-| ice_float | Short | Barf paani par kyun tairti hai? |
-| ant_line | Short | Cheentiyan line mein kyun chalti hain? |
+| hindi_vyanjan | Long | क से कबूतर, ख से खरगोश: Hindi consonants (resumed) |
+| dinosaurs | Long | Dinosaur kahan gaye? |
+| sunlight_time | Short | Sooraj ki roshni humein 8 minute purani milti hai! |
+| twinkle | Short | Taare timtimaate kyun hain? |
+| finger_wrinkle | Short | Paani mein ungliyan jhurridar kyun? |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).
@@ -67,11 +68,6 @@ Shorts were paused on 2026-12-16 and resumed on 2026-12-17 at the user's request
 
 | # | Slug | Hook (Hinglish) | Key fact to check |
 |---|---|---|---|
-| 5 | snake_tongue | Saanp baar baar jeebh kyun nikalta hai? | It collects smells for the Jacobson's organ in its mouth |
-| 8 | giraffe_neck | Giraffe ki lambi gardan mein kitni haddiyan? | 7 neck bones, same number as humans |
-| 9 | sunlight_time | Sooraj ki roshni humein 8 minute purani milti hai! | About 8 min 20 s from Sun to Earth |
-| 10 | twinkle | Taare timtimaate kyun hain? | Moving layers of air bend starlight; planets twinkle less |
-| 11 | finger_wrinkle | Paani mein ungliyan jhurridar kyun? | Nerves shrink blood vessels; may help grip wet things |
 | 12 | heartbeat | Dil ek din mein kitni baar dhadakta hai? | About 1 lakh beats a day |
 | 13 | shark_teeth | Shark ke daant baar baar kyun ugte hain? | Rows of new teeth move forward; thousands in a lifetime |
 | 14 | scorpion_glow | Bichhoo UV light mein chamakta hai! | Its outer layer fluoresces blue-green under UV |
@@ -103,7 +99,6 @@ Science explainers (18:00 IST):
 
 | # | Slug | Title idea | Chapters |
 |---|---|---|---|
-| 3 | dinosaurs | Dinosaur kahan gaye? | When they lived, kinds, asteroid, birds today |
 | 4 | eye | Aankh kaise dekhti hai? | Light, lens, retina, brain, colours |
 | 5 | airplane | Hawaai jahaaz hawa mein kaise udta hai? | Lift, wings, engines, take-off and landing |
 | 6 | electricity | Bijli hamare ghar tak kaise aati hai? | Power plant, wires, transformer, switch, safety |

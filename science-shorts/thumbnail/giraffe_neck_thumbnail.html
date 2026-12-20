@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+@font-face{font-family:"PopXB";src:url("../engine/fonts/Poppins-ExtraBold.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1080px;height:1920px;overflow:hidden;background:#8fb3d9;}
+/* a real giraffe standing tall against the sky (the 'tall' photo) */
+#photo{position:absolute;left:-1079px;top:0;width:2891px;height:1920px;background:url("../assets/giraffe_neck/tall.jpg") 0 0/100% 100%;
+  filter:saturate(1.2) contrast(1.1);}
+#shadeTop{position:absolute;left:0;right:0;top:0;height:420px;
+  background:linear-gradient(180deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.4) 62%,rgba(0,0,0,0) 100%);}
+#shadeBot{position:absolute;left:0;right:0;bottom:0;height:960px;
+  background:linear-gradient(0deg,rgba(0,0,0,.82),rgba(0,0,0,0));}
+.brand{position:absolute;left:64px;top:70px;font-family:"PopBlack";font-size:34px;letter-spacing:3px;color:#fff;
+  border-left:8px solid #FFD60A;padding-left:16px;line-height:1.05;}
+.brand small{display:block;font-family:"PopXB";font-size:18px;letter-spacing:4px;color:#d6dde6;}
+.head{position:absolute;left:0;right:0;top:1420px;text-align:center;font-family:"Anton";line-height:1.0;}
+.l3{display:inline-block;font-size:110px;color:#fff;background:#E0201B;padding:6px 38px 16px;
+  text-shadow:0 6px 0 rgba(0,0,0,.35);border-radius:14px;transform:rotate(-2deg);
+  box-shadow:0 10px 0 rgba(0,0,0,.45);}
+.pill{position:absolute;left:50%;transform:translateX(-50%);top:1730px;white-space:nowrap;
+  font-family:"PopBlack";font-size:50px;color:#111;background:#FFE08A;border:6px solid #000;border-radius:80px;
+  padding:14px 38px 10px;box-shadow:0 10px 0 rgba(0,0,0,.55);}
+.pill b{color:#1E6FD0;}
+.q{position:absolute;width:92px;height:92px;border-radius:50%;background:#FFD23F;border:6px solid #000;
+  font-family:"Anton";font-size:70px;line-height:92px;text-align:center;color:#111;box-shadow:0 7px 0 rgba(0,0,0,.5);}
+svg{position:absolute;overflow:visible;}
+</style></head>
+<body><div id="t">
+<div id="photo"></div>
+<div id="shadeTop"></div>
+<div id="shadeBot"></div>
+<!-- the big title (low, so the real head and neck stay clear): yellow-orange letters with a thick black outline -->
+<svg style="left:0;top:1120px;" width="1080" height="290" viewBox="0 0 1080 290">
+  <defs>
+    <linearGradient id="bt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF6D8"/><stop offset=".5" stop-color="#FFD23F"/><stop offset="1" stop-color="#F08A1E"/>
+    </linearGradient>
+  </defs>
+  <text x="540" y="250" text-anchor="middle" font-family="Anton" font-size="230" letter-spacing="12"
+        fill="rgba(0,0,0,.5)" transform="translate(0 10)">GIRAFFE</text>
+  <text x="540" y="250" text-anchor="middle" font-family="Anton" font-size="230" letter-spacing="12"
+        fill="url(#bt)" stroke="#000" stroke-width="16" stroke-linejoin="round" paint-order="stroke fill">GIRAFFE</text>
+</svg>
+<!-- question marks along the neck -->
+<div class="q" style="left:860px;top:560px;transform:rotate(8deg);">?</div>
+<div class="q" style="left:720px;top:690px;transform:rotate(-6deg);">?</div>
+<div class="q" style="left:560px;top:800px;transform:rotate(5deg);">?</div>
+<div class="head"><span class="l3">KITNI HADDIYAN?</span></div>
+<div class="brand">MASTI LAB<small>SCIENCE EXPLAINED</small></div>
+<div class="pill">Lambi gardan ka <b>raaz!</b></div>
+</div></body></html>

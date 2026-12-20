@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+@font-face{font-family:"PopXB";src:url("../engine/fonts/Poppins-ExtraBold.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0b1a26;}
+/* carp mouths at the water surface (the 'beg' photo), mouths in the middle of the frame */
+#photo{position:absolute;left:-600px;top:0;width:2560px;height:1920px;background:url("../assets/fish_breath/beg.jpg") 0 0/100% 100%;
+  filter:saturate(1.2) contrast(1.08);}
+#shadeTop{position:absolute;left:0;right:0;top:0;height:820px;
+  background:linear-gradient(180deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.48) 64%,rgba(0,0,0,0) 100%);}
+#shadeBot{position:absolute;left:0;right:0;bottom:0;height:460px;
+  background:linear-gradient(0deg,rgba(0,0,0,.75),rgba(0,0,0,0));}
+.brand{position:absolute;left:64px;top:70px;font-family:"PopBlack";font-size:34px;letter-spacing:3px;color:#fff;
+  border-left:8px solid #FFD60A;padding-left:16px;line-height:1.05;}
+.brand small{display:block;font-family:"PopXB";font-size:18px;letter-spacing:4px;color:#d6dde6;}
+.head{position:absolute;left:0;right:0;top:440px;text-align:center;font-family:"Anton";line-height:1.0;}
+.l3{display:inline-block;font-size:96px;color:#fff;background:#E0201B;padding:6px 34px 14px;
+  text-shadow:0 6px 0 rgba(0,0,0,.35);border-radius:14px;transform:rotate(-2deg);
+  box-shadow:0 10px 0 rgba(0,0,0,.45);}
+.pill{position:absolute;left:50%;transform:translateX(-50%);top:1730px;white-space:nowrap;
+  font-family:"PopBlack";font-size:50px;color:#111;background:#FFE08A;border:6px solid #000;border-radius:80px;
+  padding:14px 38px 10px;box-shadow:0 10px 0 rgba(0,0,0,.55);}
+.pill b{color:#1E6FD0;}
+.tag{position:absolute;font-family:"PopBlack";font-size:44px;color:#111;background:#FFD60A;border:5px solid #000;border-radius:16px;
+  padding:4px 22px 0;box-shadow:0 7px 0 rgba(0,0,0,.5);white-space:nowrap;}
+.card{position:absolute;border-radius:40px;background:rgba(14,12,10,.74);border:4px solid rgba(255,255,255,.35);
+  box-shadow:0 18px 30px rgba(0,0,0,.5);}
+svg{position:absolute;overflow:visible;}
+</style></head>
+<body><div id="t">
+<div id="photo"></div>
+<div id="shadeTop"></div>
+<div id="shadeBot"></div>
+<!-- the big title: aqua letters with a thick black outline -->
+<svg style="left:0;top:160px;" width="1080" height="290" viewBox="0 0 1080 290">
+  <defs>
+    <linearGradient id="bt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F2FDFF"/><stop offset=".5" stop-color="#7FE3FF"/><stop offset="1" stop-color="#1E9BE0"/>
+    </linearGradient>
+  </defs>
+  <text x="540" y="250" text-anchor="middle" font-family="Anton" font-size="240" letter-spacing="10"
+        textLength="880" lengthAdjust="spacingAndGlyphs"
+        fill="rgba(0,0,0,.5)" transform="translate(0 10)">MACHHLI</text>
+  <text x="540" y="250" text-anchor="middle" font-family="Anton" font-size="240" letter-spacing="10"
+        textLength="880" lengthAdjust="spacingAndGlyphs"
+        fill="url(#bt)" stroke="#000" stroke-width="16" stroke-linejoin="round" paint-order="stroke fill">MACHHLI</text>
+</svg>
+<div class="head"><span class="l3">SAANS KAISE LETI HAI?</span></div>
+<!-- water with dissolved oxygen -> the red gill threads -->
+<div class="card" style="left:60px;top:1090px;width:960px;height:380px;"></div>
+<svg style="left:60px;top:1090px;" width="960" height="380" viewBox="0 0 960 380">
+  <defs>
+    <radialGradient id="wt" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#9FE6FF"/><stop offset=".7" stop-color="#2EA8FF"/><stop offset="1" stop-color="#0B6FB8"/></radialGradient>
+  </defs>
+  <!-- a drop of water with O2 inside -->
+  <path d="M190 40 C 240 120 300 170 300 240 C 300 310 250 350 190 350 C 130 350 80 310 80 240 C 80 170 140 120 190 40 Z"
+        fill="url(#wt)" stroke="#000" stroke-width="8"/>
+  <g font-family="PopBlack" font-size="40" fill="#0B4F8A" text-anchor="middle">
+    <circle cx="160" cy="215" r="40" fill="#E9F8FF" stroke="#0B4F8A" stroke-width="6"/><text x="153" y="229">O</text><text x="176" y="240" font-size="22">2</text>
+    <circle cx="232" cy="290" r="34" fill="#E9F8FF" stroke="#0B4F8A" stroke-width="6"/><text x="226" y="302" font-size="34">O</text><text x="246" y="311" font-size="19">2</text>
+  </g>
+  <!-- arrow -->
+  <line x1="340" y1="195" x2="520" y2="195" stroke="#000" stroke-width="30" stroke-linecap="round"/>
+  <line x1="340" y1="195" x2="520" y2="195" stroke="#FFD60A" stroke-width="18" stroke-linecap="round"/>
+  <path d="M505 150 L 570 195 L 505 240 Z" fill="#FFD60A" stroke="#000" stroke-width="7" stroke-linejoin="round"/>
+  <!-- gill arches with thin red threads -->
+  <g stroke-linecap="round">
+    <g stroke="#E3343F" stroke-width="9">
+      <path d="M640 60 l 70 -6 M645 90 l 72 -2 M650 120 l 74 0 M654 150 l 74 2 M656 180 l 74 4 M656 210 l 74 6 M654 240 l 72 8 M650 270 l 70 10 M645 300 l 66 10 M640 330 l 60 10"/>
+      <path d="M740 60 l 70 -6 M745 90 l 72 -2 M750 120 l 74 0 M754 150 l 74 2 M756 180 l 74 4 M756 210 l 74 6 M754 240 l 72 8 M750 270 l 70 10 M745 300 l 66 10 M740 330 l 60 10"/>
+      <path d="M840 60 l 70 -6 M845 90 l 72 -2 M850 120 l 74 0 M854 150 l 74 2 M856 180 l 74 4 M856 210 l 74 6 M854 240 l 72 8 M850 270 l 70 10 M845 300 l 66 10 M840 330 l 60 10"/>
+    </g>
+    <g fill="none" stroke="#F6E3D6" stroke-width="18">
+      <path d="M636 40 Q 676 195 636 350"/><path d="M736 40 Q 776 195 736 350"/><path d="M836 40 Q 876 195 836 350"/>
+    </g>
+  </g>
+</svg>
+<div class="tag" style="left:80px;top:1035px;background:#BFE9FF;">GHULI HUI OXYGEN</div>
+<div class="tag" style="left:720px;top:1030px;transform:rotate(4deg);background:#E3343F;color:#fff;">GILLS!</div>
+<div class="brand">MASTI LAB<small>SCIENCE EXPLAINED</small></div>
+<div class="pill">Raaz: <b>laal galphade!</b></div>
+</div></body></html>

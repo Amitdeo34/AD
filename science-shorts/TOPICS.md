@@ -48,14 +48,15 @@ and in the description. A YouTube description must not contain `<` or `>` (write
 | giraffe_neck | Short | Giraffe ki lambi gardan mein kitni haddiyan? | 2026-12-20 |
 | hindi_vyanjan | Long | क से कबूतर, ख से खरगोश: Hindi varnamala vyanjan | 2026-12-23 |
 | sunlight_time | Short | Sooraj ki roshni humein 8 minute purani milti hai! | 2026-12-23 |
+| twinkle | Short | Taare timtimaate kyun hain? | 2026-12-23 |
+| dinosaurs | Long | Dinosaur kahan gaye? | 2026-12-23 |
 
 ## Building now
 Each goes to the earliest free slot of its kind once it passes review:
 | Slug | Format | Topic |
 |---|---|---|
-| dinosaurs | Long | Dinosaur kahan gaye? |
 | hindi_rhymes_lkg | Long | Hindi rhymes for LKG: 5 original chants (started 2026-12-23) |
-| twinkle | Short | Taare timtimaate kyun hain? |
+| eye | Long | Aankh kaise dekhti hai? (started 2026-12-23) |
 | finger_wrinkle | Short | Paani mein ungliyan jhurridar kyun? |
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).
@@ -96,7 +97,6 @@ Science explainers (18:00 IST):
 
 | # | Slug | Title idea | Chapters |
 |---|---|---|---|
-| 4 | eye | Aankh kaise dekhti hai? | Light, lens, retina, brain, colours |
 | 5 | airplane | Hawaai jahaaz hawa mein kaise udta hai? | Lift, wings, engines, take-off and landing |
 | 6 | electricity | Bijli hamare ghar tak kaise aati hai? | Power plant, wires, transformer, switch, safety |
 | 7 | ocean_deep | Samundar ki gehraai mein kya hai? | Zones, light, deep-sea animals, Mariana Trench |

@@ -46,19 +46,17 @@ and in the description. A YouTube description must not contain `<` or `>` (write
 | snake_tongue | Short | Saanp baar baar jeebh kyun nikaalta hai? | 2026-12-20 |
 | hindi_ginti_1_10 | Long | Ek do teen: Hindi ginti 1 se 10 | 2026-12-20 |
 | giraffe_neck | Short | Giraffe ki lambi gardan mein kitni haddiyan? | 2026-12-20 |
+| hindi_vyanjan | Long | क से कबूतर, ख से खरगोश: Hindi varnamala vyanjan | 2026-12-23 |
+| sunlight_time | Short | Sooraj ki roshni humein 8 minute purani milti hai! | 2026-12-23 |
 
 ## Building now
-
-Started 2026-12-20 10:36 UTC; each goes to the earliest free slot of its kind once it passes review:
-
+Each goes to the earliest free slot of its kind once it passes review:
 | Slug | Format | Topic |
 |---|---|---|
-| hindi_vyanjan | Long | क से कबूतर, ख से खरगोश: Hindi consonants (resumed) |
 | dinosaurs | Long | Dinosaur kahan gaye? |
-| sunlight_time | Short | Sooraj ki roshni humein 8 minute purani milti hai! |
+| hindi_rhymes_lkg | Long | Hindi rhymes for LKG: 5 original chants (started 2026-12-23) |
 | twinkle | Short | Taare timtimaate kyun hain? |
 | finger_wrinkle | Short | Paani mein ungliyan jhurridar kyun? |
-
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).
 
@@ -89,7 +87,6 @@ Never put other channels' or shows' names in titles or tags.
 
 | # | Slug | Title idea | Notes |
 |---|---|---|---|
-| 4 | hindi_rhymes_lkg | Original Hindi nursery chants for LKG | Original or clearly traditional lyrics only; no film songs |
 | 5 | colours | Rangon ke naam: real cheezon se seekho | Red apple, yellow banana, green leaf, guess game |
 | 6 | fruits_veg | Phal aur sabziyon ke naam (Hindi + English) | Real photos, guess by shape and colour |
 | 7 | vehicles | Gaadiyon ke naam aur awaaz | Real vehicles and real sounds (PD/CC0 only) |

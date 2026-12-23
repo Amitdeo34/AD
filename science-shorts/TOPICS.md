@@ -50,6 +50,7 @@ and in the description. A YouTube description must not contain `<` or `>` (write
 | sunlight_time | Short | Sooraj ki roshni humein 8 minute purani milti hai! | 2026-12-23 |
 | twinkle | Short | Taare timtimaate kyun hain? | 2026-12-23 |
 | dinosaurs | Long | Dinosaur kahan gaye? | 2026-12-23 |
+| finger_wrinkle | Short | Paani mein ungliyan jhurridar kyun? | 2026-12-24 |
 
 ## Building now
 Each goes to the earliest free slot of its kind once it passes review:
@@ -57,7 +58,9 @@ Each goes to the earliest free slot of its kind once it passes review:
 |---|---|---|
 | hindi_rhymes_lkg | Long | Hindi rhymes for LKG: 5 original chants (started 2026-12-23) |
 | eye | Long | Aankh kaise dekhti hai? (started 2026-12-23) |
-| finger_wrinkle | Short | Paani mein ungliyan jhurridar kyun? |
+| heartbeat | Short | Dil ek din mein kitni baar dhadakta hai? (started 2026-12-23) |
+| shark_teeth | Short | Shark ke daant baar baar kyun ugte hain? (started 2026-12-23) |
+| elephant_ears | Short | Haathi ke kaan itne bade kyun? (started 2026-12-23) |
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).
 
@@ -67,10 +70,7 @@ Shorts were paused on 2026-12-16 and resumed on 2026-12-17 at the user's request
 
 | # | Slug | Hook (Hinglish) | Key fact to check |
 |---|---|---|---|
-| 12 | heartbeat | Dil ek din mein kitni baar dhadakta hai? | About 1 lakh beats a day |
-| 13 | shark_teeth | Shark ke daant baar baar kyun ugte hain? | Rows of new teeth move forward; thousands in a lifetime |
 | 14 | scorpion_glow | Bichhoo UV light mein chamakta hai! | Its outer layer fluoresces blue-green under UV |
-| 15 | elephant_ears | Haathi ke kaan itne bade kyun? | Flapping ears cool the blood |
 | 16 | magnet | Magnet loha kaise kheenchta hai? | Aligned tiny magnetic regions (domains) |
 | 17 | volcano | Jwalamukhi kaise phatta hai? | Melted rock (magma) and gas push up through the crust |
 | 18 | green_leaf | Patte hare kyun hote hain? | Chlorophyll absorbs red and blue light, reflects green |

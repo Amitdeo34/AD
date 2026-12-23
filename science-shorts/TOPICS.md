@@ -51,16 +51,22 @@ and in the description. A YouTube description must not contain `<` or `>` (write
 | twinkle | Short | Taare timtimaate kyun hain? | 2026-12-23 |
 | dinosaurs | Long | Dinosaur kahan gaye? | 2026-12-23 |
 | finger_wrinkle | Short | Paani mein ungliyan jhurridar kyun? | 2026-12-24 |
+| hindi_rhymes_lkg | Long | Hindi Rhymes for Kids: 5 original chants (haathi, titli, baarish, bandar, chaand) | 2026-12-24 |
+| heartbeat | Short | Dil ek din mein kitni baar dhadakta hai? | 2026-12-24 |
+| eye | Long | Aankh kaise dekhti hai? | 2026-12-24 |
+| shark_teeth | Short | Shark ke daant baar baar kyun ugte hain? | 2026-12-24 |
+| elephant_ears | Short | Haathi ke kaan itne bade kyun? | 2026-12-24 |
 
 ## Building now
 Each goes to the earliest free slot of its kind once it passes review:
 | Slug | Format | Topic |
 |---|---|---|
-| hindi_rhymes_lkg | Long | Hindi rhymes for LKG: 5 original chants (started 2026-12-23) |
-| eye | Long | Aankh kaise dekhti hai? (started 2026-12-23) |
-| heartbeat | Short | Dil ek din mein kitni baar dhadakta hai? (started 2026-12-23) |
-| shark_teeth | Short | Shark ke daant baar baar kyun ugte hain? (started 2026-12-23) |
-| elephant_ears | Short | Haathi ke kaan itne bade kyun? (started 2026-12-23) |
+| colours | Long | Rangon ke naam: real cheezon se seekho (started 2026-12-23) |
+| airplane | Long | Hawaai jahaaz hawa mein kaise udta hai? (started 2026-12-23) |
+| volcano | Short | Jwalamukhi kaise phatta hai? (started 2026-12-23) |
+| magnet | Short | Magnet loha kaise kheenchta hai? (started 2026-12-23) |
+| scorpion_glow | Short | Bichhoo UV light mein chamakta hai! (started 2026-12-23) |
+
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).
 
@@ -70,9 +76,6 @@ Shorts were paused on 2026-12-16 and resumed on 2026-12-17 at the user's request
 
 | # | Slug | Hook (Hinglish) | Key fact to check |
 |---|---|---|---|
-| 14 | scorpion_glow | Bichhoo UV light mein chamakta hai! | Its outer layer fluoresces blue-green under UV |
-| 16 | magnet | Magnet loha kaise kheenchta hai? | Aligned tiny magnetic regions (domains) |
-| 17 | volcano | Jwalamukhi kaise phatta hai? | Melted rock (magma) and gas push up through the crust |
 | 18 | green_leaf | Patte hare kyun hote hain? | Chlorophyll absorbs red and blue light, reflects green |
 
 ## Long videos, next up
@@ -88,7 +91,6 @@ Never put other channels' or shows' names in titles or tags.
 
 | # | Slug | Title idea | Notes |
 |---|---|---|---|
-| 5 | colours | Rangon ke naam: real cheezon se seekho | Red apple, yellow banana, green leaf, guess game |
 | 6 | fruits_veg | Phal aur sabziyon ke naam (Hindi + English) | Real photos, guess by shape and colour |
 | 7 | vehicles | Gaadiyon ke naam aur awaaz | Real vehicles and real sounds (PD/CC0 only) |
 | 8 | body_parts | Hamare sharir ke hisse | Real photos, Hindi + English names |
@@ -97,7 +99,6 @@ Science explainers (18:00 IST):
 
 | # | Slug | Title idea | Chapters |
 |---|---|---|---|
-| 5 | airplane | Hawaai jahaaz hawa mein kaise udta hai? | Lift, wings, engines, take-off and landing |
 | 6 | electricity | Bijli hamare ghar tak kaise aati hai? | Power plant, wires, transformer, switch, safety |
 | 7 | ocean_deep | Samundar ki gehraai mein kya hai? | Zones, light, deep-sea animals, Mariana Trench |
 | 8 | rocket | Rocket antariksh tak kaise pahunchta hai? | Thrust, stages, orbit, ISRO missions |

@@ -64,13 +64,17 @@ and in the description. A YouTube description must not contain `<` or `>` (write
 | green_leaf | Short | Patte hare kyun hote hain? | 2026-12-25 |
 | zebra_stripes | Short | Zebra ki dhaariyan kyun hoti hain? | 2026-12-26 |
 | sea_salt | Short | Samundar ka paani khaara kyun? | 2026-12-26 |
+| fruits_veg | Long | Phal aur sabziyon ke naam, Hindi + English (16 items, quiz) | 2026-12-25 |
 
 ## Building now
 Each goes to the earliest free slot of its kind once it passes review:
 | Slug | Format | Topic |
 |---|---|---|
 | rocket | Long | Rocket antariksh tak kaise pahunchta hai? (started 2026-12-24) |
-| fruits_veg | Long | Phal aur sabziyon ke naam, Hindi + English (started 2026-12-24) |
+| chameleon | Short | Girgit rang kaise badalta hai? (started 2026-12-24) |
+| sneeze | Short | Chheenk kyun aati hai? (started 2026-12-24) |
+| penguin_fly | Short | Penguin ud kyun nahi sakte? (started 2026-12-24) |
+| vehicles | Long | Gaadiyon ke naam aur awaaz, real sounds (started 2026-12-24) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).
@@ -81,9 +85,12 @@ Shorts were paused on 2026-12-16 and resumed on 2026-12-17 at the user's request
 
 | # | Slug | Hook (Hinglish) | Key fact to check |
 |---|---|---|---|
-| 21 | chameleon | Girgit rang kaise badalta hai? | Skin cells (iridophores) with tiny crystals change spacing; mostly for signals and temperature |
-| 22 | sneeze | Chheenk kyun aati hai? | Reflex that clears the nose; eyes close by reflex |
-| 23 | penguin_fly | Penguin ud kyun nahi sakte? | Wings became flippers for swimming; dense bones |
+| 24 | bat_hang | Chamgaadad ulta kyun latakta hai? | Takes off by dropping; tendons lock the grip without effort (NPS, Smithsonian) |
+| 25 | spider_silk | Makdi ka jaala itna mazboot kyun? | Silk strength for its weight vs steel; how a web is spun (museum or university page) |
+| 26 | goosebumps | Rongte khade kyun hote hain? | Tiny muscles at hair roots pull hairs up in cold or fear (NIH, university) |
+| 27 | cat_eyes | Billi ki aankhein andhere mein kyun chamakti hain? | Tapetum lucidum reflects light back (veterinary school page) |
+| 28 | soap_bubble | Bulbule hamesha gol kyun hote hain? | Surface tension pulls into the smallest surface, a sphere (science museum) |
+| 29 | hummingbird | Sabse chhoti chidiya ke pankh kitni tez? | Wingbeats per second, hovering, flying backwards (Smithsonian) |
 
 ## Long videos, next up
 
@@ -98,7 +105,6 @@ Never put other channels' or shows' names in titles or tags.
 
 | # | Slug | Title idea | Notes |
 |---|---|---|---|
-| 7 | vehicles | Gaadiyon ke naam aur awaaz | Real vehicles and real sounds (PD/CC0 only) |
 | 8 | body_parts | Hamare sharir ke hisse | Real photos, Hindi + English names |
 
 Science explainers (18:00 IST):

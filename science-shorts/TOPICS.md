@@ -78,6 +78,7 @@ Each goes to the earliest free slot of its kind once it passes review:
 | electricity | Long | Bijli hamare ghar tak kaise aati hai? (started 2026-12-24) |
 | body_parts | Long | Hamare sharir ke hisse, Hindi + English, chhuo game (started 2026-12-24) |
 | birds | Long | Pakshiyon ke naam aur awaaz, Hindi + English, real sounds (started 2026-12-24) |
+| ocean_deep | Long | Samundar ki gehraai mein kya hai? Zones, deep-sea animals (started 2026-12-24) |
 | bat_hang | Short | Chamgaadad ulta kyun latakta hai? (started 2026-12-24) |
 | goosebumps | Short | Rongte khade kyun hote hain? (started 2026-12-24) |
 | cat_eyes | Short | Billi ki aankhen andhere mein kyun chamakti hain? (started 2026-12-24) |
@@ -117,5 +118,4 @@ Science explainers (18:00 IST):
 
 | # | Slug | Title idea | Chapters |
 |---|---|---|---|
-| 7 | ocean_deep | Samundar ki gehraai mein kya hai? | Zones, light, deep-sea animals, Mariana Trench |
 | 9 | brain | Hamara dimaag kaise kaam karta hai? | Neurons, senses, memory, sleep |

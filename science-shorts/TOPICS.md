@@ -66,16 +66,17 @@ and in the description. A YouTube description must not contain `<` or `>` (write
 | sea_salt | Short | Samundar ka paani khaara kyun? | 2026-12-26 |
 | fruits_veg | Long | Phal aur sabziyon ke naam, Hindi + English (16 items, quiz) | 2026-12-25 |
 | rocket | Long | Rocket antariksh tak kaise pahunchta hai? Thrust, orbit, ISRO | 2026-12-25 |
+| chameleon | Short | Girgit rang kaise badalta hai? | 2026-12-26 |
+| sneeze | Short | Chheenk kyun aati hai? | 2026-12-26 |
+| penguin_fly | Short | Penguin ud kyun nahi sakte? | 2026-12-27 |
 
 ## Building now
 Each goes to the earliest free slot of its kind once it passes review:
 | Slug | Format | Topic |
 |---|---|---|
-| chameleon | Short | Girgit rang kaise badalta hai? (started 2026-12-24) |
-| sneeze | Short | Chheenk kyun aati hai? (started 2026-12-24) |
-| penguin_fly | Short | Penguin ud kyun nahi sakte? (started 2026-12-24) |
 | vehicles | Long | Gaadiyon ke naam aur awaaz, real sounds (started 2026-12-24) |
 | electricity | Long | Bijli hamare ghar tak kaise aati hai? (started 2026-12-24) |
+| body_parts | Long | Hamare sharir ke hisse, Hindi + English, chhuo game (started 2026-12-24) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).
@@ -106,7 +107,11 @@ Never put other channels' or shows' names in titles or tags.
 
 | # | Slug | Title idea | Notes |
 |---|---|---|---|
-| 8 | body_parts | Hamare sharir ke hisse | Real photos, Hindi + English names |
+| 9 | birds | Pakshiyon ke naam aur awaaz | Real birds and real calls (PD/CC0/CC BY only), Indian birds |
+| 10 | shapes | Aakar: gol, chaukor, tikona | Shapes found in real objects (roti, window, samosa), quiz |
+| 11 | opposites | Ulte shabd: bada-chhota, garam-thanda | Real photo pairs, Hindi + English |
+| 12 | hindi_ginti_11_20 | Gyarah se bees: Hindi ginti 11 se 20 | Real objects counted, follows hindi_ginti_1_10 |
+| 13 | days_week | Hafte ke saat din | Sunday-Saturday in Hindi + English, a simple daily routine |
 
 Science explainers (18:00 IST):
 

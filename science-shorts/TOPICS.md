@@ -56,16 +56,21 @@ and in the description. A YouTube description must not contain `<` or `>` (write
 | eye | Long | Aankh kaise dekhti hai? | 2026-12-24 |
 | shark_teeth | Short | Shark ke daant baar baar kyun ugte hain? | 2026-12-24 |
 | elephant_ears | Short | Haathi ke kaan itne bade kyun? | 2026-12-24 |
+| colours | Long | Colours name for kids: 10 rang Hindi + English, real photos | 2026-12-24 |
+| airplane | Long | Hawaai jahaaz kaise udta hai? Lift, thrust, flaps | 2026-12-24 |
+| volcano | Short | Jwalamukhi kaise phatta hai? | 2026-12-25 |
+| magnet | Short | Magnet loha kaise kheenchta hai? | 2026-12-25 |
+| scorpion_glow | Short | Bichhoo UV light mein chamakta hai! | 2026-12-25 |
 
 ## Building now
 Each goes to the earliest free slot of its kind once it passes review:
 | Slug | Format | Topic |
 |---|---|---|
-| colours | Long | Rangon ke naam: real cheezon se seekho (started 2026-12-23) |
-| airplane | Long | Hawaai jahaaz hawa mein kaise udta hai? (started 2026-12-23) |
-| volcano | Short | Jwalamukhi kaise phatta hai? (started 2026-12-23) |
-| magnet | Short | Magnet loha kaise kheenchta hai? (started 2026-12-23) |
-| scorpion_glow | Short | Bichhoo UV light mein chamakta hai! (started 2026-12-23) |
+| rocket | Long | Rocket antariksh tak kaise pahunchta hai? (started 2026-12-24) |
+| fruits_veg | Long | Phal aur sabziyon ke naam, Hindi + English (started 2026-12-24) |
+| green_leaf | Short | Patte hare kyun hote hain? (started 2026-12-24) |
+| zebra_stripes | Short | Zebra ki dhaariyan kyun hoti hain? (started 2026-12-24) |
+| sea_salt | Short | Samundar ka paani khaara kyun? (started 2026-12-24) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).
@@ -76,7 +81,9 @@ Shorts were paused on 2026-12-16 and resumed on 2026-12-17 at the user's request
 
 | # | Slug | Hook (Hinglish) | Key fact to check |
 |---|---|---|---|
-| 18 | green_leaf | Patte hare kyun hote hain? | Chlorophyll absorbs red and blue light, reflects green |
+| 21 | chameleon | Girgit rang kaise badalta hai? | Skin cells (iridophores) with tiny crystals change spacing; mostly for signals and temperature |
+| 22 | sneeze | Chheenk kyun aati hai? | Reflex that clears the nose; eyes close by reflex |
+| 23 | penguin_fly | Penguin ud kyun nahi sakte? | Wings became flippers for swimming; dense bones |
 
 ## Long videos, next up
 
@@ -91,7 +98,6 @@ Never put other channels' or shows' names in titles or tags.
 
 | # | Slug | Title idea | Notes |
 |---|---|---|---|
-| 6 | fruits_veg | Phal aur sabziyon ke naam (Hindi + English) | Real photos, guess by shape and colour |
 | 7 | vehicles | Gaadiyon ke naam aur awaaz | Real vehicles and real sounds (PD/CC0 only) |
 | 8 | body_parts | Hamare sharir ke hisse | Real photos, Hindi + English names |
 
@@ -101,5 +107,4 @@ Science explainers (18:00 IST):
 |---|---|---|---|
 | 6 | electricity | Bijli hamare ghar tak kaise aati hai? | Power plant, wires, transformer, switch, safety |
 | 7 | ocean_deep | Samundar ki gehraai mein kya hai? | Zones, light, deep-sea animals, Mariana Trench |
-| 8 | rocket | Rocket antariksh tak kaise pahunchta hai? | Thrust, stages, orbit, ISRO missions |
 | 9 | brain | Hamara dimaag kaise kaam karta hai? | Neurons, senses, memory, sleep |

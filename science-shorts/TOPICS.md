@@ -77,6 +77,10 @@ Each goes to the earliest free slot of its kind once it passes review:
 | vehicles | Long | Gaadiyon ke naam aur awaaz, real sounds (started 2026-12-24) |
 | electricity | Long | Bijli hamare ghar tak kaise aati hai? (started 2026-12-24) |
 | body_parts | Long | Hamare sharir ke hisse, Hindi + English, chhuo game (started 2026-12-24) |
+| birds | Long | Pakshiyon ke naam aur awaaz, Hindi + English, real sounds (started 2026-12-24) |
+| bat_hang | Short | Chamgaadad ulta kyun latakta hai? (started 2026-12-24) |
+| goosebumps | Short | Rongte khade kyun hote hain? (started 2026-12-24) |
+| cat_eyes | Short | Billi ki aankhen andhere mein kyun chamakti hain? (started 2026-12-24) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).
@@ -87,10 +91,7 @@ Shorts were paused on 2026-12-16 and resumed on 2026-12-17 at the user's request
 
 | # | Slug | Hook (Hinglish) | Key fact to check |
 |---|---|---|---|
-| 24 | bat_hang | Chamgaadad ulta kyun latakta hai? | Takes off by dropping; tendons lock the grip without effort (NPS, Smithsonian) |
 | 25 | spider_silk | Makdi ka jaala itna mazboot kyun? | Silk strength for its weight vs steel; how a web is spun (museum or university page) |
-| 26 | goosebumps | Rongte khade kyun hote hain? | Tiny muscles at hair roots pull hairs up in cold or fear (NIH, university) |
-| 27 | cat_eyes | Billi ki aankhein andhere mein kyun chamakti hain? | Tapetum lucidum reflects light back (veterinary school page) |
 | 28 | soap_bubble | Bulbule hamesha gol kyun hote hain? | Surface tension pulls into the smallest surface, a sphere (science museum) |
 | 29 | hummingbird | Sabse chhoti chidiya ke pankh kitni tez? | Wingbeats per second, hovering, flying backwards (Smithsonian) |
 
@@ -107,7 +108,6 @@ Never put other channels' or shows' names in titles or tags.
 
 | # | Slug | Title idea | Notes |
 |---|---|---|---|
-| 9 | birds | Pakshiyon ke naam aur awaaz | Real birds and real calls (PD/CC0/CC BY only), Indian birds |
 | 10 | shapes | Aakar: gol, chaukor, tikona | Shapes found in real objects (roti, window, samosa), quiz |
 | 11 | opposites | Ulte shabd: bada-chhota, garam-thanda | Real photo pairs, Hindi + English |
 | 12 | hindi_ginti_11_20 | Gyarah se bees: Hindi ginti 11 se 20 | Real objects counted, follows hindi_ginti_1_10 |

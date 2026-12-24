@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- YouTube thumbnail (1280x720) for the long video "Gaadiyon ke naam aur awaaz: vehicle names and sounds in Hindi
+     and English" (Masti Lab).  node render_thumbnail.cjs vehicles_thumbnail.html out.png 1280 720
+     A dark road with yellow lane lines; on the left a big yellow diamond road sign on a post that asks "KAUN SI GAADI?";
+     on the right four real Wikimedia Commons photos in sign-like frames (a bus, an express train, a fire engine,
+     a helicopter). No drawn faces, no cartoons. Credits: episodes/vehicles_credits.txt. -->
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1280px;height:720px;overflow:hidden;
+  background:radial-gradient(ellipse 900px 520px at 28% 42%,#4A5160 0%,#30353E 60%,#23272E 100%);}
+/* lane lines and a road edge */
+#edge{position:absolute;left:0;top:676px;width:1280px;height:10px;background:#F2F2EE;}
+.dash{position:absolute;top:628px;height:16px;width:120px;background:#FFC72C;border-radius:3px;}
+/* the diamond sign */
+#post{position:absolute;left:256px;top:470px;width:26px;height:300px;background:linear-gradient(90deg,#9AA3AE,#C9D0D8 40%,#7D8691);}
+#dia{position:absolute;left:8px;top:18px;width:524px;height:524px;}
+#dia .sq{position:absolute;left:70px;top:70px;width:384px;height:384px;transform:rotate(45deg);border-radius:30px;
+  background:#FFC72C;border:16px solid #1F2430;box-shadow:0 0 0 10px #FFC72C,16px 22px 0 10px rgba(0,0,0,.35);box-sizing:border-box;}
+#dia .l1,#dia .l2{position:absolute;left:0;width:524px;text-align:center;font-family:"Anton";color:#1F2430;line-height:1;}
+#dia .l1{top:166px;font-size:84px;letter-spacing:2px;}
+#dia .l2{top:256px;font-size:112px;letter-spacing:1px;}
+#dia .l2 b{color:#E53935;font-weight:normal;}
+/* photo frames */
+.tile{position:absolute;width:348px;height:286px;border-radius:26px;background-color:#111;background-repeat:no-repeat;
+  box-sizing:border-box;border:10px solid #fff;box-shadow:0 0 0 9px var(--c),12px 18px 0 9px rgba(0,0,0,.4);}
+#a{left:548px;top:40px;--c:#1E8E3E;background-image:url("../assets/vehicles/p_bus.jpg");background-size:185%;background-position:8% 48%;}
+#b{left:912px;top:40px;--c:#6A3FB5;background-image:url("../assets/vehicles/p_train.jpg");background-size:230%;background-position:12% 62%;
+  filter:saturate(1.15);}
+#c{left:548px;top:356px;--c:#E53935;background-image:url("../assets/vehicles/p_fire.jpg");background-size:122%;background-position:42% 48%;}
+#d{left:912px;top:356px;--c:#1565C0;background-image:url("../assets/vehicles/p_heli.jpg");background-size:150%;background-position:62% 28%;}
+.pill{position:absolute;left:270px;top:574px;transform:translateX(-50%) rotate(-2deg);white-space:nowrap;font-family:"PopBlack";
+  font-size:44px;color:#fff;background:#E53935;border:7px solid #fff;border-radius:50px;padding:0 30px;line-height:1.4;
+  box-shadow:0 9px 0 rgba(0,0,0,.4);letter-spacing:1px;}
+</style></head>
+<body><div id="t">
+<div class="dash" style="left:20px"></div><div class="dash" style="left:260px"></div><div class="dash" style="left:500px"></div>
+<div class="dash" style="left:740px"></div><div class="dash" style="left:980px"></div><div class="dash" style="left:1220px"></div>
+<div id="edge"></div>
+<div id="post"></div>
+<div id="dia"><div class="sq"></div><div class="l1">KAUN SI</div><div class="l2">GAADI<b>?</b></div></div>
+<div class="tile" id="a"></div><div class="tile" id="b"></div><div class="tile" id="c"></div><div class="tile" id="d"></div>
+<div class="pill">HINDI + ENGLISH</div>
+</div></body></html>

@@ -61,6 +61,9 @@ and in the description. A YouTube description must not contain `<` or `>` (write
 | volcano | Short | Jwalamukhi kaise phatta hai? | 2026-12-25 |
 | magnet | Short | Magnet loha kaise kheenchta hai? | 2026-12-25 |
 | scorpion_glow | Short | Bichhoo UV light mein chamakta hai! | 2026-12-25 |
+| green_leaf | Short | Patte hare kyun hote hain? | 2026-12-25 |
+| zebra_stripes | Short | Zebra ki dhaariyan kyun hoti hain? | 2026-12-26 |
+| sea_salt | Short | Samundar ka paani khaara kyun? | 2026-12-26 |
 
 ## Building now
 Each goes to the earliest free slot of its kind once it passes review:
@@ -68,9 +71,6 @@ Each goes to the earliest free slot of its kind once it passes review:
 |---|---|---|
 | rocket | Long | Rocket antariksh tak kaise pahunchta hai? (started 2026-12-24) |
 | fruits_veg | Long | Phal aur sabziyon ke naam, Hindi + English (started 2026-12-24) |
-| green_leaf | Short | Patte hare kyun hote hain? (started 2026-12-24) |
-| zebra_stripes | Short | Zebra ki dhaariyan kyun hoti hain? (started 2026-12-24) |
-| sea_salt | Short | Samundar ka paani khaara kyun? (started 2026-12-24) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).

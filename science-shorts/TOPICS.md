@@ -65,16 +65,17 @@ and in the description. A YouTube description must not contain `<` or `>` (write
 | zebra_stripes | Short | Zebra ki dhaariyan kyun hoti hain? | 2026-12-26 |
 | sea_salt | Short | Samundar ka paani khaara kyun? | 2026-12-26 |
 | fruits_veg | Long | Phal aur sabziyon ke naam, Hindi + English (16 items, quiz) | 2026-12-25 |
+| rocket | Long | Rocket antariksh tak kaise pahunchta hai? Thrust, orbit, ISRO | 2026-12-25 |
 
 ## Building now
 Each goes to the earliest free slot of its kind once it passes review:
 | Slug | Format | Topic |
 |---|---|---|
-| rocket | Long | Rocket antariksh tak kaise pahunchta hai? (started 2026-12-24) |
 | chameleon | Short | Girgit rang kaise badalta hai? (started 2026-12-24) |
 | sneeze | Short | Chheenk kyun aati hai? (started 2026-12-24) |
 | penguin_fly | Short | Penguin ud kyun nahi sakte? (started 2026-12-24) |
 | vehicles | Long | Gaadiyon ke naam aur awaaz, real sounds (started 2026-12-24) |
+| electricity | Long | Bijli hamare ghar tak kaise aati hai? (started 2026-12-24) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).
@@ -111,6 +112,5 @@ Science explainers (18:00 IST):
 
 | # | Slug | Title idea | Chapters |
 |---|---|---|---|
-| 6 | electricity | Bijli hamare ghar tak kaise aati hai? | Power plant, wires, transformer, switch, safety |
 | 7 | ocean_deep | Samundar ki gehraai mein kya hai? | Zones, light, deep-sea animals, Mariana Trench |
 | 9 | brain | Hamara dimaag kaise kaam karta hai? | Neurons, senses, memory, sleep |

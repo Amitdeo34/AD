@@ -89,12 +89,18 @@ Each goes to the earliest free slot of its kind once it passes review:
 | spider_silk | Short | Makdi ka jaala itna mazboot kyun? (ready and uploaded; goes out 2026-12-28) |
 | soap_bubble | Short | Bulbule hamesha gol kyun hote hain? (ready and uploaded; goes out 2026-12-29) |
 | hummingbird | Short | Sabse chhoti chidiya ke pankh kitne tez? (ready and uploaded; goes out 2026-12-29) |
-| starfish | Short | Taarameen ka dimaag nahi, phir bhi kaise chalti hai? (started 2026-12-25) |
-| sunflower | Short | Surajmukhi sooraj ki taraf kyun ghoomta hai? (started 2026-12-25) |
-| kangaroo_pouch | Short | Kangaroo ka bachcha thaili mein kyun? (started 2026-12-25) |
-| nails_grow | Short | Nakhoon kaatne par dard kyun nahi hota? (started 2026-12-25) |
-| ant_strong | Short | Cheenti apne wazan se kitna zyada utha sakti hai? (started 2026-12-25) |
-| cricket_chirp | Short | Jhingur raat mein kyun bolta hai? (started 2026-12-25) |
+| starfish | Short | Taarameen ka dimaag nahi, phir bhi kaise chalti hai? (ready and uploaded; goes out 2026-12-29) |
+| sunflower | Short | Surajmukhi sooraj ki taraf kyun ghoomta hai? (ready and uploaded; goes out 2026-12-29) |
+| kangaroo_pouch | Short | Kangaroo ka bachcha thaili mein kyun rehta hai? (ready and uploaded; goes out 2026-12-30) |
+| nails_grow | Short | Nakhoon kaatne par dard kyun nahi hota? (ready and uploaded; goes out 2026-12-30) |
+| ant_strong | Short | Cheenti apne wazan se kitna zyada utha sakti hai? (ready and uploaded; goes out 2026-12-30) |
+| cricket_chirp | Short | Jhingur raat mein kyun bolta hai? (ready and uploaded; goes out 2026-12-30) |
+| camel_eyelash | Short | Oont ki do qataar palkein kyun? (started 2026-12-25) |
+| fish_sleep | Short | Machhli aankh khol kar kaise soti hai? (started 2026-12-25) |
+| tongue_taste | Short | Jeebh ko swaad kaise pata chalta hai? (started 2026-12-25) |
+| cow_chew | Short | Gaay din bhar jugaali kyun karti hai? (started 2026-12-25) |
+| mirror_flip | Short | Sheeshe mein daayan-baayan ulta kyun dikhta hai? (started 2026-12-25) |
+| frog_jump | Short | Mendhak itni lambi chhalaang kaise lagata hai? (started 2026-12-25) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).
@@ -106,12 +112,12 @@ From 2026-12-25 the user wants only Shorts for now: no new long-video builds unt
 
 | # | Slug | Hook (Hinglish) | Key fact to check |
 |---|---|---|---|
-| 36 | camel_eyelash | Oont ki do qataar palkein kyun? | Double eyelashes, closing nostrils in sandstorms (zoo) |
-| 37 | fish_sleep | Machhli aankh khol kar kaise soti hai? | No eyelids, resting states (aquarium, NOAA) |
-| 38 | tongue_taste | Jeebh ko swaad kaise pata chalta hai? | Taste buds all over the tongue; the "tongue map" is a myth (NIH) |
-| 39 | cow_chew | Gaay din bhar jugaali kyun karti hai? | Four-part stomach, chewing cud (agriculture university) |
-| 40 | mirror_flip | Sheeshe mein daayan-baayan ulta kyun dikhta hai? | Mirror reverses front-back, not left-right (physics department) |
-| 41 | frog_jump | Mendhak itni lambi chhalaang kaise lagata hai? | Long back legs, stored elastic energy (university study) |
+| 42 | snail_shell | Ghonghe ka ghar uske saath kaise badhta hai? | Shell grows from the edge (mantle), never swapped (museum) |
+| 43 | bee_dance | Madhumakkhi naach kar raasta kaise batati hai? | Waggle dance shows direction and distance (university) |
+| 44 | hair_white | Baal safed kyun ho jaate hain? | Hair stops getting melanin with age (NIH, dermatology body) |
+| 45 | sea_blue | Samundar neela kyun dikhta hai? | Water absorbs red light, scatters blue (NOAA) |
+| 46 | shadow_long | Shaam ko parchhai lambi kyun hoti hai? | Low sun angle makes long shadows (science museum) |
+| 47 | elephant_trunk | Haathi ki soond mein kitni maanspeshiyan? | Tens of thousands of muscle units, no bones (zoo, university) |
 
 ## Long videos, next up
 

@@ -101,9 +101,9 @@ Each goes to the earliest free slot of its kind once it passes review:
 | cow_chew | Short | Gaay din bhar jugaali kyun karti hai? (ready and uploaded; goes out 2026-12-31) |
 | mirror_flip | Short | Sheeshe mein daayan-baayan ulta kyun dikhta hai? (ready and uploaded; goes out 2026-12-31) |
 | frog_jump | Short | Mendhak itni lambi chhalaang kaise lagata hai? (ready and uploaded; goes out 2026-12-31) |
-| snail_shell | Short | Ghonghe ka ghar uske saath kaise badhta hai? (started 2026-12-25) |
-| bee_dance | Short | Madhumakkhi naach kar raasta kaise batati hai? (started 2026-12-25) |
-| hair_white | Short | Baal safed kyun ho jaate hain? (started 2026-12-25) |
+| snail_shell | Short | Ghonghe ka ghar uske saath kaise badhta hai? (ready and uploaded; goes out 2027-01-01) |
+| bee_dance | Short | Madhumakkhi naach kar raasta kaise batati hai? (ready and uploaded; goes out 2027-01-01) |
+| hair_white | Short | Baal safed kyun ho jaate hain? (ready and uploaded; goes out 2027-01-02) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).

@@ -83,10 +83,12 @@ and in the description. A YouTube description must not contain `<` or `>` (write
 Each goes to the earliest free slot of its kind once it passes review:
 | Slug | Format | Topic |
 |---|---|---|
-| opposites | Long | Ulte shabd: bada-chhota, garam-thanda, real photo pairs (started 2026-12-25) |
-| brain | Long | Hamara dimaag kaise kaam karta hai? (started 2026-12-25) |
-| hindi_ginti_11_20 | Long | Gyarah se bees: Hindi ginti 11 se 20, real objects (started 2026-12-25) |
-| days_week | Long | Hafte ke saat din, Hindi + English, din aur grah (started 2026-12-25) |
+| spider_silk | Short | Makdi ka jaala itna mazboot kyun? (started 2026-12-25) |
+| soap_bubble | Short | Bulbule hamesha gol kyun hote hain? (started 2026-12-25) |
+| hummingbird | Short | Sabse chhoti chidiya ke pankh kitne tez? (started 2026-12-25) |
+| yawn | Short | Ubaasi kyun aati hai? (started 2026-12-25) |
+| dolphin_sleep | Short | Dolphin sote kaise hain? (started 2026-12-25) |
+| woodpecker | Short | Kathfodwa ped par thak-thak kyun karta hai? (started 2026-12-25) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).
@@ -94,12 +96,16 @@ counting video, space facts, "Sharir ke andar safar" (journey inside the body).
 ## Shorts, next up
 
 Shorts were paused on 2026-12-16 and resumed on 2026-12-17 at the user's request.
+From 2026-12-25 the user wants only Shorts for now: no new long-video builds until they say so.
 
 | # | Slug | Hook (Hinglish) | Key fact to check |
 |---|---|---|---|
-| 25 | spider_silk | Makdi ka jaala itna mazboot kyun? | Silk strength for its weight vs steel; how a web is spun (museum or university page) |
-| 28 | soap_bubble | Bulbule hamesha gol kyun hote hain? | Surface tension pulls into the smallest surface, a sphere (science museum) |
-| 29 | hummingbird | Sabse chhoti chidiya ke pankh kitni tez? | Wingbeats per second, hovering, flying backwards (Smithsonian) |
+| 30 | starfish | Taarameen ka dimaag nahi, phir bhi kaise chalti hai? | Nerve ring, tube feet, regrowing arms (NOAA, aquarium) |
+| 31 | sunflower | Surajmukhi sooraj ki taraf kyun ghoomta hai? | Young plants track the sun, grown flowers face east (university study) |
+| 32 | kangaroo_pouch | Kangaroo ka bachcha thaili mein kyun? | Joey born tiny, grows in the pouch (zoo, museum) |
+| 33 | thunder_sound | Bijli pehle dikhti hai, garaj baad mein kyun? | Light faster than sound, counting seconds (NOAA, NWS) |
+| 34 | camel_eyelash | Oont ki do qataar palkein kyun? | Double eyelashes, closing nostrils in sandstorms (zoo) |
+| 35 | ant_strong | Cheenti apne wazan se kitna zyada utha sakti hai? | Carrying many times its own weight (university study) |
 
 ## Long videos, next up
 
@@ -114,6 +120,9 @@ Never put other channels' or shows' names in titles or tags.
 
 | # | Slug | Title idea | Notes |
 |---|---|---|---|
+| 11 | opposites | Ulte shabd: bada-chhota, garam-thanda | Real photo pairs, Hindi + English |
+| 12 | hindi_ginti_11_20 | Gyarah se bees: Hindi ginti 11 se 20 | Real objects counted, follows hindi_ginti_1_10 |
+| 13 | days_week | Hafte ke saat din | Days in Hindi + English, named after the Sun, Moon and planets |
 | 14 | flowers_names | Phoolon ke naam: gulaab, genda, kamal | 10 flowers, real photos, Hindi + English, smell/colour quiz |
 | 15 | months_year | Saal ke 12 mahine | January-December in Hindi + English, seasons and festivals per month |
 | 16 | wild_animals_names | Jungle ke jaanwaron ke naam | Real photos and clips, Hindi + English, where each lives; not the animal_sounds video |
@@ -123,6 +132,7 @@ Science explainers (18:00 IST):
 
 | # | Slug | Title idea | Chapters |
 |---|---|---|---|
+| 9 | brain | Hamara dimaag kaise kaam karta hai? | Neurons, parts, senses, memory, sleep, 10% myth |
 | 10 | chandrayaan | Chandrayaan chaand tak kaise pahuncha? | Launch, orbit raising, landing near the south pole, the rover; ISRO/PIB sources |
 | 11 | teeth | Doodh ke daant kyun girte hain? | Milk and adult teeth, enamel, brushing twice a day |
 | 12 | seed_to_plant | Beej se paudha kaise banta hai? | Seed parts, water, sprouting, roots and shoots, a bean-in-a-jar activity |

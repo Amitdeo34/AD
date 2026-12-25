@@ -69,19 +69,24 @@ and in the description. A YouTube description must not contain `<` or `>` (write
 | chameleon | Short | Girgit rang kaise badalta hai? | 2026-12-26 |
 | sneeze | Short | Chheenk kyun aati hai? | 2026-12-26 |
 | penguin_fly | Short | Penguin ud kyun nahi sakte? | 2026-12-27 |
+| body_parts | Long | Hamare sharir ke hisse, Hindi + English (14 parts, chhuo game, quiz) | 2026-12-25 |
+| vehicles | Long | Gaadiyon ke naam aur awaaz, Hindi + English, real sounds | 2026-12-25 |
+| electricity | Long | Bijli ghar tak kaise aati hai? Power plant se bulb tak | 2026-12-26 |
+| birds | Long | Pakshiyon ke naam aur awaaz, Hindi + English (15 birds, sound game, quiz) | 2026-12-26 |
+| ocean_deep | Long | Samundar ki gehraai mein kya hai? Zones, deep-sea animals, Matsya 6000 | 2026-12-26 |
+| shapes | Long | Aakar: gol, chaukor, tikona (8 shapes, real objects, quiz) | 2026-12-26 |
+| bat_hang | Short | Chamgaadad ulta kyun latakta hai? | 2026-12-27 |
+| goosebumps | Short | Rongte khade kyun hote hain? | 2026-12-27 |
+| cat_eyes | Short | Billi ki aankhen andhere mein kyun chamakti hain? | 2026-12-27 |
 
 ## Building now
 Each goes to the earliest free slot of its kind once it passes review:
 | Slug | Format | Topic |
 |---|---|---|
-| vehicles | Long | Gaadiyon ke naam aur awaaz, real sounds (started 2026-12-24) |
-| electricity | Long | Bijli hamare ghar tak kaise aati hai? (started 2026-12-24) |
-| body_parts | Long | Hamare sharir ke hisse, Hindi + English, chhuo game (started 2026-12-24) |
-| birds | Long | Pakshiyon ke naam aur awaaz, Hindi + English, real sounds (started 2026-12-24) |
-| ocean_deep | Long | Samundar ki gehraai mein kya hai? Zones, deep-sea animals (started 2026-12-24) |
-| bat_hang | Short | Chamgaadad ulta kyun latakta hai? (started 2026-12-24) |
-| goosebumps | Short | Rongte khade kyun hote hain? (started 2026-12-24) |
-| cat_eyes | Short | Billi ki aankhen andhere mein kyun chamakti hain? (started 2026-12-24) |
+| opposites | Long | Ulte shabd: bada-chhota, garam-thanda, real photo pairs (started 2026-12-25) |
+| brain | Long | Hamara dimaag kaise kaam karta hai? (started 2026-12-25) |
+| hindi_ginti_11_20 | Long | Gyarah se bees: Hindi ginti 11 se 20, real objects (started 2026-12-25) |
+| days_week | Long | Hafte ke saat din, Hindi + English, din aur grah (started 2026-12-25) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).
@@ -109,13 +114,16 @@ Never put other channels' or shows' names in titles or tags.
 
 | # | Slug | Title idea | Notes |
 |---|---|---|---|
-| 10 | shapes | Aakar: gol, chaukor, tikona | Shapes found in real objects (roti, window, samosa), quiz |
-| 11 | opposites | Ulte shabd: bada-chhota, garam-thanda | Real photo pairs, Hindi + English |
-| 12 | hindi_ginti_11_20 | Gyarah se bees: Hindi ginti 11 se 20 | Real objects counted, follows hindi_ginti_1_10 |
-| 13 | days_week | Hafte ke saat din | Sunday-Saturday in Hindi + English, a simple daily routine |
+| 14 | flowers_names | Phoolon ke naam: gulaab, genda, kamal | 10 flowers, real photos, Hindi + English, smell/colour quiz |
+| 15 | months_year | Saal ke 12 mahine | January-December in Hindi + English, seasons and festivals per month |
+| 16 | wild_animals_names | Jungle ke jaanwaron ke naam | Real photos and clips, Hindi + English, where each lives; not the animal_sounds video |
+| 17 | hindi_matra_aa | Aa ki matra: क से का | Real-word pictures (kaan, naak, aam), slow and clear, follows hindi_vyanjan |
 
 Science explainers (18:00 IST):
 
 | # | Slug | Title idea | Chapters |
 |---|---|---|---|
-| 9 | brain | Hamara dimaag kaise kaam karta hai? | Neurons, senses, memory, sleep |
+| 10 | chandrayaan | Chandrayaan chaand tak kaise pahuncha? | Launch, orbit raising, landing near the south pole, the rover; ISRO/PIB sources |
+| 11 | teeth | Doodh ke daant kyun girte hain? | Milk and adult teeth, enamel, brushing twice a day |
+| 12 | seed_to_plant | Beej se paudha kaise banta hai? | Seed parts, water, sprouting, roots and shoots, a bean-in-a-jar activity |
+| 13 | sound_travel | Awaaz kaise chalti hai? | Vibration, air, a paper-cup phone, echo, why space is silent |

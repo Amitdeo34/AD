@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- YouTube thumbnail (1280x720) for the long video "Aakar: gol, chaukor, tikona - shapes in Hindi and English" (Masti Lab).
+     node render_thumbnail.cjs shapes_thumbnail.html out.png 1280 720
+     A sky-to-lavender board with faint dashed shape outlines. Four real Wikimedia Commons photos cut out along the
+     object's own edge (a roti = circle, a samosa = triangle, a kite = diamond, a star lantern = star), each with a thick traced outline
+     in its shape colour and a white dashed "tracing" line. "YE KAUN SA AAKAR?" in ink with a white rim. -->
+<style>
+@font-face{font-family:"B2";src:url("../assets/hindi_swar/fonts/baloo-2-latin-800-normal.woff2");font-weight:800;}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1280px;height:720px;overflow:hidden;
+  background:radial-gradient(circle at 78% 18%,rgba(255,255,255,.55) 0,rgba(255,255,255,0) 38%),
+             linear-gradient(155deg,#BFE6FF 0%,#D9D0FF 55%,#F3C9F0 100%);}
+.ph{position:absolute;background-repeat:no-repeat;}
+svg{position:absolute;left:0;top:0;}
+.w{position:absolute;font-family:"B2";font-weight:800;line-height:.86;white-space:nowrap;color:#26215C;
+  -webkit-text-stroke:18px #fff;paint-order:stroke fill;text-shadow:0 10px 0 rgba(38,33,92,.22);}
+#w1{left:0;right:0;text-align:center;top:26px;font-size:100px;transform:rotate(-2deg);}
+#w2{left:0;right:0;text-align:center;top:112px;font-size:156px;transform:rotate(-2deg);color:#FF5A4E;}
+#w2 b{color:#2F6BFF;}
+</style></head><body>
+<div id="t">
+  <svg id="bg" width="1280" height="720"></svg>
+  <div class="w" id="w1">YE KAUN SA</div>
+  <div class="w" id="w2">AAKAR<b>?</b></div>
+  <svg id="fg" width="1280" height="720"></svg>
+</div>
+<script>
+// [photo, image w, h, scale, page x/y of the image's top-left, outline in image pixels, colour]
+const star = [[355,190],[640,290],[893,198],[852,410],[1055,575],[770,605],[655,915],[548,600],[222,607],[455,405]];
+const P = [
+  { src: '../assets/shapes/g_roti.jpg', w: 1280, h: 960, s: 0.38, ell: [535, 462, 492, 450], col: '#FF5A4E', at: [230, 500] },
+  { src: '../assets/shapes/t_samosa.jpg', w: 1280, h: 960, s: 0.80, poly: [[765, 95], [985, 437], [600, 410]], col: '#FFB800', at: [592, 555] },
+  { src: '../assets/shapes/d_kite.jpg', w: 1280, h: 1707, s: 0.76, poly: [[422, 810], [557, 952], [426, 1102], [270, 962]], col: '#00B5C8', at: [875, 515] },
+  { src: '../assets/shapes/s_lantern.jpg', w: 1280, h: 960, s: 0.33, poly: star, col: '#FF8A00', at: [1120, 490] },
+];
+const NS = 'http://www.w3.org/2000/svg', T = document.getElementById('t'), FG = document.getElementById('fg');
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
+// faint dashed outlines drifting in the background
+const BG = document.getElementById('bg');
+[['c', 120, 620, 70], ['t', 560, 70, 60], ['s', 1210, 690, 50], ['c', 1240, 40, 45], ['t', 40, 90, 50], ['s', 520, 690, 40]].forEach(([k, x, y, r]) => {
+  const a = { fill: 'none', stroke: 'rgba(38,33,92,.16)', 'stroke-width': 8, 'stroke-dasharray': '18 14', 'stroke-linecap': 'round' };
+  if (k === 'c') el('circle', { cx: x, cy: y, r, ...a }, BG);
+  else if (k === 't') el('polygon', { points: `${x},${y - r} ${x + r},${y + r * 0.8} ${x - r},${y + r * 0.8}`, ...a }, BG);
+  else el('rect', { x: x - r, y: y - r, width: 2 * r, height: 2 * r, ...a }, BG);
+});
+P.forEach((p, i) => {
+  // centre of the outline in image pixels -> placed at p.at on the page
+  let cx, cy;
+  if (p.ell) [cx, cy] = p.ell; else { cx = p.poly.reduce((a, q) => a + q[0], 0) / p.poly.length; cy = p.poly.reduce((a, q) => a + q[1], 0) / p.poly.length; }
+  const ox = p.at[0] - cx * p.s, oy = p.at[1] - cy * p.s, m = (q) => [ox + q[0] * p.s, oy + q[1] * p.s];
+  const d = document.createElement('div'); d.className = 'ph';
+  Object.assign(d.style, { left: ox + 'px', top: oy + 'px', width: p.w * p.s + 'px', height: p.h * p.s + 'px',
+    backgroundImage: `url("${p.src}")`, backgroundSize: '100% 100%', filter: 'saturate(1.18) contrast(1.06) brightness(1.04)' });
+  d.style.clipPath = p.ell ? `ellipse(${p.ell[2] * p.s}px ${p.ell[3] * p.s}px at ${p.ell[0] * p.s}px ${p.ell[1] * p.s}px)`
+                           : `polygon(${p.poly.map((q) => `${q[0] * p.s}px ${q[1] * p.s}px`).join(',')})`;
+  T.insertBefore(d, FG);
+  const shape = (attrs) => p.ell ? el('ellipse', { cx: ox + p.ell[0] * p.s, cy: oy + p.ell[1] * p.s, rx: p.ell[2] * p.s, ry: p.ell[3] * p.s, ...attrs }, FG)
+                                 : el('polygon', { points: p.poly.map((q) => m(q).join(',')).join(' '), 'stroke-linejoin': 'round', ...attrs }, FG);
+  shape({ fill: 'none', stroke: 'rgba(38,33,92,.30)', 'stroke-width': 30, transform: 'translate(8,12)' });
+  shape({ fill: 'none', stroke: '#fff', 'stroke-width': 30 });
+  shape({ fill: 'none', stroke: p.col, 'stroke-width': 18 });
+  shape({ fill: 'none', stroke: '#fff', 'stroke-width': 5, 'stroke-dasharray': '16 14', 'stroke-linecap': 'round' });
+});
+</script>
+</body></html>

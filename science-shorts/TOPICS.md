@@ -98,9 +98,9 @@ Each goes to the earliest free slot of its kind once it passes review:
 | camel_eyelash | Short | Oont ki do qataar palkein kyun? (started 2026-12-25) |
 | fish_sleep | Short | Machhli aankh khol kar kaise soti hai? (started 2026-12-25) |
 | tongue_taste | Short | Jeebh ko swaad kaise pata chalta hai? (started 2026-12-25) |
-| cow_chew | Short | Gaay din bhar jugaali kyun karti hai? (started 2026-12-25) |
-| mirror_flip | Short | Sheeshe mein daayan-baayan ulta kyun dikhta hai? (started 2026-12-25) |
-| frog_jump | Short | Mendhak itni lambi chhalaang kaise lagata hai? (started 2026-12-25) |
+| cow_chew | Short | Gaay din bhar jugaali kyun karti hai? (ready and uploaded; goes out 2026-12-31) |
+| mirror_flip | Short | Sheeshe mein daayan-baayan ulta kyun dikhta hai? (ready and uploaded; goes out 2026-12-31) |
+| frog_jump | Short | Mendhak itni lambi chhalaang kaise lagata hai? (ready and uploaded; goes out 2026-12-31) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).

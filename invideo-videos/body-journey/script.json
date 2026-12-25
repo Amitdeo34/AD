@@ -1,0 +1,218 @@
+{
+  "title": "Sharir ke andar safar | Journey inside the human body",
+  "channel": "Masti Lab",
+  "audience": "kids (made for kids: say subscribe, no bell)",
+  "format": "9:16, about 5 minutes",
+  "voice": {
+    "model": "sarvam_bulbul_v3",
+    "language": "hi-IN",
+    "enable_preprocessing": true,
+    "voice_id": "priya",
+    "note": "Voice 1 (Priya, female, upbeat) chosen by the user after hearing three samples."
+  },
+  "lines": [
+    {
+      "scene": "hook",
+      "roman": "Kya aap jaante ho? Aapke body ki saari blood vessels ko ek line mein jod do, to woh poori dharti ke do se zyada chakkar laga lengi!",
+      "hindi": "क्या आप जानते हो? आपके body की सारी blood vessels को एक line में जोड़ दो, तो वो पूरी धरती के दो से ज़्यादा चक्कर लगा लेंगी!",
+      "voice_seq": "44.1"
+    },
+    {
+      "scene": "hook",
+      "roman": "Aaj hum ek chhoti si nano-submarine mein baithkar, apne hi sharir ke andar safar karenge. Seat belt baandh lo... teen, do, ek... chhote ho jao!",
+      "hindi": "आज हम एक छोटी सी nano-submarine में बैठकर, अपने ही शरीर के अंदर सफ़र करेंगे। Seat belt बाँध लो... तीन, दो, एक... छोटे हो जाओ!",
+      "voice_seq": "45.1"
+    },
+    {
+      "scene": "mouth",
+      "roman": "Hum andar aaye muh se! Dekho, yeh hai jeebh. Is par hazaaron chhote-chhote taste buds hain, jo meetha, khatta, namkeen aur kadwa pehchaante hain.",
+      "hindi": "हम अंदर आए मुँह से! देखो, यह है जीभ। इस पर हज़ारों छोटे-छोटे taste buds हैं, जो मीठा, खट्टा, नमकीन और कड़वा पहचानते हैं।",
+      "voice_seq": "46.1"
+    },
+    {
+      "scene": "mouth",
+      "roman": "Aur yeh daant... yeh khaane ko chhote tukdon mein peeste hain, taaki pet ka kaam aasaan ho jaaye.",
+      "hindi": "और यह दाँत... यह खाने को छोटे टुकड़ों में पीसते हैं, ताकि पेट का काम आसान हो जाए।",
+      "voice_seq": "47.1"
+    },
+    {
+      "scene": "stomach",
+      "roman": "Ab hum fisal rahe hain food pipe se neeche... wheee! Aur pahunch gaye pet mein, yaani stomach mein.",
+      "hindi": "अब हम फिसल रहे हैं food pipe से नीचे... वीईई! और पहुँच गए पेट में, यानी stomach में।",
+      "voice_seq": "48.1"
+    },
+    {
+      "scene": "stomach",
+      "roman": "Yahaan ek bahut tez acid hai, jo khaane ko todta hai aur germs ko maar deta hai. Phir bhi pet khud ko nahi galata, kyunki uski deewar par mucus ki ek moti parat hoti hai.",
+      "hindi": "यहाँ एक बहुत तेज़ acid है, जो खाने को तोड़ता है और germs को मार देता है। फिर भी पेट खुद को नहीं गलाता, क्योंकि उसकी दीवार पर mucus की एक मोटी परत होती है।",
+      "voice_seq": "49.1"
+    },
+    {
+      "scene": "intestine",
+      "roman": "Agla stop: chhoti aant! Yeh lagbhag chhah meter lambi hai, ek giraffe jitni lambi! Phir bhi pet mein gol-gol lipti rehti hai.",
+      "hindi": "अगला stop: छोटी आँत! यह लगभग छह meter लंबी है, एक giraffe जितनी लंबी! फिर भी पेट में गोल-गोल लिपटी रहती है।",
+      "voice_seq": "50.1"
+    },
+    {
+      "scene": "intestine",
+      "roman": "Iski deewar par laakhon chhote ungliyon jaise villi hain. Yeh khaane ka poshan sokhkar khoon mein bhej dete hain. Chalo, hum bhi khoon mein kood jaate hain!",
+      "hindi": "इसकी दीवार पर लाखों छोटे उंगलियों जैसे villi हैं। यह खाने का पोषण सोखकर खून में भेज देते हैं। चलो, हम भी खून में कूद जाते हैं!",
+      "voice_seq": "51.1"
+    },
+    {
+      "scene": "blood",
+      "roman": "Waah! Yeh laal-laal gol cheezein hain red blood cells. Khoon ki ek chhoti si boond mein inhe gino, to yeh croron mein niklengi!",
+      "hindi": "वाह! यह लाल-लाल गोल चीज़ें हैं red blood cells। खून की एक छोटी सी बूँद में इन्हें गिनो, तो यह करोड़ों में निकलेंगी!",
+      "voice_seq": "52.1"
+    },
+    {
+      "scene": "blood",
+      "roman": "Inka kaam hai poore sharir tak oxygen pahunchana. Aur khoon poore sharir ka chakkar sirf lagbhag ek minute mein laga leta hai!",
+      "hindi": "इनका काम है पूरे शरीर तक oxygen पहुँचाना। और खून पूरे शरीर का चक्कर सिर्फ़ लगभग एक minute में लगा लेता है!",
+      "voice_seq": "53.1"
+    },
+    {
+      "scene": "blood",
+      "roman": "Arre, woh dekho... white blood cells! Yeh hamare sharir ke sipahi hain. Jaise hi koi germ andar aata hai, yeh use pakadkar khatam kar dete hain.",
+      "hindi": "अरे, वो देखो... white blood cells! यह हमारे शरीर के सिपाही हैं। जैसे ही कोई germ अंदर आता है, यह उसे पकड़कर खत्म कर देते हैं।",
+      "voice_seq": "54.1"
+    },
+    {
+      "scene": "kidney",
+      "roman": "Khoon ke saath behte-behte hum pahunch gaye kidneys ke paas. Yeh do hain, aur bilkul rajma ke daane jaisi dikhti hain!",
+      "hindi": "खून के साथ बहते-बहते हम पहुँच गए kidneys के पास। यह दो हैं, और बिल्कुल राजमा के दाने जैसी दिखती हैं!",
+      "voice_seq": "55.1"
+    },
+    {
+      "scene": "kidney",
+      "roman": "Yeh khoon ki safaai karti hain. Har din lagbhag ek sau assi litre khoon ka paani chhaankar, bekaar cheezon ko bahar nikaal deti hain.",
+      "hindi": "यह खून की सफ़ाई करती हैं। हर दिन लगभग एक सौ अस्सी litre खून का पानी छानकर, बेकार चीज़ों को बाहर निकाल देती हैं।",
+      "voice_seq": "56.1"
+    },
+    {
+      "scene": "heart",
+      "roman": "Dhak-dhak, dhak-dhak... yeh awaaz sun rahe ho? Hum pahunch gaye dil ke paas, yaani heart.",
+      "hindi": "धक-धक, धक-धक... यह आवाज़ सुन रहे हो? हम पहुँच गए दिल के पास, यानी heart।",
+      "voice_seq": "57.1"
+    },
+    {
+      "scene": "heart",
+      "roman": "Aapka dil aapki mutthi jitna bada hai, aur yeh ek din mein lagbhag ek laakh baar dhadakta hai... bina ruke, bina thake!",
+      "hindi": "आपका दिल आपकी मुट्ठी जितना बड़ा है, और यह एक दिन में लगभग एक लाख बार धड़कता है... बिना रुके, बिना थके!",
+      "voice_seq": "58.1"
+    },
+    {
+      "scene": "heart",
+      "roman": "Iske andar chaar kamre hain. Yeh pump ki tarah khoon ko poore sharir mein dhakelta hai.",
+      "hindi": "इसके अंदर चार कमरे हैं। यह pump की तरह खून को पूरे शरीर में धकेलता है।",
+      "voice_seq": "59.1"
+    },
+    {
+      "scene": "lungs",
+      "roman": "Ab chalte hain phephdon mein, yaani lungs mein. Jab aap saans lete ho, hawa in chhote-chhote gubbaron mein bhar jaati hai.",
+      "hindi": "अब चलते हैं फेफड़ों में, यानी lungs में। जब आप साँस लेते हो, हवा इन छोटे-छोटे गुब्बारों में भर जाती है।",
+      "voice_seq": "60.1"
+    },
+    {
+      "scene": "lungs",
+      "roman": "Inhe alveoli kehte hain, aur yeh croron mein hote hain! Agar inhe phaila do, to yeh ek badminton court jitni jagah gher lenge.",
+      "hindi": "इन्हें alveoli कहते हैं, और यह करोड़ों में होते हैं! अगर इन्हें फैला दो, तो यह एक badminton court जितनी जगह घेर लेंगे।",
+      "voice_seq": "61.1"
+    },
+    {
+      "scene": "lungs",
+      "roman": "Yahin par oxygen khoon mein jaati hai, aur carbon dioxide bahar nikalti hai. Hum din mein lagbhag bees hazaar baar saans lete hain!",
+      "hindi": "यहीं पर oxygen खून में जाती है, और carbon dioxide बाहर निकलती है। हम दिन में लगभग बीस हज़ार बार साँस लेते हैं!",
+      "voice_seq": "62.1"
+    },
+    {
+      "scene": "brain",
+      "roman": "Aur ab sabse khaas jagah... dimaag, yaani brain! Yeh hai poore sharir ka boss.",
+      "hindi": "और अब सबसे ख़ास जगह... दिमाग़, यानी brain! यह है पूरे शरीर का boss।",
+      "voice_seq": "63.1"
+    },
+    {
+      "scene": "brain",
+      "roman": "Iske andar lagbhag chhiyaasi billion neurons hain, yaani aath hazaar chhah sau crore! Yeh aapas mein bijli jaise signals bhejte hain.",
+      "hindi": "इसके अंदर लगभग छियासी billion neurons हैं, यानी आठ हज़ार छह सौ करोड़! यह आपस में बिजली जैसे signals भेजते हैं।",
+      "voice_seq": "64.1"
+    },
+    {
+      "scene": "brain",
+      "roman": "Kuch signals to chaar sau kilometre per ghante se bhi tez daudte hain... race car se bhi tez! Isiliye garam cheez chhoote hi aap turant haath hata lete ho.",
+      "hindi": "कुछ signals तो चार सौ kilometre per घंटे से भी तेज़ दौड़ते हैं... race car से भी तेज़! इसीलिए गरम चीज़ छूते ही आप तुरंत हाथ हटा लेते हो।",
+      "voice_seq": "65.1"
+    },
+    {
+      "scene": "eyes",
+      "roman": "Brain ke saath mil kar kaam karti hain aapki aankhen. Yeh camera ki tarah tasveer kheenchti hain, aur brain use samajhta hai.",
+      "hindi": "Brain के साथ मिलकर काम करती हैं आपकी आँखें। यह camera की तरह तस्वीर खींचती हैं, और brain उसे समझता है।",
+      "voice_seq": "66.1"
+    },
+    {
+      "scene": "eyes",
+      "roman": "Aap ek minute mein lagbhag pandrah se bees baar palak jhapakte ho, taaki aankhen saaf aur geeli rahein. Aur aapki aankhen laakhon alag-alag rang pehchaan sakti hain!",
+      "hindi": "आप एक minute में लगभग पंद्रह से बीस बार पलक झपकते हो, ताकि आँखें साफ़ और गीली रहें। और आपकी आँखें लाखों अलग-अलग रंग पहचान सकती हैं!",
+      "voice_seq": "67.1"
+    },
+    {
+      "scene": "bones",
+      "roman": "Hamare sharir ko seedha khada rakhti hai haddiyon ki team. Badon mein do sau chhah haddiyaan hoti hain, lekin chhote bachchon mein isse bhi zyada!",
+      "hindi": "हमारे शरीर को सीधा खड़ा रखती है हड्डियों की team। बड़ों में दो सौ छह हड्डियाँ होती हैं, लेकिन छोटे बच्चों में इससे भी ज़्यादा!",
+      "voice_seq": "68.1"
+    },
+    {
+      "scene": "bones",
+      "roman": "Kyunki badhte-badhte kuch haddiyaan aapas mein jud jaati hain.",
+      "hindi": "क्योंकि बढ़ते-बढ़ते कुछ हड्डियाँ आपस में जुड़ जाती हैं।",
+      "voice_seq": "69.1"
+    },
+    {
+      "scene": "bones",
+      "roman": "Aur haddiyon ko hilaati hain muscles. Hamare sharir mein chhah sau se bhi zyada muscles hain, jo humein chalne, koodne aur hansne mein madad karti hain!",
+      "hindi": "और हड्डियों को हिलाती हैं muscles। हमारे शरीर में छह सौ से भी ज़्यादा muscles हैं, जो हमें चलने, कूदने और हँसने में मदद करती हैं!",
+      "voice_seq": "70.1"
+    },
+    {
+      "scene": "skin",
+      "roman": "Ab ghar jaane ka samay! Hum bahar niklenge skin se. Pata hai, skin hamare sharir ka sabse bada organ hai?",
+      "hindi": "अब घर जाने का समय! हम बाहर निकलेंगे skin से। पता है, skin हमारे शरीर का सबसे बड़ा organ है?",
+      "voice_seq": "71.1"
+    },
+    {
+      "scene": "skin",
+      "roman": "Yeh hamein dhoop, dhool aur germs se bachaati hai. Teen, do, ek... aur hum wapas bade ho gaye!",
+      "hindi": "यह हमें धूप, धूल और germs से बचाती है। तीन, दो, एक... और हम वापस बड़े हो गए!",
+      "voice_seq": "72.1"
+    },
+    {
+      "scene": "outro",
+      "roman": "To dekha aapne? Aapka sharir ek kamaal ki machine hai. Iska khayal rakho: paani piyo, khoob khelo, achha khaana khao aur time par so jao.",
+      "hindi": "तो देखा आपने? आपका शरीर एक कमाल की machine है। इसका ख़्याल रखो: पानी पियो, ख़ूब खेलो, अच्छा खाना खाओ और time पर सो जाओ।",
+      "voice_seq": "73.1"
+    },
+    {
+      "scene": "outro",
+      "roman": "Aise hi mazedaar science safar ke liye, Masti Lab ko abhi subscribe karo. Milte hain agle safar par... bye bye!",
+      "hindi": "ऐसे ही मज़ेदार science सफ़र के लिए, Masti Lab को अभी subscribe करो। मिलते हैं अगले सफ़र पर... bye bye!",
+      "voice_seq": "74.1"
+    }
+  ],
+  "facts_checked": [
+    "Blood vessels in an adult total about 100,000 km; Earth's circumference is about 40,000 km, so more than two laps.",
+    "The tongue has thousands of taste buds (about 2,000 to 10,000).",
+    "The stomach wall is protected from its own acid by a mucus layer.",
+    "The small intestine is about 6 m long; an adult giraffe stands about 5 to 6 m tall.",
+    "One drop of blood holds hundreds of millions of red blood cells (about 5 million per microlitre).",
+    "Blood completes a full circuit of the body in about a minute at rest.",
+    "The heart is about the size of a fist and beats about 100,000 times a day.",
+    "The lungs hold hundreds of millions of alveoli, about 70 to 80 square metres in area, close to a doubles badminton court (82 m2).",
+    "An adult takes roughly 17,000 to 29,000 breaths a day, about 20,000.",
+    "The brain has about 86 billion neurons; the fastest nerve signals reach about 120 m/s, over 400 km/h.",
+    "Adults have 206 bones; babies have about 270 to 300, some of which fuse as they grow.",
+    "Skin is the body's largest organ.",
+    "Kidneys are bean shaped and filter about 180 litres of blood plasma a day.",
+    "People blink about 15 to 20 times a minute; the eye can tell apart about a million or more colours.",
+    "The body has more than 600 muscles."
+  ]
+}

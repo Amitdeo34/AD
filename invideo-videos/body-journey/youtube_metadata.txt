@@ -1,0 +1,55 @@
+YOUTUBE UPLOAD DETAILS - "Sharir ke andar safar" (kids science, 9:16, ~4 min 54 s)
+==========================================================================
+
+AUDIENCE
+- Made for kids: YES (set this in YouTube Studio > Audience before it goes public).
+- Because it is made for kids, the end card says only "Subscribe" (no bell icon).
+- Privacy: Public (or schedule it).
+- Best time: weekend morning, 9:00-10:00 IST (Saturday or Sunday).
+- Note: 9:16 and longer than 3 minutes, so YouTube treats it as a normal video, not a Short.
+
+TITLE (pick one)
+1. Sharir Ke Andar Safar! 🚀 Human Body Journey for Kids | Hindi Science | Masti Lab
+2. Body Ke Andar Kya Hota Hai? 🫀 Kids Science in Hindi | Human Body Facts
+3. Nano Submarine Se Sharir Ki Sair! 🧠❤️ Human Body for Kids (Hindi)
+
+DESCRIPTION
+Chalo ek chhoti si nano-submarine mein baithkar apne hi sharir ke andar safar karte hain! 🚀
+Is video mein bachche dekhenge ki muh, pet, aant, khoon, kidney, dil, phephde, dimaag, aankhen, haddiyaan aur skin kaise kaam karte hain, mazedaar facts ke saath.
+
+⏱️ Chapters
+0:00 Kya aap jaante ho? (blood vessels)
+0:19 Muh, jeebh aur daant
+0:37 Food pipe aur pet (stomach)
+0:59 Chhoti aant aur villi
+1:21 Khoon: red aur white blood cells
+1:52 Kidneys - khoon ki safaai
+2:12 Dil (heart)
+2:34 Phephde (lungs) aur alveoli
+3:02 Dimaag (brain) aur neurons
+3:29 Aankhen (eyes)
+3:50 Haddiyaan aur muscles
+4:15 Skin - sabse bada organ
+4:30 Healthy rehne ke tips
+
+🧠 Aaj ke mazedaar facts
+• Body ki saari blood vessels jod do to dharti ke 2 se zyada chakkar!
+• Chhoti aant lagbhag 6 meter lambi hoti hai.
+• Dil ek din mein lagbhag 1 lakh baar dhadakta hai.
+• Badon mein 206 haddiyaan hoti hain, bachchon mein usse bhi zyada.
+
+👍 Video achha laga? Masti Lab ko SUBSCRIBE karo aur naye science safar dekho!
+
+#kidsscience #humanbody #hindiscience #sciencefacts #mastilab #bachonkevideo
+
+TAGS (comma separated)
+human body for kids, human body in hindi, science for kids hindi, kids science video, sharir ke andar, body ke andar kya hota hai, human body journey, how body works for kids, digestive system for kids, heart for kids hindi, lungs for kids, brain facts for kids, blood cells for kids, bachon ke liye science, hindi kids learning, educational video for kids, Masti Lab
+
+CATEGORY: Education
+LANGUAGE: Hindi
+CAPTIONS: Roman Hinglish captions are burned into the video.
+THUMBNAIL: out/final/thumbnail-sharir-ke-andar-safar-1280x720.jpg (1280x720 JPG, 164 KB).
+  The nano-submarine racing through a glowing red blood vessel, big text "SHARIR KE / ANDAR / SAFAR!",
+  small "Masti Lab Science" badge. Background: invideo seq-78.1 (seedream_5_5, 16:9 2K).
+  Re-render: thumbnail/thumbnail.html with node thumbnail/render_thumbnail.cjs (edit the text in the HTML).
+  Attached to the vidIQ YouTube draft, so it goes up with the video.

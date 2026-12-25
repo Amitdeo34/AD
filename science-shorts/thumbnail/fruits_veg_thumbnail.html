@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- YouTube thumbnail (1280x720) for the long video "Phal aur sabziyon ke naam: fruits and vegetables in Hindi and
+     English" (Masti Lab).  node render_thumbnail.cjs fruits_veg_thumbnail.html out.png 1280 720
+     A green-and-white market awning over a sunny stall; real Wikimedia Commons photos cut out along their masks
+     (red carrots, a banana, an apple, grapes, a cauliflower, a brinjal) heaped at the front; a kraft price tag
+     hanging from the awning with "PHAL AUR SABZI!" and a red "QUIZ!" seal. No drawn faces, no cartoons. -->
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1280px;height:720px;overflow:hidden;
+  background:radial-gradient(circle at 28% 40%,#FFF6C8 0,#FFE170 34%,#FFC531 62%,#F59E0B 100%);}
+#rays{position:absolute;left:-400px;top:-500px;width:2000px;height:2000px;opacity:.22;
+  background:repeating-conic-gradient(from 0deg at 50% 50%,#fff 0 7deg,transparent 7deg 18deg);
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 0 30%,transparent 62%);}
+#awn{position:absolute;left:0;top:0;width:1280px;height:92px;
+  background:repeating-linear-gradient(90deg,#2E9E4F 0 64px,#FFFDF6 64px 128px);
+  box-shadow:0 8px 0 rgba(20,60,30,.25);}
+#scal{position:absolute;left:0;top:88px;width:1280px;height:34px;
+  background:radial-gradient(circle at 32px 0,#2E9E4F 0 31px,transparent 32px) 0 0/128px 34px repeat-x,
+             radial-gradient(circle at 96px 0,#FFFDF6 0 31px,transparent 32px) 0 0/128px 34px repeat-x;
+  filter:drop-shadow(0 6px 0 rgba(20,60,30,.22));}
+#rope{position:absolute;left:330px;top:86px;width:8px;height:96px;background:#7A5230;border-radius:4px;transform:rotate(-6deg);transform-origin:top;}
+#tag{position:absolute;left:46px;top:150px;width:640px;height:356px;transform:rotate(-6deg);transform-origin:300px 0;}
+#tag .body{position:absolute;inset:0;background:linear-gradient(160deg,#E9C48E,#D7A866);border:10px solid #FFFDF6;
+  border-radius:34px 34px 34px 34px;box-shadow:0 14px 0 rgba(60,35,10,.35),0 26px 46px rgba(60,35,10,.35);}
+#tag .band{position:absolute;left:10px;right:10px;top:10px;height:46px;background:#2E9E4F;border-radius:24px 24px 0 0;}
+#tag .hole{position:absolute;left:286px;top:20px;width:30px;height:30px;border-radius:50%;background:#FFE170;border:7px solid #FFFDF6;}
+#tag .l1,#tag .l2{position:absolute;left:0;width:640px;text-align:center;font-family:"Anton";line-height:1;color:#1E3D2A;
+  -webkit-text-stroke:0;letter-spacing:2px;}
+#tag .l1{top:74px;font-size:132px;}
+#tag .l2{top:206px;font-size:136px;color:#E5412D;text-shadow:0 7px 0 rgba(60,35,10,.30);}
+#tag .l1{text-shadow:0 7px 0 rgba(60,35,10,.30);}
+#seal{position:absolute;left:548px;top:418px;width:200px;height:200px;border-radius:50%;background:#E5412D;border:10px solid #FFFDF6;
+  box-shadow:0 10px 0 rgba(90,20,10,.35);transform:rotate(12deg);display:flex;align-items:center;justify-content:center;
+  font-family:"Anton";font-size:72px;color:#fff;letter-spacing:2px;}
+#seal::before{content:"";position:absolute;inset:12px;border-radius:50%;border:5px dashed rgba(255,255,255,.75);}
+svg{position:absolute;left:0;top:0;}
+</style></head>
+<body><div id="t">
+<div id="rays"></div>
+<svg width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="10" dy="16" stdDeviation="9" flood-color="#3A2A0A" flood-opacity=".38"/></filter>
+    <!-- each cut-out: the photo, masked by its own white-on-black mask (SVG masks use luminance) -->
+    <mask id="m_gobhi" maskUnits="userSpaceOnUse"><image href="../assets/fruits_veg/gobhi_m.jpg" x="860" y="118" width="440" height="330" preserveAspectRatio="xMidYMid meet"/></mask>
+    <mask id="m_baingan" maskUnits="userSpaceOnUse"><image href="../assets/fruits_veg/baingan_m.jpg" x="1060" y="330" width="300" height="390" preserveAspectRatio="xMidYMid meet"/></mask>
+    <mask id="m_angoor" maskUnits="userSpaceOnUse"><image href="../assets/fruits_veg/angoor_m.jpg" x="740" y="320" width="330" height="300" preserveAspectRatio="xMidYMid meet"/></mask>
+    <mask id="m_gaajar" maskUnits="userSpaceOnUse"><image href="../assets/fruits_veg/gaajar_m.jpg" x="-40" y="470" width="440" height="330" preserveAspectRatio="xMidYMid meet"/></mask>
+    <mask id="m_kela" maskUnits="userSpaceOnUse"><image href="../assets/fruits_veg/kela_m.jpg" x="250" y="505" width="430" height="290" preserveAspectRatio="xMidYMid meet"/></mask>
+    <mask id="m_seb" maskUnits="userSpaceOnUse"><image href="../assets/fruits_veg/seb_m.jpg" x="640" y="480" width="250" height="230" preserveAspectRatio="xMidYMid meet"/></mask>
+  </defs>
+  <g filter="url(#sh)"><image href="../assets/fruits_veg/gobhi.jpg" x="860" y="118" width="440" height="330" preserveAspectRatio="xMidYMid meet" mask="url(#m_gobhi)"/></g>
+  <g filter="url(#sh)" transform="rotate(8 1210 525)"><image href="../assets/fruits_veg/baingan.jpg" x="1060" y="330" width="300" height="390" preserveAspectRatio="xMidYMid meet" mask="url(#m_baingan)"/></g>
+  <g filter="url(#sh)"><image href="../assets/fruits_veg/angoor.jpg" x="740" y="320" width="330" height="300" preserveAspectRatio="xMidYMid meet" mask="url(#m_angoor)"/></g>
+  <g filter="url(#sh)" transform="rotate(-10 180 635)"><image href="../assets/fruits_veg/gaajar.jpg" x="-40" y="470" width="440" height="330" preserveAspectRatio="xMidYMid meet" mask="url(#m_gaajar)"/></g>
+  <g filter="url(#sh)" transform="rotate(-4 465 650)"><image href="../assets/fruits_veg/kela.jpg" x="250" y="505" width="430" height="290" preserveAspectRatio="xMidYMid meet" mask="url(#m_kela)"/></g>
+  <g filter="url(#sh)"><image href="../assets/fruits_veg/seb.jpg" x="640" y="480" width="250" height="230" preserveAspectRatio="xMidYMid meet" mask="url(#m_seb)"/></g>
+</svg>
+<div id="awn"></div><div id="scal"></div>
+<div id="rope"></div>
+<div id="tag"><div class="body"></div><div class="band"></div><div class="hole"></div>
+  <div class="l1">PHAL AUR</div><div class="l2">SABZI!</div></div>
+<div id="seal">QUIZ!</div>
+</div></body></html>

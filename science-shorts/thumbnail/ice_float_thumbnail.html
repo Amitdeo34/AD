@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+@font-face{font-family:"PopXB";src:url("../engine/fonts/Poppins-ExtraBold.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1080px;height:1920px;overflow:hidden;background:#06121f;}
+/* the NOAA iceberg photo: the part under the water shows (the 'berg' photo), the iceberg in the middle of the frame */
+#photo{position:absolute;left:-880px;top:0;width:2966px;height:1920px;background:url("../assets/ice_float/berg.jpg") 0 0/100% 100%;
+  filter:saturate(1.2) contrast(1.08);}
+#shadeTop{position:absolute;left:0;right:0;top:0;height:820px;
+  background:linear-gradient(180deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.48) 64%,rgba(0,0,0,0) 100%);}
+#shadeBot{position:absolute;left:0;right:0;bottom:0;height:460px;
+  background:linear-gradient(0deg,rgba(0,0,0,.75),rgba(0,0,0,0));}
+.brand{position:absolute;left:64px;top:70px;font-family:"PopBlack";font-size:34px;letter-spacing:3px;color:#fff;
+  border-left:8px solid #FFD60A;padding-left:16px;line-height:1.05;}
+.brand small{display:block;font-family:"PopXB";font-size:18px;letter-spacing:4px;color:#d6dde6;}
+.head{position:absolute;left:0;right:0;top:440px;text-align:center;font-family:"Anton";line-height:1.0;}
+.l3{display:inline-block;font-size:84px;color:#fff;background:#E0201B;padding:6px 34px 14px;
+  text-shadow:0 6px 0 rgba(0,0,0,.35);border-radius:14px;transform:rotate(-2deg);
+  box-shadow:0 10px 0 rgba(0,0,0,.45);}
+.pill{position:absolute;left:50%;transform:translateX(-50%);top:1730px;white-space:nowrap;
+  font-family:"PopBlack";font-size:50px;color:#111;background:#FFE08A;border:6px solid #000;border-radius:80px;
+  padding:14px 38px 10px;box-shadow:0 10px 0 rgba(0,0,0,.55);}
+.pill b{color:#1E6FD0;}
+.tag{position:absolute;font-family:"PopBlack";font-size:44px;color:#111;background:#FFD60A;border:5px solid #000;border-radius:16px;
+  padding:4px 22px 0;box-shadow:0 7px 0 rgba(0,0,0,.5);white-space:nowrap;}
+.card{position:absolute;border-radius:40px;background:rgba(14,12,10,.74);border:4px solid rgba(255,255,255,.35);
+  box-shadow:0 18px 30px rgba(0,0,0,.5);}
+svg{position:absolute;overflow:visible;}
+</style></head>
+<body><div id="t">
+<div id="photo"></div>
+<div id="shadeTop"></div>
+<div id="shadeBot"></div>
+<!-- the big title: icy white-blue letters with a thick black outline -->
+<svg style="left:0;top:160px;" width="1080" height="290" viewBox="0 0 1080 290">
+  <defs>
+    <linearGradient id="bt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#CFF1FF"/><stop offset="1" stop-color="#5BC8F5"/>
+    </linearGradient>
+  </defs>
+  <text x="540" y="250" text-anchor="middle" font-family="Anton" font-size="250" letter-spacing="16"
+        fill="rgba(0,0,0,.5)" transform="translate(0 10)">BARF</text>
+  <text x="540" y="250" text-anchor="middle" font-family="Anton" font-size="250" letter-spacing="16"
+        fill="url(#bt)" stroke="#000" stroke-width="16" stroke-linejoin="round" paint-order="stroke fill">BARF</text>
+</svg>
+<div class="head"><span class="l3">PAANI PAR KYUN TAIRTI?</span></div>
+<!-- the water line and the 1 : 9 split -->
+<svg style="left:0;top:0;" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <line x1="20" y1="1062" x2="1060" y2="1062" stroke="#000" stroke-width="14" stroke-dasharray="40 22" opacity=".55"/>
+  <line x1="20" y1="1062" x2="1060" y2="1062" stroke="#FFFFFF" stroke-width="8" stroke-dasharray="40 22"/>
+</svg>
+<div class="tag" style="left:70px;top:930px;background:#FFFFFF;">1 HISSA UPAR</div>
+<div class="tag" style="left:560px;top:1500px;transform:rotate(-3deg);background:#5BE7FF;">9 HISSE NEECHE!</div>
+<div class="brand">MASTI LAB<small>SCIENCE EXPLAINED</small></div>
+<div class="pill">Raaz: <b>barf halki hai!</b></div>
+</div></body></html>

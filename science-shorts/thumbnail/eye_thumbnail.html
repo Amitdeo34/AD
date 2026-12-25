@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- YouTube thumbnail (1280x720) for the long video "Aankh kaise dekhti hai?".
+     node render_thumbnail.cjs eye_thumbnail.html out.png 1280 720
+     Real photos only (Wikimedia Commons, see episodes/eye_credits.txt): a close-up of a brown iris and pupil
+     ("Iris (49597764638)", CC BY 2.0) and a cat's eye with a slit pupil (CC0), with a "?". No face is shown. -->
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+@font-face{font-family:"PopXB";src:url("../engine/fonts/Poppins-ExtraBold.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1280px;height:720px;overflow:hidden;background:#120d06;}
+.bg{position:absolute;left:-230px;top:-210px;width:1520px;filter:saturate(1.18) contrast(1.1) brightness(1.06);}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 40%,rgba(0,0,0,.6) 62%,rgba(0,0,0,.82) 100%),
+  radial-gradient(ellipse at 28% 52%,rgba(0,0,0,0) 45%,rgba(0,0,0,.45) 100%);}
+.head{position:absolute;right:44px;top:30px;font-family:"Anton";line-height:.94;text-align:right;}
+.l{display:block;paint-order:stroke fill;-webkit-text-stroke:13px #000;text-shadow:0 9px 0 rgba(0,0,0,.55);}
+.l1{font-size:150px;color:#fff;letter-spacing:3px;}
+.l2{font-size:150px;color:#FFD23F;margin-top:2px;}
+.l3{font-size:150px;color:#FFD23F;}
+.disc{position:absolute;right:58px;bottom:40px;width:180px;height:180px;border-radius:50%;overflow:hidden;
+  box-shadow:0 0 0 7px #5EE6B0,0 10px 26px rgba(0,0,0,.7);background:#333;}
+.disc img{position:absolute;left:-164px;top:-160px;width:480px;}
+.q{position:absolute;right:236px;bottom:56px;font-family:"Anton";font-size:140px;line-height:1;color:#5EE6B0;
+  paint-order:stroke fill;-webkit-text-stroke:11px #000;text-shadow:0 7px 0 rgba(0,0,0,.5);transform:rotate(-10deg);}
+.brand{position:absolute;left:44px;bottom:26px;font-family:"PopBlack";font-size:30px;letter-spacing:3px;color:#fff;
+  border-left:7px solid #FFD23F;padding-left:14px;line-height:1.05;text-shadow:0 3px 6px rgba(0,0,0,.8);}
+.brand small{display:block;font-family:"PopXB";font-size:14px;letter-spacing:4px;color:#ffe9c4;}
+</style></head>
+<body><div id="t">
+<img class="bg" src="../assets/eye/iris.jpg">
+<div class="shade"></div>
+<div class="head">
+  <span class="l l1">AANKH</span>
+  <span class="l l2">KAISE</span>
+  <span class="l l3">DEKHTI?</span>
+</div>
+<div class="q">?</div>
+<div class="disc"><img src="../assets/eye/cat.jpg"></div>
+<div class="brand">MASTI LAB<small>MAZEDAAR SCIENCE</small></div>
+</div></body></html>

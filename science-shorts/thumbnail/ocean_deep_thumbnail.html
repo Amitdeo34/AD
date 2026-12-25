@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- YouTube thumbnail (1280x720) for the long video "Samundar ki gehraai mein kya hai?".
+     node render_thumbnail.cjs ocean_deep_thumbnail.html out.png 1280 720
+     One real deep-sea photo: a dumbo octopus filmed by NOAA's robot vehicle Deep Discoverer (NOAA Ocean Exploration,
+     "Dumbo Octopus", 2019 Southeastern U.S. Deep-sea Exploration, public domain; see episodes/ocean_deep_credits.txt),
+     with sonar rings like the video's depth meter, a drawn depth gauge on the left going from bright 0 m down to dark
+     11 km, and three words. -->
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+@font-face{font-family:"PopXB";src:url("../engine/fonts/Poppins-ExtraBold.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1280px;height:720px;overflow:hidden;background:#021226;}
+.bg{position:absolute;left:-250px;top:-150px;width:1650px;filter:saturate(1.25) contrast(1.12) brightness(1.08);}
+.shade{position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(1,8,22,.94) 0%,rgba(1,8,22,.82) 30%,rgba(1,8,22,.25) 52%,rgba(1,8,22,0) 66%),
+  linear-gradient(180deg,rgba(40,150,220,.25) 0%,rgba(0,0,0,0) 35%,rgba(0,0,0,0) 70%,rgba(0,4,12,.6) 100%);}
+.rings{position:absolute;left:0;top:0;width:1280px;height:720px;}
+.gauge{position:absolute;left:40px;top:40px;width:34px;height:560px;border-radius:17px;
+  background:linear-gradient(180deg,#7FE3FF 0%,#2B8FD6 22%,#123E86 50%,#081A40 76%,#02040C 100%);
+  box-shadow:0 0 0 5px #000,0 0 0 9px rgba(79,216,255,.85),0 0 30px rgba(79,216,255,.6);}
+.tick{position:absolute;left:84px;font-family:"PopBlack";font-size:26px;color:#fff;letter-spacing:1px;
+  text-shadow:0 0 6px #000,0 3px 0 #000;}
+.dot{position:absolute;left:30px;width:54px;height:54px;border-radius:50%;background:#fff;
+  box-shadow:0 0 0 7px #3BFFD0,0 0 34px 12px rgba(59,255,208,.75);}
+.head{position:absolute;left:165px;top:62px;font-family:"Anton";line-height:.9;}
+.l{display:block;paint-order:stroke fill;-webkit-text-stroke:13px #000;text-shadow:0 9px 0 rgba(0,0,0,.55);}
+.l1{font-size:150px;color:#fff;letter-spacing:3px;}
+.l2{font-size:168px;color:#3BFFD0;letter-spacing:2px;text-shadow:0 9px 0 rgba(0,0,0,.55),0 0 40px rgba(59,255,208,.55);}
+.l3{font-size:168px;color:#FFD45E;letter-spacing:2px;}
+.brand{position:absolute;right:40px;bottom:26px;font-family:"PopBlack";font-size:30px;letter-spacing:3px;color:#fff;text-align:right;
+  border-right:7px solid #4FD8FF;padding-right:14px;line-height:1.05;text-shadow:0 3px 6px rgba(0,0,0,.8);}
+.brand small{display:block;font-family:"PopXB";font-size:14px;letter-spacing:4px;color:#CFF4FF;}
+</style></head>
+<body><div id="t">
+<img class="bg" src="../assets/ocean_deep/dumbo2.jpg">
+<div class="shade"></div>
+<svg class="rings" viewBox="0 0 1280 720">
+  <circle cx="985" cy="300" r="300" fill="none" stroke="#4FD8FF" stroke-opacity=".55" stroke-width="5"/>
+  <circle cx="985" cy="300" r="372" fill="none" stroke="#4FD8FF" stroke-opacity=".3" stroke-width="5"/>
+  <circle cx="985" cy="300" r="444" fill="none" stroke="#4FD8FF" stroke-opacity=".14" stroke-width="5"/>
+</svg>
+<div class="gauge"></div>
+<div class="tick" style="top:30px">0 M</div>
+<div class="tick" style="top:574px">11 KM</div>
+<div class="dot" style="top:240px"></div>
+<div class="head">
+  <span class="l l1">SABSE</span>
+  <span class="l l2">NEECHE</span>
+  <span class="l l3">KAUN?</span>
+</div>
+<div class="brand">MASTI LAB<small>MAZEDAAR SCIENCE</small></div>
+</div></body></html>

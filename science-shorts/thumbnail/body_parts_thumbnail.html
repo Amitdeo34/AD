@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- YouTube thumbnail (1280x720) for the long video "Hamare sharir ke hisse: body parts in Hindi and English" (Masti Lab).
+     node render_thumbnail.cjs body_parts_thumbnail.html out.png 1280 720
+     A peach notebook page (teal dot grid, spiral binding) with real Wikimedia Commons close-ups as round die-cut
+     stickers: an eye inside a big magnifying lens, and an ear, a mehndi hand and bare feet. "YE KYA HAI?" in plum ink
+     with a white rim, and a teal washi tape "BODY PARTS". Close-ups of the part only: no whole face, no cartoons. -->
+<style>
+@font-face{font-family:"B2";src:url("../assets/hindi_swar/fonts/baloo-2-latin-800-normal.woff2");font-weight:800;}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1280px;height:720px;overflow:hidden;
+  background:radial-gradient(circle at 18px 18px,rgba(18,163,154,.30) 0 4px,transparent 5px) 0 0/40px 40px,
+             linear-gradient(160deg,#FFEBDD 0%,#FFD9C6 100%);}
+/* spiral binding on the left edge */
+#spiral{position:absolute;left:0;top:0;width:70px;height:720px;
+  background:radial-gradient(circle at 34px 30px,#5A4A6E 0 9px,#FFF6EF 10px 13px,transparent 14px) 0 0/70px 60px;}
+#spiral::after{content:"";position:absolute;left:52px;top:0;width:4px;height:720px;background:rgba(255,107,87,.45);}
+/* the magnifying lens with the eye */
+#handle{position:absolute;left:1065px;top:520px;width:250px;height:64px;border-radius:32px;background:#2B2340;
+  transform:rotate(42deg);transform-origin:0 50%;box-shadow:0 14px 26px rgba(60,20,50,.35);}
+#handle::after{content:"";position:absolute;left:70px;top:14px;width:150px;height:36px;border-radius:18px;background:#FF6B57;}
+#lens{position:absolute;left:640px;top:58px;width:560px;height:560px;border-radius:50%;
+  background:url("../assets/body_parts/aankh.jpg") -80px -400px/1500px auto no-repeat;
+  border:22px solid #fff;box-shadow:0 0 0 12px #12A39A,0 22px 44px rgba(60,20,50,.38);}
+#lens::after{content:"";position:absolute;left:70px;top:58px;width:120px;height:70px;border-radius:50%;
+  border-top:10px solid rgba(255,255,255,.75);transform:rotate(-28deg);}
+/* small round stickers */
+.st{position:absolute;width:196px;height:196px;border-radius:50%;border:13px solid #fff;background-repeat:no-repeat;
+  box-shadow:0 0 0 7px var(--c),0 16px 30px rgba(60,20,50,.32);}
+#ear{left:80px;top:486px;--c:#FF6B57;background-image:url("../assets/body_parts/kaan.jpg");background-size:240px auto;background-position:-3px -51px;transform:rotate(-6deg);}
+#hand{left:292px;top:500px;--c:#F2A100;background-image:url("../assets/body_parts/haath.jpg");background-size:400px auto;background-position:-170px -5px;transform:rotate(5deg);}
+#foot{left:505px;top:520px;--c:#7B61FF;background-image:url("../assets/body_parts/pair.jpg");background-size:260px auto;background-position:-45px -19px;transform:rotate(-4deg);width:170px;height:170px;}
+/* tape and words */
+#tape{position:absolute;left:96px;top:40px;padding:10px 34px 6px;background:#12A39A;color:#fff;font-family:"PopBlack";
+  font-size:58px;letter-spacing:3px;transform:rotate(-4deg);box-shadow:0 10px 18px rgba(20,60,60,.28);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10px calc(100% - 10px),transparent 100%);}
+.w{position:absolute;font-family:"B2";font-weight:800;color:#2B2340;line-height:.9;white-space:nowrap;
+  -webkit-text-stroke:16px #fff;paint-order:stroke fill;text-shadow:0 12px 0 rgba(90,40,70,.25);}
+#w1{left:86px;top:152px;font-size:182px;transform:rotate(-3deg);}
+#w2{left:130px;top:318px;font-size:182px;transform:rotate(-3deg);color:#FF4F8B;}
+.spark{position:absolute;width:54px;height:54px;background:#F2A100;
+  clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);}
+</style></head><body>
+<div id="t">
+  <div id="spiral"></div>
+  <div id="handle"></div>
+  <div id="lens"></div>
+  <div id="ear" class="st"></div>
+  <div id="hand" class="st"></div>
+  <div id="foot" class="st"></div>
+  <div id="tape">BODY PARTS</div>
+  <div id="w1" class="w">YE KYA</div>
+  <div id="w2" class="w">HAI?</div>
+  <div class="spark" style="left:575px;top:120px"></div>
+  <div class="spark" style="left:560px;top:440px;width:38px;height:38px;background:#12A39A"></div>
+  <div class="spark" style="left:1190px;top:40px;width:40px;height:40px;background:#FF6B57"></div>
+</div>
+</body></html>

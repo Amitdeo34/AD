@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+@font-face{font-family:"PopXB";src:url("../engine/fonts/Poppins-ExtraBold.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1080px;height:1920px;overflow:hidden;background:#2a2218;}
+/* a real line of ants on sand (the 'sand' photo), the dip of the line in the frame */
+#photo{position:absolute;left:-760px;top:0;width:2560px;height:1920px;background:url("../assets/ant_line/sand.jpg") 0 0/100% 100%;
+  filter:saturate(1.2) contrast(1.12);}
+#shadeTop{position:absolute;left:0;right:0;top:0;height:820px;
+  background:linear-gradient(180deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.48) 64%,rgba(0,0,0,0) 100%);}
+#shadeBot{position:absolute;left:0;right:0;bottom:0;height:460px;
+  background:linear-gradient(0deg,rgba(0,0,0,.75),rgba(0,0,0,0));}
+.brand{position:absolute;left:64px;top:70px;font-family:"PopBlack";font-size:34px;letter-spacing:3px;color:#fff;
+  border-left:8px solid #FFD60A;padding-left:16px;line-height:1.05;}
+.brand small{display:block;font-family:"PopXB";font-size:18px;letter-spacing:4px;color:#d6dde6;}
+.head{position:absolute;left:0;right:0;top:440px;text-align:center;font-family:"Anton";line-height:1.0;}
+.l3{display:inline-block;font-size:96px;color:#fff;background:#E0201B;padding:6px 34px 14px;
+  text-shadow:0 6px 0 rgba(0,0,0,.35);border-radius:14px;transform:rotate(-2deg);
+  box-shadow:0 10px 0 rgba(0,0,0,.45);}
+.pill{position:absolute;left:50%;transform:translateX(-50%);top:1730px;white-space:nowrap;
+  font-family:"PopBlack";font-size:50px;color:#111;background:#FFE08A;border:6px solid #000;border-radius:80px;
+  padding:14px 38px 10px;box-shadow:0 10px 0 rgba(0,0,0,.55);}
+.pill b{color:#1E6FD0;}
+.tag{position:absolute;font-family:"PopBlack";font-size:44px;color:#111;background:#FFD60A;border:5px solid #000;border-radius:16px;
+  padding:4px 22px 0;box-shadow:0 7px 0 rgba(0,0,0,.5);white-space:nowrap;}
+.card{position:absolute;border-radius:40px;background:rgba(14,12,10,.74);border:4px solid rgba(255,255,255,.35);
+  box-shadow:0 18px 30px rgba(0,0,0,.5);}
+svg{position:absolute;overflow:visible;}
+</style></head>
+<body><div id="t">
+<div id="photo"></div>
+<div id="shadeTop"></div>
+<div id="shadeBot"></div>
+<!-- the big title: orange letters with a thick black outline -->
+<svg style="left:0;top:160px;" width="1080" height="290" viewBox="0 0 1080 290">
+  <defs>
+    <linearGradient id="bt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF3E0"/><stop offset=".5" stop-color="#FFB36B"/><stop offset="1" stop-color="#F0701E"/>
+    </linearGradient>
+  </defs>
+  <text x="540" y="250" text-anchor="middle" font-family="Anton" font-size="220" letter-spacing="8"
+        textLength="960" lengthAdjust="spacingAndGlyphs"
+        fill="rgba(0,0,0,.5)" transform="translate(0 10)">CHEENTIYAN</text>
+  <text x="540" y="250" text-anchor="middle" font-family="Anton" font-size="220" letter-spacing="8"
+        textLength="960" lengthAdjust="spacingAndGlyphs"
+        fill="url(#bt)" stroke="#000" stroke-width="16" stroke-linejoin="round" paint-order="stroke fill">CHEENTIYAN</text>
+</svg>
+<div class="head"><span class="l3">LINE MEIN KYUN?</span></div>
+<!-- nest -> glowing scent trail -> food, with ants on it -->
+<div class="card" style="left:60px;top:1090px;width:960px;height:380px;"></div>
+<svg style="left:60px;top:1090px;" width="960" height="380" viewBox="0 0 960 380">
+  <defs><filter id="gl"><feGaussianBlur stdDeviation="9"/></filter></defs>
+  <path d="M130 300 C 260 40 520 330 820 120" fill="none" stroke="#2EE67A" stroke-width="44" stroke-linecap="round" opacity=".45" filter="url(#gl)"/>
+  <path d="M130 300 C 260 40 520 330 820 120" fill="none" stroke="#2EE67A" stroke-width="16" stroke-linecap="round"/>
+  <!-- the nest -->
+  <path d="M40 330 A 90 50 0 0 1 220 330 Z" fill="#8A5A2B" stroke="#000" stroke-width="7"/>
+  <ellipse cx="130" cy="312" rx="20" ry="12" fill="#2A170A"/>
+  <!-- the food -->
+  <rect x="770" y="70" width="130" height="105" rx="34" fill="#FF7A3C" stroke="#000" stroke-width="7"/>
+  <g fill="rgba(255,255,255,.75)"><circle cx="800" cy="100" r="6"/><circle cx="830" cy="96" r="6"/><circle cx="862" cy="104" r="6"/><circle cx="812" cy="140" r="6"/><circle cx="848" cy="142" r="6"/></g>
+  <g transform="scale(1.6) translate(-140 -60)">
+    <g transform="translate(250 232) rotate(-40)" fill="#1B120C" stroke="#1B120C" stroke-width="3" stroke-linecap="round">
+      <path d="M-4 0 l -3 -14 M-4 0 l -3 14 M0 0 l 2 -15 M0 0 l 2 15 M4 0 l 7 -13 M4 0 l 7 13 M14 -2 q 6 -7 12 -5 M14 2 q 6 7 12 5" fill="none"/>
+      <ellipse cx="-13" cy="0" rx="9" ry="7"/><ellipse cx="0" cy="0" rx="6.5" ry="4"/><ellipse cx="11" cy="0" rx="5.5" ry="5"/></g>
+    <g transform="translate(330 160) rotate(-55)" fill="#1B120C" stroke="#1B120C" stroke-width="3" stroke-linecap="round">
+      <path d="M-4 0 l -3 -14 M-4 0 l -3 14 M0 0 l 2 -15 M0 0 l 2 15 M4 0 l 7 -13 M4 0 l 7 13 M14 -2 q 6 -7 12 -5 M14 2 q 6 7 12 5" fill="none"/>
+      <ellipse cx="-13" cy="0" rx="9" ry="7"/><ellipse cx="0" cy="0" rx="6.5" ry="4"/><ellipse cx="11" cy="0" rx="5.5" ry="5"/></g>
+    <g transform="translate(420 135) rotate(5)" fill="#1B120C" stroke="#1B120C" stroke-width="3" stroke-linecap="round">
+      <path d="M-4 0 l -3 -14 M-4 0 l -3 14 M0 0 l 2 -15 M0 0 l 2 15 M4 0 l 7 -13 M4 0 l 7 13 M14 -2 q 6 -7 12 -5 M14 2 q 6 7 12 5" fill="none"/>
+      <ellipse cx="-13" cy="0" rx="9" ry="7"/><ellipse cx="0" cy="0" rx="6.5" ry="4"/><ellipse cx="11" cy="0" rx="5.5" ry="5"/></g>
+    <g transform="translate(520 175) rotate(40)" fill="#1B120C" stroke="#1B120C" stroke-width="3" stroke-linecap="round">
+      <path d="M-4 0 l -3 -14 M-4 0 l -3 14 M0 0 l 2 -15 M0 0 l 2 15 M4 0 l 7 -13 M4 0 l 7 13 M14 -2 q 6 -7 12 -5 M14 2 q 6 7 12 5" fill="none"/>
+      <ellipse cx="-13" cy="0" rx="9" ry="7"/><ellipse cx="0" cy="0" rx="6.5" ry="4"/><ellipse cx="11" cy="0" rx="5.5" ry="5"/></g>
+    <g transform="translate(610 225) rotate(25)" fill="#1B120C" stroke="#1B120C" stroke-width="3" stroke-linecap="round">
+      <path d="M-4 0 l -3 -14 M-4 0 l -3 14 M0 0 l 2 -15 M0 0 l 2 15 M4 0 l 7 -13 M4 0 l 7 13 M14 -2 q 6 -7 12 -5 M14 2 q 6 7 12 5" fill="none"/>
+      <ellipse cx="-13" cy="0" rx="9" ry="7"/><ellipse cx="0" cy="0" rx="6.5" ry="4"/><ellipse cx="11" cy="0" rx="5.5" ry="5"/></g>
+    <g transform="translate(700 205) rotate(-30)" fill="#1B120C" stroke="#1B120C" stroke-width="3" stroke-linecap="round">
+      <path d="M-4 0 l -3 -14 M-4 0 l -3 14 M0 0 l 2 -15 M0 0 l 2 15 M4 0 l 7 -13 M4 0 l 7 13 M14 -2 q 6 -7 12 -5 M14 2 q 6 7 12 5" fill="none"/>
+      <ellipse cx="-13" cy="0" rx="9" ry="7"/><ellipse cx="0" cy="0" rx="6.5" ry="4"/><ellipse cx="11" cy="0" rx="5.5" ry="5"/></g>
+  </g>
+</svg>
+<div class="tag" style="left:80px;top:1035px;background:#2EE67A;">KHUSHBOO KA RAASTA</div>
+<div class="tag" style="left:700px;top:1030px;transform:rotate(4deg);background:#FF7A3C;color:#fff;">KHAANA!</div>
+<div class="brand">MASTI LAB<small>SCIENCE EXPLAINED</small></div>
+<div class="pill">Raaz: <b>pheromone!</b></div>
+</div></body></html>

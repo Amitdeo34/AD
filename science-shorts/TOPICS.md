@@ -78,17 +78,23 @@ and in the description. A YouTube description must not contain `<` or `>` (write
 | bat_hang | Short | Chamgaadad ulta kyun latakta hai? | 2026-12-27 |
 | goosebumps | Short | Rongte khade kyun hote hain? | 2026-12-27 |
 | cat_eyes | Short | Billi ki aankhen andhere mein kyun chamakti hain? | 2026-12-27 |
+| yawn | Short | Ubaasi kyun aati hai? Aur doosron ko dekh kar kyun? | 2026-12-28 |
+| dolphin_sleep | Short | Dolphin sote kaise hain? Aadha dimaag sota hai | 2026-12-28 |
+| woodpecker | Short | Kathfodwa ped par thak-thak kyun karta hai? | 2026-12-28 |
 
 ## Building now
 Each goes to the earliest free slot of its kind once it passes review:
 | Slug | Format | Topic |
 |---|---|---|
-| spider_silk | Short | Makdi ka jaala itna mazboot kyun? (started 2026-12-25) |
-| soap_bubble | Short | Bulbule hamesha gol kyun hote hain? (started 2026-12-25) |
-| hummingbird | Short | Sabse chhoti chidiya ke pankh kitne tez? (started 2026-12-25) |
-| yawn | Short | Ubaasi kyun aati hai? (started 2026-12-25) |
-| dolphin_sleep | Short | Dolphin sote kaise hain? (started 2026-12-25) |
-| woodpecker | Short | Kathfodwa ped par thak-thak kyun karta hai? (started 2026-12-25) |
+| spider_silk | Short | Makdi ka jaala itna mazboot kyun? (ready and uploaded; goes out 2026-12-28) |
+| soap_bubble | Short | Bulbule hamesha gol kyun hote hain? (ready and uploaded; goes out 2026-12-29) |
+| hummingbird | Short | Sabse chhoti chidiya ke pankh kitne tez? (ready and uploaded; goes out 2026-12-29) |
+| starfish | Short | Taarameen ka dimaag nahi, phir bhi kaise chalti hai? (started 2026-12-25) |
+| sunflower | Short | Surajmukhi sooraj ki taraf kyun ghoomta hai? (started 2026-12-25) |
+| kangaroo_pouch | Short | Kangaroo ka bachcha thaili mein kyun? (started 2026-12-25) |
+| nails_grow | Short | Nakhoon kaatne par dard kyun nahi hota? (started 2026-12-25) |
+| ant_strong | Short | Cheenti apne wazan se kitna zyada utha sakti hai? (started 2026-12-25) |
+| cricket_chirp | Short | Jhingur raat mein kyun bolta hai? (started 2026-12-25) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).
@@ -100,12 +106,12 @@ From 2026-12-25 the user wants only Shorts for now: no new long-video builds unt
 
 | # | Slug | Hook (Hinglish) | Key fact to check |
 |---|---|---|---|
-| 30 | starfish | Taarameen ka dimaag nahi, phir bhi kaise chalti hai? | Nerve ring, tube feet, regrowing arms (NOAA, aquarium) |
-| 31 | sunflower | Surajmukhi sooraj ki taraf kyun ghoomta hai? | Young plants track the sun, grown flowers face east (university study) |
-| 32 | kangaroo_pouch | Kangaroo ka bachcha thaili mein kyun? | Joey born tiny, grows in the pouch (zoo, museum) |
-| 33 | thunder_sound | Bijli pehle dikhti hai, garaj baad mein kyun? | Light faster than sound, counting seconds (NOAA, NWS) |
-| 34 | camel_eyelash | Oont ki do qataar palkein kyun? | Double eyelashes, closing nostrils in sandstorms (zoo) |
-| 35 | ant_strong | Cheenti apne wazan se kitna zyada utha sakti hai? | Carrying many times its own weight (university study) |
+| 36 | camel_eyelash | Oont ki do qataar palkein kyun? | Double eyelashes, closing nostrils in sandstorms (zoo) |
+| 37 | fish_sleep | Machhli aankh khol kar kaise soti hai? | No eyelids, resting states (aquarium, NOAA) |
+| 38 | tongue_taste | Jeebh ko swaad kaise pata chalta hai? | Taste buds all over the tongue; the "tongue map" is a myth (NIH) |
+| 39 | cow_chew | Gaay din bhar jugaali kyun karti hai? | Four-part stomach, chewing cud (agriculture university) |
+| 40 | mirror_flip | Sheeshe mein daayan-baayan ulta kyun dikhta hai? | Mirror reverses front-back, not left-right (physics department) |
+| 41 | frog_jump | Mendhak itni lambi chhalaang kaise lagata hai? | Long back legs, stored elastic energy (university study) |
 
 ## Long videos, next up
 

@@ -95,12 +95,15 @@ Each goes to the earliest free slot of its kind once it passes review:
 | nails_grow | Short | Nakhoon kaatne par dard kyun nahi hota? (ready and uploaded; goes out 2026-12-30) |
 | ant_strong | Short | Cheenti apne wazan se kitna zyada utha sakti hai? (ready and uploaded; goes out 2026-12-30) |
 | cricket_chirp | Short | Jhingur raat mein kyun bolta hai? (ready and uploaded; goes out 2026-12-30) |
-| camel_eyelash | Short | Oont ki do qataar palkein kyun? (started 2026-12-25) |
-| fish_sleep | Short | Machhli aankh khol kar kaise soti hai? (started 2026-12-25) |
-| tongue_taste | Short | Jeebh ko swaad kaise pata chalta hai? (started 2026-12-25) |
+| camel_eyelash | Short | Oont ki do qataar palkein kyun? (ready and uploaded; goes out 2026-12-31) |
+| fish_sleep | Short | Machhli aankh khol kar kaise soti hai? (ready and uploaded; goes out 2027-01-01) |
+| tongue_taste | Short | Jeebh ko swaad kaise pata chalta hai? (ready and uploaded; goes out 2027-01-01) |
 | cow_chew | Short | Gaay din bhar jugaali kyun karti hai? (ready and uploaded; goes out 2026-12-31) |
 | mirror_flip | Short | Sheeshe mein daayan-baayan ulta kyun dikhta hai? (ready and uploaded; goes out 2026-12-31) |
 | frog_jump | Short | Mendhak itni lambi chhalaang kaise lagata hai? (ready and uploaded; goes out 2026-12-31) |
+| snail_shell | Short | Ghonghe ka ghar uske saath kaise badhta hai? (started 2026-12-25) |
+| bee_dance | Short | Madhumakkhi naach kar raasta kaise batati hai? (started 2026-12-25) |
+| hair_white | Short | Baal safed kyun ho jaate hain? (started 2026-12-25) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).
@@ -112,9 +115,6 @@ From 2026-12-25 the user wants only Shorts for now: no new long-video builds unt
 
 | # | Slug | Hook (Hinglish) | Key fact to check |
 |---|---|---|---|
-| 42 | snail_shell | Ghonghe ka ghar uske saath kaise badhta hai? | Shell grows from the edge (mantle), never swapped (museum) |
-| 43 | bee_dance | Madhumakkhi naach kar raasta kaise batati hai? | Waggle dance shows direction and distance (university) |
-| 44 | hair_white | Baal safed kyun ho jaate hain? | Hair stops getting melanin with age (NIH, dermatology body) |
 | 45 | sea_blue | Samundar neela kyun dikhta hai? | Water absorbs red light, scatters blue (NOAA) |
 | 46 | shadow_long | Shaam ko parchhai lambi kyun hoti hai? | Low sun angle makes long shadows (science museum) |
 | 47 | elephant_trunk | Haathi ki soond mein kitni maanspeshiyan? | Tens of thousands of muscle units, no bones (zoo, university) |

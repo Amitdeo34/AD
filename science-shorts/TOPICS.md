@@ -107,9 +107,9 @@ Each goes to the earliest free slot of its kind once it passes review:
 | sea_blue | Short | Samundar neela kyun dikhta hai? (ready and uploaded; goes out 2027-01-02) |
 | shadow_long | Short | Shaam ko parchhai lambi kyun hoti hai? (ready and uploaded; goes out 2027-01-02) |
 | elephant_trunk | Short | Haathi ki soond mein kitni maanspeshiyan? (ready and uploaded; goes out 2027-01-02) |
-| breath_fog | Short | Sardi mein munh se dhuaan kyun nikalta hai? (building, started 2026-12-26) |
-| fog_winter | Short | Sardi mein kohra kyun padta hai? (building, started 2026-12-26) |
-| kite_fly | Short | Patang hawa mein kaise udti hai? (building, started 2026-12-26) |
+| breath_fog | Short | Sardi mein munh se dhuaan kyun nikalta hai? (ready and uploaded; goes out 2027-01-03) |
+| fog_winter | Short | Sardi mein kohra kyun padta hai? (ready and uploaded; goes out 2027-01-03) |
+| kite_fly | Short | Patang hawa mein kaise udti hai? (ready and uploaded; goes out 2027-01-03) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).

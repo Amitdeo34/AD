@@ -113,6 +113,9 @@ Each goes to the earliest free slot of its kind once it passes review:
 | rain_smell | Short | Baarish ki khushboo kahan se aati hai? (ready and uploaded; goes out 2027-01-03) |
 | thunder_late | Short | Bijli pehle dikhti hai, kadak baad mein kyun? (ready and uploaded; goes out 2027-01-04) |
 | squirrel_nuts | Short | Gilahri khaana zameen mein kyun gaadti hai? (ready and uploaded; goes out 2027-01-04) |
+| cat_whiskers | Short | Billi ki moonchh kis kaam aati hai? (building, started 2026-12-26) |
+| balloon_static | Short | Gubbara baalon se ragdo toh chipakta kyun hai? (building, started 2026-12-26) |
+| birds_v | Short | Panchhi V shape mein kyun udte hain? (building, started 2026-12-26) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).
@@ -124,9 +127,6 @@ From 2026-12-25 the user wants only Shorts for now: no new long-video builds unt
 
 | # | Slug | Hook (Hinglish) | Key fact to check |
 |---|---|---|---|
-| 54 | cat_whiskers | Billi ki moonchh kis kaam aati hai? | Whiskers sense touch and air movement (veterinary school / zoo) |
-| 55 | balloon_static | Gubbara baalon se ragdo toh chipakta kyun hai? | Static electricity from rubbing (science museum / NASA) |
-| 56 | birds_v | Panchhi V shape mein kyun udte hain? | Flying in the upwash saves energy (university study, e.g. RVC 2014) |
 | 57 | parrot_talk | Tota humari boli kaise bol leta hai? | Syrinx and copying sounds (Audubon / zoo) |
 | 58 | shell_sound | Shankh mein samundar ki awaaz kyun aati hai? | Echo of room noise inside the shell (Library of Congress Everyday Mysteries) |
 

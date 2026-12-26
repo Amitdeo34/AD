@@ -110,6 +110,9 @@ Each goes to the earliest free slot of its kind once it passes review:
 | breath_fog | Short | Sardi mein munh se dhuaan kyun nikalta hai? (ready and uploaded; goes out 2027-01-03) |
 | fog_winter | Short | Sardi mein kohra kyun padta hai? (ready and uploaded; goes out 2027-01-03) |
 | kite_fly | Short | Patang hawa mein kaise udti hai? (ready and uploaded; goes out 2027-01-03) |
+| rain_smell | Short | Baarish ki khushboo kahan se aati hai? (building, started 2026-12-26) |
+| thunder_late | Short | Bijli pehle dikhti hai, kadak baad mein kyun? (building, started 2026-12-26) |
+| squirrel_nuts | Short | Gilahri khaana zameen mein kyun gaadti hai? (building, started 2026-12-26) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).
@@ -121,9 +124,11 @@ From 2026-12-25 the user wants only Shorts for now: no new long-video builds unt
 
 | # | Slug | Hook (Hinglish) | Key fact to check |
 |---|---|---|---|
-| 51 | rain_smell | Baarish ki khushboo kahan se aati hai? | Petrichor, geosmin made by soil bacteria (university / museum) |
-| 52 | thunder_late | Bijli pehle dikhti hai, kadak baad mein kyun? | Light travels much faster than sound (NOAA / NWS lightning safety) |
-| 53 | squirrel_nuts | Gilahri khaana zameen mein kyun gaadti hai? | Caching for later, many seeds grow into trees (zoo / university) |
+| 54 | cat_whiskers | Billi ki moonchh kis kaam aati hai? | Whiskers sense touch and air movement (veterinary school / zoo) |
+| 55 | balloon_static | Gubbara baalon se ragdo toh chipakta kyun hai? | Static electricity from rubbing (science museum / NASA) |
+| 56 | birds_v | Panchhi V shape mein kyun udte hain? | Flying in the upwash saves energy (university study, e.g. RVC 2014) |
+| 57 | parrot_talk | Tota humari boli kaise bol leta hai? | Syrinx and copying sounds (Audubon / zoo) |
+| 58 | shell_sound | Shankh mein samundar ki awaaz kyun aati hai? | Echo of room noise inside the shell (Library of Congress Everyday Mysteries) |
 
 ## Long videos, next up
 

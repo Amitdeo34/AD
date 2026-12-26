@@ -104,9 +104,9 @@ Each goes to the earliest free slot of its kind once it passes review:
 | snail_shell | Short | Ghonghe ka ghar uske saath kaise badhta hai? (ready and uploaded; goes out 2027-01-01) |
 | bee_dance | Short | Madhumakkhi naach kar raasta kaise batati hai? (ready and uploaded; goes out 2027-01-01) |
 | hair_white | Short | Baal safed kyun ho jaate hain? (ready and uploaded; goes out 2027-01-02) |
-| sea_blue | Short | Samundar neela kyun dikhta hai? (building, started 2026-12-26) |
-| shadow_long | Short | Shaam ko parchhai lambi kyun hoti hai? (building, started 2026-12-26) |
-| elephant_trunk | Short | Haathi ki soond mein kitni maanspeshiyan? (building, started 2026-12-26) |
+| sea_blue | Short | Samundar neela kyun dikhta hai? (ready and uploaded; goes out 2027-01-02) |
+| shadow_long | Short | Shaam ko parchhai lambi kyun hoti hai? (ready and uploaded; goes out 2027-01-02) |
+| elephant_trunk | Short | Haathi ki soond mein kitni maanspeshiyan? (ready and uploaded; goes out 2027-01-02) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).
@@ -118,6 +118,12 @@ From 2026-12-25 the user wants only Shorts for now: no new long-video builds unt
 
 | # | Slug | Hook (Hinglish) | Key fact to check |
 |---|---|---|---|
+| 48 | breath_fog | Sardi mein munh se dhuaan kyun nikalta hai? | Warm moist breath condenses in cold air (NOAA / science museum) |
+| 49 | fog_winter | Sardi mein kohra kyun padta hai? | Cool air near the ground, water vapour condenses into tiny droplets (NOAA / IMD) |
+| 50 | kite_fly | Patang hawa mein kaise udti hai? | Lift and drag from wind, string tension, tail for balance (NASA Glenn kite pages) |
+| 51 | rain_smell | Baarish ki khushboo kahan se aati hai? | Petrichor, geosmin made by soil bacteria (university / museum) |
+| 52 | thunder_late | Bijli pehle dikhti hai, kadak baad mein kyun? | Light travels much faster than sound (NOAA / NWS lightning safety) |
+| 53 | squirrel_nuts | Gilahri khaana zameen mein kyun gaadti hai? | Caching for later, many seeds grow into trees (zoo / university) |
 
 ## Long videos, next up
 

@@ -113,9 +113,12 @@ Each goes to the earliest free slot of its kind once it passes review:
 | rain_smell | Short | Baarish ki khushboo kahan se aati hai? (ready and uploaded; goes out 2027-01-03) |
 | thunder_late | Short | Bijli pehle dikhti hai, kadak baad mein kyun? (ready and uploaded; goes out 2027-01-04) |
 | squirrel_nuts | Short | Gilahri khaana zameen mein kyun gaadti hai? (ready and uploaded; goes out 2027-01-04) |
-| cat_whiskers | Short | Billi ki moonchh kis kaam aati hai? (building, started 2026-12-26) |
-| balloon_static | Short | Gubbara baalon se ragdo toh chipakta kyun hai? (building, started 2026-12-26) |
-| birds_v | Short | Panchhi V shape mein kyun udte hain? (building, started 2026-12-26) |
+| cat_whiskers | Short | Billi ki moonchh kis kaam aati hai? (ready and uploaded; goes out 2027-01-04) |
+| balloon_static | Short | Gubbara baalon se ragdo toh chipakta kyun hai? (ready and uploaded; goes out 2027-01-04) |
+| birds_v | Short | Panchhi V shape mein kyun udte hain? (ready and uploaded; goes out 2027-01-05) |
+| parrot_talk | Short | Tota humari boli kaise bol leta hai? (building, started 2026-12-26) |
+| shell_sound | Short | Shankh mein samundar ki awaaz kyun aati hai? (building, started 2026-12-26) |
+| moon_day | Short | Din mein chaand kyun dikhta hai? (building, started 2026-12-26) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).
@@ -127,8 +130,17 @@ From 2026-12-25 the user wants only Shorts for now: no new long-video builds unt
 
 | # | Slug | Hook (Hinglish) | Key fact to check |
 |---|---|---|---|
-| 57 | parrot_talk | Tota humari boli kaise bol leta hai? | Syrinx and copying sounds (Audubon / zoo) |
-| 58 | shell_sound | Shankh mein samundar ki awaaz kyun aati hai? | Echo of room noise inside the shell (Library of Congress Everyday Mysteries) |
+| 59 | cat_purr | Billi gurgur kyun karti hai? | Purr made by larynx muscles; happy and also self-soothing (vet school / Smithsonian) |
+| 60 | dog_nose | Kutte ki naak geeli kyun rehti hai? | Wet nose helps catch smells and cool down (AKC / vet school) |
+| 61 | duck_water | Batakh ke pankh geele kyun nahi hote? | Preen oil and overlapping feathers (Audubon / RSPB) |
+| 63 | stars_day | Din mein taare kahan chale jaate hain? | Stars stay; sunlight is brighter (NASA Space Place) |
+| 64 | leaves_yellow | Patte peele kyun ho jaate hain? | Chlorophyll breaks down, yellow pigments show (USDA Forest Service / NOAA SciJinks) |
+| 65 | chilli_hot | Mirchi teekhi kyun lagti hai? | Capsaicin triggers heat sensors; milk helps (university / Smithsonian). Never dare kids to eat chilli |
+| 66 | batter_rise | Idli ka ghol raat bhar mein kaise phoolta hai? | Fermentation by tiny microbes makes gas (university / ICMR-NIN if found) |
+| 67 | milk_boil | Doodh ubalkar bahar kyun aa jaata hai? | Protein skin traps steam bubbles (university / food science). Stove only with adults |
+| 68 | sunset_red | Shaam ko aasmaan laal kyun ho jaata hai? | Light travels through more air; blue scatters away (NOAA SciJinks / NASA) |
+| 69 | sweat_cool | Pasina kyun aata hai? | Evaporating sweat cools the body (NIH / KidsHealth) |
+| 70 | snake_shed | Saanp kenchul kyun utaarta hai? | Skin does not grow, so it sheds whole (Smithsonian / zoo). Never touch snakes |
 
 ## Long videos, next up
 

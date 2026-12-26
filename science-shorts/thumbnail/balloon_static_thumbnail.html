@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+@font-face{font-family:"PopXB";src:url("../engine/fonts/Poppins-ExtraBold.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1080px;height:1920px;overflow:hidden;background:#101418;}
+/* balloon_static: a cat covered in clinging foam bits (Wikimedia Commons, CC BY 2.0) sharp in a wide band, over a
+   blurred street photo with a big red balloon (Wikimedia Commons, CC BY 2.0); the balloon itself in a round lens,
+   with drawn minus signs (DIAGRAM marks) and a small spark */
+#photo{position:absolute;left:-200px;top:-120px;width:1480px;height:2160px;background:url("../assets/balloon_static/b_toy.jpg") 62% 40%/cover;
+  filter:blur(24px) brightness(.5) saturate(1.2);}
+#band{position:absolute;left:0;top:470px;width:1080px;height:715px;background:url("../assets/balloon_static/b_cat.jpg") -334px -360px/1571px auto;
+  filter:saturate(1.15) contrast(1.08) brightness(1.06);border-top:8px solid #fff;border-bottom:8px solid #fff;box-shadow:0 16px 40px rgba(0,0,0,.6);}
+#lens{position:absolute;left:650px;top:830px;width:380px;height:380px;border-radius:50%;background:#0c2a1a url("../assets/balloon_static/b_toy.jpg") -403px 19px/960px auto;border:14px solid #fff;box-shadow:0 14px 40px rgba(0,0,0,.65);filter:brightness(1.06) contrast(1.06) saturate(1.2);}
+#shadeTop{position:absolute;left:0;right:0;top:0;height:420px;
+  background:linear-gradient(180deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.4) 62%,rgba(0,0,0,0) 100%);}
+#shadeBot{position:absolute;left:0;right:0;bottom:0;height:1000px;
+  background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,0));}
+.brand{position:absolute;left:64px;top:70px;font-family:"PopBlack";font-size:34px;letter-spacing:3px;color:#fff;
+  border-left:8px solid #FFD60A;padding-left:16px;line-height:1.05;}
+.brand small{display:block;font-family:"PopXB";font-size:18px;letter-spacing:4px;color:#d6dde6;}
+svg{position:absolute;overflow:visible;}
+</style></head>
+<body><div id="t">
+<div id="photo"></div>
+<div id="shadeTop"></div>
+<div id="shadeBot"></div>
+<div id="band"></div>
+<div id="lens"></div>
+<!-- minus signs on the balloon and a small spark (drawn marks) -->
+<svg style="left:650px;top:830px;" width="408" height="408" viewBox="0 0 408 408">
+  <g fill="#5BE7FF" stroke="#06202a" stroke-width="5">
+    <rect x="170" y="88" width="46" height="16" rx="8"/>
+    <rect x="232" y="150" width="46" height="16" rx="8"/>
+    <rect x="160" y="190" width="46" height="16" rx="8"/>
+    <rect x="222" y="246" width="46" height="16" rx="8"/>
+  </g>
+</svg>
+<svg style="left:560px;top:760px;" width="140" height="200" viewBox="0 0 140 200">
+  <path d="M78 6 L22 110 L66 110 L44 194 L118 76 L72 76 L98 6 Z" fill="#FFD23F" stroke="#000" stroke-width="9" stroke-linejoin="round"/>
+</svg>
+<svg style="left:0;top:150px;" width="1080" height="260" viewBox="0 0 1080 260">
+  <text x="540" y="210" text-anchor="middle" font-family="Anton" font-size="180" letter-spacing="6"
+        fill="#FFFFFF" stroke="#000" stroke-width="16" stroke-linejoin="round" paint-order="stroke fill">GUBBARA</text>
+</svg>
+<svg style="left:0;top:1210px;" width="1080" height="260" viewBox="0 0 1080 260">
+  <defs>
+    <linearGradient id="bt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF6C8"/><stop offset=".5" stop-color="#FFD23F"/><stop offset="1" stop-color="#FF8A1F"/>
+    </linearGradient>
+  </defs>
+  <text x="540" y="200" text-anchor="middle" font-family="Anton" font-size="158" letter-spacing="5"
+        fill="rgba(0,0,0,.5)" transform="translate(0 10)">CHIPKA KAISE?</text>
+  <text x="540" y="200" text-anchor="middle" font-family="Anton" font-size="158" letter-spacing="5"
+        fill="url(#bt)" stroke="#000" stroke-width="15" stroke-linejoin="round" paint-order="stroke fill">CHIPKA KAISE?</text>
+</svg>
+<div class="brand">MASTI LAB<small>SCIENCE EXPLAINED</small></div>
+</div></body></html>

@@ -81,29 +81,32 @@ and in the description. A YouTube description must not contain `<` or `>` (write
 | yawn | Short | Ubaasi kyun aati hai? Aur doosron ko dekh kar kyun? | 2026-12-28 |
 | dolphin_sleep | Short | Dolphin sote kaise hain? Aadha dimaag sota hai | 2026-12-28 |
 | woodpecker | Short | Kathfodwa ped par thak-thak kyun karta hai? | 2026-12-28 |
+| spider_silk | Short | Makdi ka jaala itna mazboot kyun? | 2026-12-28 |
+| soap_bubble | Short | Bulbule hamesha gol kyun hote hain? | 2026-12-29 |
+| hummingbird | Short | Sabse chhoti chidiya ke pankh kitne tez? | 2026-12-29 |
+| starfish | Short | Taarameen ka dimaag nahi, phir bhi kaise chalti hai? | 2026-12-29 |
+| sunflower | Short | Surajmukhi sooraj ki taraf kyun ghoomta hai? | 2026-12-29 |
+| kangaroo_pouch | Short | Kangaroo ka bachcha thaili mein kyun rehta hai? | 2026-12-30 |
+| nails_grow | Short | Nakhoon kaatne par dard kyun nahi hota? | 2026-12-30 |
+| ant_strong | Short | Cheenti apne wazan se kitna zyada utha sakti hai? | 2026-12-30 |
+| cricket_chirp | Short | Jhingur raat mein kyun bolta hai? | 2026-12-30 |
+| cow_chew | Short | Gaay din bhar jugaali kyun karti hai? | 2026-12-31 |
+| mirror_flip | Short | Sheeshe mein daayan-baayan ulta kyun dikhta hai? | 2026-12-31 |
+| frog_jump | Short | Mendhak itni lambi chhalaang kaise lagata hai? | 2026-12-31 |
+| camel_eyelash | Short | Oont ki do qataar palkein kyun? | 2026-12-31 |
 
 ## Building now
 Each goes to the earliest free slot of its kind once it passes review:
 | Slug | Format | Topic |
 |---|---|---|
-| spider_silk | Short | Makdi ka jaala itna mazboot kyun? (ready and uploaded; goes out 2026-12-28) |
-| soap_bubble | Short | Bulbule hamesha gol kyun hote hain? (ready and uploaded; goes out 2026-12-29) |
-| hummingbird | Short | Sabse chhoti chidiya ke pankh kitne tez? (ready and uploaded; goes out 2026-12-29) |
-| starfish | Short | Taarameen ka dimaag nahi, phir bhi kaise chalti hai? (ready and uploaded; goes out 2026-12-29) |
-| sunflower | Short | Surajmukhi sooraj ki taraf kyun ghoomta hai? (ready and uploaded; goes out 2026-12-29) |
-| kangaroo_pouch | Short | Kangaroo ka bachcha thaili mein kyun rehta hai? (ready and uploaded; goes out 2026-12-30) |
-| nails_grow | Short | Nakhoon kaatne par dard kyun nahi hota? (ready and uploaded; goes out 2026-12-30) |
-| ant_strong | Short | Cheenti apne wazan se kitna zyada utha sakti hai? (ready and uploaded; goes out 2026-12-30) |
-| cricket_chirp | Short | Jhingur raat mein kyun bolta hai? (ready and uploaded; goes out 2026-12-30) |
-| camel_eyelash | Short | Oont ki do qataar palkein kyun? (ready and uploaded; goes out 2026-12-31) |
 | fish_sleep | Short | Machhli aankh khol kar kaise soti hai? (ready and uploaded; goes out 2027-01-01) |
 | tongue_taste | Short | Jeebh ko swaad kaise pata chalta hai? (ready and uploaded; goes out 2027-01-01) |
-| cow_chew | Short | Gaay din bhar jugaali kyun karti hai? (ready and uploaded; goes out 2026-12-31) |
-| mirror_flip | Short | Sheeshe mein daayan-baayan ulta kyun dikhta hai? (ready and uploaded; goes out 2026-12-31) |
-| frog_jump | Short | Mendhak itni lambi chhalaang kaise lagata hai? (ready and uploaded; goes out 2026-12-31) |
 | snail_shell | Short | Ghonghe ka ghar uske saath kaise badhta hai? (ready and uploaded; goes out 2027-01-01) |
 | bee_dance | Short | Madhumakkhi naach kar raasta kaise batati hai? (ready and uploaded; goes out 2027-01-01) |
 | hair_white | Short | Baal safed kyun ho jaate hain? (ready and uploaded; goes out 2027-01-02) |
+| sea_blue | Short | Samundar neela kyun dikhta hai? (building, started 2026-12-26) |
+| shadow_long | Short | Shaam ko parchhai lambi kyun hoti hai? (building, started 2026-12-26) |
+| elephant_trunk | Short | Haathi ki soond mein kitni maanspeshiyan? (building, started 2026-12-26) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).
@@ -115,9 +118,6 @@ From 2026-12-25 the user wants only Shorts for now: no new long-video builds unt
 
 | # | Slug | Hook (Hinglish) | Key fact to check |
 |---|---|---|---|
-| 45 | sea_blue | Samundar neela kyun dikhta hai? | Water absorbs red light, scatters blue (NOAA) |
-| 46 | shadow_long | Shaam ko parchhai lambi kyun hoti hai? | Low sun angle makes long shadows (science museum) |
-| 47 | elephant_trunk | Haathi ki soond mein kitni maanspeshiyan? | Tens of thousands of muscle units, no bones (zoo, university) |
 
 ## Long videos, next up
 

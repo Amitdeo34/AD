@@ -110,9 +110,9 @@ Each goes to the earliest free slot of its kind once it passes review:
 | breath_fog | Short | Sardi mein munh se dhuaan kyun nikalta hai? (ready and uploaded; goes out 2027-01-03) |
 | fog_winter | Short | Sardi mein kohra kyun padta hai? (ready and uploaded; goes out 2027-01-03) |
 | kite_fly | Short | Patang hawa mein kaise udti hai? (ready and uploaded; goes out 2027-01-03) |
-| rain_smell | Short | Baarish ki khushboo kahan se aati hai? (building, started 2026-12-26) |
-| thunder_late | Short | Bijli pehle dikhti hai, kadak baad mein kyun? (building, started 2026-12-26) |
-| squirrel_nuts | Short | Gilahri khaana zameen mein kyun gaadti hai? (building, started 2026-12-26) |
+| rain_smell | Short | Baarish ki khushboo kahan se aati hai? (ready and uploaded; goes out 2027-01-03) |
+| thunder_late | Short | Bijli pehle dikhti hai, kadak baad mein kyun? (ready and uploaded; goes out 2027-01-04) |
+| squirrel_nuts | Short | Gilahri khaana zameen mein kyun gaadti hai? (ready and uploaded; goes out 2027-01-04) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).

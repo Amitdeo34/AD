@@ -122,9 +122,9 @@ Each goes to the earliest free slot of its kind once it passes review:
 | cat_purr | Short | Billi gurgur kyun karti hai? (ready and uploaded; goes out 2027-01-06) |
 | dog_nose | Short | Kutte ki naak geeli kyun rehti hai? (ready and uploaded; goes out 2027-01-06) |
 | duck_water | Short | Batakh ke pankh geele kyun nahi hote? (ready and uploaded; goes out 2027-01-06) |
-| stars_day | Short | Din mein taare kahan chale jaate hain? (building, started 2026-12-27) |
-| leaves_yellow | Short | Patte peele kyun ho jaate hain? (building, started 2026-12-27) |
-| chilli_hot | Short | Mirchi teekhi kyun lagti hai? (building, started 2026-12-27) |
+| stars_day | Short | Din mein taare kahan chale jaate hain? (ready and uploaded; goes out 2027-01-06) |
+| leaves_yellow | Short | Patte peele kyun ho jaate hain? (ready and uploaded; goes out 2027-01-07) |
+| chilli_hot | Short | Mirchi teekhi kyun lagti hai? (ready and uploaded; goes out 2027-01-07) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).

@@ -125,9 +125,9 @@ Each goes to the earliest free slot of its kind once it passes review:
 | stars_day | Short | Din mein taare kahan chale jaate hain? (ready and uploaded; goes out 2027-01-06) |
 | leaves_yellow | Short | Patte peele kyun ho jaate hain? (ready and uploaded; goes out 2027-01-07) |
 | chilli_hot | Short | Mirchi teekhi kyun lagti hai? (ready and uploaded; goes out 2027-01-07) |
-| batter_rise | Short | Idli ka ghol raat bhar mein kaise phoolta hai? (building, started 2026-12-27) |
-| milk_boil | Short | Doodh ubalkar bahar kyun aa jaata hai? (building, started 2026-12-27) |
-| sunset_red | Short | Shaam ko aasmaan laal kyun ho jaata hai? (building, started 2026-12-27) |
+| batter_rise | Short | Idli ka ghol raat bhar mein kaise phoolta hai? (ready and uploaded; goes out 2027-01-07) |
+| milk_boil | Short | Doodh ubalkar bahar kyun aa jaata hai? (ready and uploaded; goes out 2027-01-07) |
+| sunset_red | Short | Shaam ko aasmaan laal kyun ho jaata hai? (ready and uploaded; goes out 2027-01-08) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).

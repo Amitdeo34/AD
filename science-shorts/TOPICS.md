@@ -122,6 +122,9 @@ Each goes to the earliest free slot of its kind once it passes review:
 | cat_purr | Short | Billi gurgur kyun karti hai? (ready and uploaded; goes out 2027-01-06) |
 | dog_nose | Short | Kutte ki naak geeli kyun rehti hai? (ready and uploaded; goes out 2027-01-06) |
 | duck_water | Short | Batakh ke pankh geele kyun nahi hote? (ready and uploaded; goes out 2027-01-06) |
+| stars_day | Short | Din mein taare kahan chale jaate hain? (building, started 2026-12-27) |
+| leaves_yellow | Short | Patte peele kyun ho jaate hain? (building, started 2026-12-27) |
+| chilli_hot | Short | Mirchi teekhi kyun lagti hai? (building, started 2026-12-27) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).
@@ -133,9 +136,6 @@ From 2026-12-25 the user wants only Shorts for now: no new long-video builds unt
 
 | # | Slug | Hook (Hinglish) | Key fact to check |
 |---|---|---|---|
-| 63 | stars_day | Din mein taare kahan chale jaate hain? | Stars stay; sunlight is brighter (NASA Space Place) |
-| 64 | leaves_yellow | Patte peele kyun ho jaate hain? | Chlorophyll breaks down, yellow pigments show (USDA Forest Service / NOAA SciJinks) |
-| 65 | chilli_hot | Mirchi teekhi kyun lagti hai? | Capsaicin triggers heat sensors; milk helps (university / Smithsonian). Never dare kids to eat chilli |
 | 66 | batter_rise | Idli ka ghol raat bhar mein kaise phoolta hai? | Fermentation by tiny microbes makes gas (university / ICMR-NIN if found) |
 | 67 | milk_boil | Doodh ubalkar bahar kyun aa jaata hai? | Protein skin traps steam bubbles (university / food science). Stove only with adults |
 | 68 | sunset_red | Shaam ko aasmaan laal kyun ho jaata hai? | Light travels through more air; blue scatters away (NOAA SciJinks / NASA) |

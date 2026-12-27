@@ -116,9 +116,9 @@ Each goes to the earliest free slot of its kind once it passes review:
 | cat_whiskers | Short | Billi ki moonchh kis kaam aati hai? (ready and uploaded; goes out 2027-01-04) |
 | balloon_static | Short | Gubbara baalon se ragdo toh chipakta kyun hai? (ready and uploaded; goes out 2027-01-04) |
 | birds_v | Short | Panchhi V shape mein kyun udte hain? (ready and uploaded; goes out 2027-01-05) |
-| parrot_talk | Short | Tota humari boli kaise bol leta hai? (building, started 2026-12-26) |
-| shell_sound | Short | Shankh mein samundar ki awaaz kyun aati hai? (building, started 2026-12-26) |
-| moon_day | Short | Din mein chaand kyun dikhta hai? (building, started 2026-12-26) |
+| parrot_talk | Short | Tota humari boli kaise bol leta hai? (ready and uploaded; goes out 2027-01-05) |
+| shell_sound | Short | Shankh mein samundar ki awaaz kyun aati hai? (ready and uploaded; goes out 2027-01-05) |
+| moon_day | Short | Din mein chaand kyun dikhta hai? (ready and uploaded; goes out 2027-01-05) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).

@@ -119,6 +119,9 @@ Each goes to the earliest free slot of its kind once it passes review:
 | parrot_talk | Short | Tota humari boli kaise bol leta hai? (ready and uploaded; goes out 2027-01-05) |
 | shell_sound | Short | Shankh mein samundar ki awaaz kyun aati hai? (ready and uploaded; goes out 2027-01-05) |
 | moon_day | Short | Din mein chaand kyun dikhta hai? (ready and uploaded; goes out 2027-01-05) |
+| cat_purr | Short | Billi gurgur kyun karti hai? (building, started 2026-12-27) |
+| dog_nose | Short | Kutte ki naak geeli kyun rehti hai? (building, started 2026-12-27) |
+| duck_water | Short | Batakh ke pankh geele kyun nahi hote? (building, started 2026-12-27) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).
@@ -130,9 +133,6 @@ From 2026-12-25 the user wants only Shorts for now: no new long-video builds unt
 
 | # | Slug | Hook (Hinglish) | Key fact to check |
 |---|---|---|---|
-| 59 | cat_purr | Billi gurgur kyun karti hai? | Purr made by larynx muscles; happy and also self-soothing (vet school / Smithsonian) |
-| 60 | dog_nose | Kutte ki naak geeli kyun rehti hai? | Wet nose helps catch smells and cool down (AKC / vet school) |
-| 61 | duck_water | Batakh ke pankh geele kyun nahi hote? | Preen oil and overlapping feathers (Audubon / RSPB) |
 | 63 | stars_day | Din mein taare kahan chale jaate hain? | Stars stay; sunlight is brighter (NASA Space Place) |
 | 64 | leaves_yellow | Patte peele kyun ho jaate hain? | Chlorophyll breaks down, yellow pigments show (USDA Forest Service / NOAA SciJinks) |
 | 65 | chilli_hot | Mirchi teekhi kyun lagti hai? | Capsaicin triggers heat sensors; milk helps (university / Smithsonian). Never dare kids to eat chilli |

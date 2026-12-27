@@ -94,24 +94,24 @@ and in the description. A YouTube description must not contain `<` or `>` (write
 | mirror_flip | Short | Sheeshe mein daayan-baayan ulta kyun dikhta hai? | 2026-12-31 |
 | frog_jump | Short | Mendhak itni lambi chhalaang kaise lagata hai? | 2026-12-31 |
 | camel_eyelash | Short | Oont ki do qataar palkein kyun? | 2026-12-31 |
+| fish_sleep | Short | Machhli aankh khol kar kaise soti hai? | 2027-01-01 |
+| tongue_taste | Short | Jeebh ko swaad kaise pata chalta hai? | 2027-01-01 |
+| snail_shell | Short | Ghonghe ka ghar uske saath kaise badhta hai? | 2027-01-01 |
+| bee_dance | Short | Madhumakkhi naach kar raasta kaise batati hai? | 2027-01-01 |
+| hair_white | Short | Baal safed kyun ho jaate hain? | 2027-01-02 |
+| sea_blue | Short | Samundar neela kyun dikhta hai? | 2027-01-02 |
+| shadow_long | Short | Shaam ko parchhai lambi kyun hoti hai? | 2027-01-02 |
+| elephant_trunk | Short | Haathi ki soond mein kitni maanspeshiyan? | 2027-01-02 |
+| breath_fog | Short | Sardi mein munh se dhuaan kyun nikalta hai? | 2027-01-03 |
+| fog_winter | Short | Sardi mein kohra kyun padta hai? | 2027-01-03 |
+| kite_fly | Short | Patang hawa mein kaise udti hai? | 2027-01-03 |
+| rain_smell | Short | Baarish ki khushboo kahan se aati hai? | 2027-01-03 |
+| thunder_late | Short | Bijli pehle dikhti hai, kadak baad mein kyun? | 2027-01-04 |
 
 ## Building now
 Each goes to the earliest free slot of its kind once it passes review:
 | Slug | Format | Topic |
 |---|---|---|
-| fish_sleep | Short | Machhli aankh khol kar kaise soti hai? (ready and uploaded; goes out 2027-01-01) |
-| tongue_taste | Short | Jeebh ko swaad kaise pata chalta hai? (ready and uploaded; goes out 2027-01-01) |
-| snail_shell | Short | Ghonghe ka ghar uske saath kaise badhta hai? (ready and uploaded; goes out 2027-01-01) |
-| bee_dance | Short | Madhumakkhi naach kar raasta kaise batati hai? (ready and uploaded; goes out 2027-01-01) |
-| hair_white | Short | Baal safed kyun ho jaate hain? (ready and uploaded; goes out 2027-01-02) |
-| sea_blue | Short | Samundar neela kyun dikhta hai? (ready and uploaded; goes out 2027-01-02) |
-| shadow_long | Short | Shaam ko parchhai lambi kyun hoti hai? (ready and uploaded; goes out 2027-01-02) |
-| elephant_trunk | Short | Haathi ki soond mein kitni maanspeshiyan? (ready and uploaded; goes out 2027-01-02) |
-| breath_fog | Short | Sardi mein munh se dhuaan kyun nikalta hai? (ready and uploaded; goes out 2027-01-03) |
-| fog_winter | Short | Sardi mein kohra kyun padta hai? (ready and uploaded; goes out 2027-01-03) |
-| kite_fly | Short | Patang hawa mein kaise udti hai? (ready and uploaded; goes out 2027-01-03) |
-| rain_smell | Short | Baarish ki khushboo kahan se aati hai? (ready and uploaded; goes out 2027-01-03) |
-| thunder_late | Short | Bijli pehle dikhti hai, kadak baad mein kyun? (ready and uploaded; goes out 2027-01-04) |
 | squirrel_nuts | Short | Gilahri khaana zameen mein kyun gaadti hai? (ready and uploaded; goes out 2027-01-04) |
 | cat_whiskers | Short | Billi ki moonchh kis kaam aati hai? (ready and uploaded; goes out 2027-01-04) |
 | balloon_static | Short | Gubbara baalon se ragdo toh chipakta kyun hai? (ready and uploaded; goes out 2027-01-04) |
@@ -119,9 +119,9 @@ Each goes to the earliest free slot of its kind once it passes review:
 | parrot_talk | Short | Tota humari boli kaise bol leta hai? (ready and uploaded; goes out 2027-01-05) |
 | shell_sound | Short | Shankh mein samundar ki awaaz kyun aati hai? (ready and uploaded; goes out 2027-01-05) |
 | moon_day | Short | Din mein chaand kyun dikhta hai? (ready and uploaded; goes out 2027-01-05) |
-| cat_purr | Short | Billi gurgur kyun karti hai? (building, started 2026-12-27) |
-| dog_nose | Short | Kutte ki naak geeli kyun rehti hai? (building, started 2026-12-27) |
-| duck_water | Short | Batakh ke pankh geele kyun nahi hote? (building, started 2026-12-27) |
+| cat_purr | Short | Billi gurgur kyun karti hai? (ready and uploaded; goes out 2027-01-06) |
+| dog_nose | Short | Kutte ki naak geeli kyun rehti hai? (ready and uploaded; goes out 2027-01-06) |
+| duck_water | Short | Batakh ke pankh geele kyun nahi hote? (ready and uploaded; goes out 2027-01-06) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).

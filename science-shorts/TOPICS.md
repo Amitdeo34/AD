@@ -125,6 +125,9 @@ Each goes to the earliest free slot of its kind once it passes review:
 | stars_day | Short | Din mein taare kahan chale jaate hain? (ready and uploaded; goes out 2027-01-06) |
 | leaves_yellow | Short | Patte peele kyun ho jaate hain? (ready and uploaded; goes out 2027-01-07) |
 | chilli_hot | Short | Mirchi teekhi kyun lagti hai? (ready and uploaded; goes out 2027-01-07) |
+| batter_rise | Short | Idli ka ghol raat bhar mein kaise phoolta hai? (building, started 2026-12-27) |
+| milk_boil | Short | Doodh ubalkar bahar kyun aa jaata hai? (building, started 2026-12-27) |
+| sunset_red | Short | Shaam ko aasmaan laal kyun ho jaata hai? (building, started 2026-12-27) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).
@@ -136,9 +139,6 @@ From 2026-12-25 the user wants only Shorts for now: no new long-video builds unt
 
 | # | Slug | Hook (Hinglish) | Key fact to check |
 |---|---|---|---|
-| 66 | batter_rise | Idli ka ghol raat bhar mein kaise phoolta hai? | Fermentation by tiny microbes makes gas (university / ICMR-NIN if found) |
-| 67 | milk_boil | Doodh ubalkar bahar kyun aa jaata hai? | Protein skin traps steam bubbles (university / food science). Stove only with adults |
-| 68 | sunset_red | Shaam ko aasmaan laal kyun ho jaata hai? | Light travels through more air; blue scatters away (NOAA SciJinks / NASA) |
 | 69 | sweat_cool | Pasina kyun aata hai? | Evaporating sweat cools the body (NIH / KidsHealth) |
 | 70 | snake_shed | Saanp kenchul kyun utaarta hai? | Skin does not grow, so it sheds whole (Smithsonian / zoo). Never touch snakes |
 

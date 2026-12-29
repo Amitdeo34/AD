@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- YouTube thumbnail (1280x720) for the long video "Ulte shabd: opposites in Hindi and English" (Masti Lab).
+     node render_thumbnail.cjs opposites_thumbnail.html out.png 1280 720
+     A page split down a wavy white seam: warm on the left, cool on the right (the video's own look). Two real
+     Wikimedia Commons photo pairs on tilted white-rimmed cards, each pair joined by a round double-arrow badge:
+     elephant <-> mouse (BADA / CHHOTA) and hot chai <-> ice cube. "ULTA KYA HAI?" in ink with a white rim. -->
+<style>
+@font-face{font-family:"B2";src:url("../assets/hindi_swar/fonts/baloo-2-latin-800-normal.woff2");font-weight:800;}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1280px;height:720px;overflow:hidden;
+  background:linear-gradient(90deg,#FFD9A0 0%,#FFE9C8 46%,#D3EBFF 54%,#A9D5FF 100%);}
+svg{position:absolute;left:0;top:0;}
+.card{position:absolute;border-radius:28px;overflow:hidden;border:9px solid #fff;
+  box-shadow:0 14px 0 rgba(28,39,72,.22),0 0 0 7px var(--c);}
+.card img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.15) contrast(1.06) brightness(1.04);}
+.tag{position:absolute;font-family:"B2";font-weight:800;font-size:58px;line-height:1;color:#fff;padding:10px 26px 4px;
+  border-radius:40px;border:6px solid #fff;box-shadow:0 8px 0 rgba(28,39,72,.25);white-space:nowrap;}
+.badge{position:absolute;width:118px;height:118px;border-radius:50%;background:linear-gradient(135deg,#FF6B57 0%,#FFB627 100%);
+  border:9px solid #fff;box-shadow:0 10px 0 rgba(28,39,72,.25);display:flex;align-items:center;justify-content:center;}
+.w{position:absolute;left:0;right:0;text-align:center;font-family:"B2";font-weight:800;line-height:.86;white-space:nowrap;color:#1C2748;
+  -webkit-text-stroke:18px #fff;paint-order:stroke fill;text-shadow:0 10px 0 rgba(28,39,72,.22);}
+#w1{top:18px;font-size:142px;transform:rotate(-2deg);}
+#w1 b{color:#FF6B57;}
+</style></head><body>
+<div id="t">
+  <svg width="1280" height="720"><path d="M640 0 C 600 120, 690 240, 640 360 S 600 600, 640 720" fill="none" stroke="#fff" stroke-width="16"/>
+    <g fill="none" stroke="rgba(28,39,72,.13)" stroke-width="8" stroke-linecap="round">
+      <circle cx="80" cy="650" r="44"/><circle cx="1210" cy="660" r="36"/><path d="M1150 120 h80 m-20 -18 l20 18 l-20 18 M1170 102 l-20 18 l20 18"/>
+    </g></svg>
+  <!-- pair 1: bada / chhota -->
+  <div class="card" style="--c:#FF8A3D;left:46px;top:180px;width:500px;height:290px;transform:rotate(-4deg)">
+    <img src="../assets/opposites/p_elephant.jpg" style="object-position:40% 62%;transform:scale(1.45);transform-origin:38% 64%"></div>
+  <div class="card" style="--c:#3B9CF5;left:736px;top:172px;width:500px;height:290px;transform:rotate(3.5deg)">
+    <img src="../assets/opposites/p_mouse.jpg" style="object-position:55% 55%;transform:scale(1.2);transform-origin:62% 58%"></div>
+  <div class="tag" style="left:70px;top:420px;background:#FF8A3D;transform:rotate(-4deg)">BADA</div>
+  <div class="tag" style="left:960px;top:414px;background:#3B9CF5;transform:rotate(3deg)">CHHOTA</div>
+  <!-- pair 2: garam / thanda (smaller, lower) -->
+  <div class="card" style="--c:#FF6B57;left:300px;top:508px;width:300px;height:178px;transform:rotate(3deg)">
+    <img src="../assets/opposites/p_chai.jpg" style="object-position:50% 40%"></div>
+  <div class="card" style="--c:#2BB3C0;left:684px;top:512px;width:300px;height:178px;transform:rotate(-3deg)">
+    <img src="../assets/opposites/p_ice.jpg" style="object-position:60% 55%;transform:scale(1.7);transform-origin:60% 50%"></div>
+  <div class="badge" style="left:581px;top:262px"><svg width="80" height="56" viewBox="0 0 80 56" style="position:static">
+    <path d="M10 28 H70 M24 12 L8 28 L24 44 M56 12 L72 28 L56 44" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="badge" style="left:595px;top:550px;width:90px;height:90px;background:linear-gradient(135deg,#2BB3C0 0%,#3B9CF5 100%)">
+    <svg width="60" height="42" viewBox="0 0 80 56" style="position:static">
+    <path d="M10 28 H70 M24 12 L8 28 L24 44 M56 12 L72 28 L56 44" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="w" id="w1">ULTA KYA HAI<b>?</b></div>
+</div>
+</body></html>

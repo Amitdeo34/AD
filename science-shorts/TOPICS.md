@@ -109,12 +109,12 @@ and in the description. A YouTube description must not contain `<` or `>` (write
 | thunder_late | Short | Bijli pehle dikhti hai, kadak baad mein kyun? | 2027-01-04 |
 | squirrel_nuts | Short | Gilahri khaana zameen mein kyun gaadti hai? | 2026-12-29 |
 | cat_whiskers | Short | Billi ki moonchh kis kaam aati hai? | 2026-12-29 |
+| opposites | Long | Opposites for Kids: Ulte Shabd, bada-chhota, garam-thanda | 2026-12-29 |
 
 ## Building now
 Each goes to the earliest free slot of its kind once it passes review:
 | Slug | Format | Topic |
 |---|---|---|
-| opposites | Long | Ulte shabd: bada-chhota, garam-thanda (building, started 2026-12-29) |
 | balloon_static | Short | Gubbara baalon se ragdo toh chipakta kyun hai? (ready and uploaded; goes out 2027-01-04) |
 | birds_v | Short | Panchhi V shape mein kyun udte hain? (ready and uploaded; goes out 2027-01-05) |
 | parrot_talk | Short | Tota humari boli kaise bol leta hai? (ready and uploaded; goes out 2027-01-05) |

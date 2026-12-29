@@ -107,13 +107,14 @@ and in the description. A YouTube description must not contain `<` or `>` (write
 | kite_fly | Short | Patang hawa mein kaise udti hai? | 2027-01-03 |
 | rain_smell | Short | Baarish ki khushboo kahan se aati hai? | 2027-01-03 |
 | thunder_late | Short | Bijli pehle dikhti hai, kadak baad mein kyun? | 2027-01-04 |
+| squirrel_nuts | Short | Gilahri khaana zameen mein kyun gaadti hai? | 2026-12-29 |
+| cat_whiskers | Short | Billi ki moonchh kis kaam aati hai? | 2026-12-29 |
 
 ## Building now
 Each goes to the earliest free slot of its kind once it passes review:
 | Slug | Format | Topic |
 |---|---|---|
-| squirrel_nuts | Short | Gilahri khaana zameen mein kyun gaadti hai? (ready and uploaded; goes out 2027-01-04) |
-| cat_whiskers | Short | Billi ki moonchh kis kaam aati hai? (ready and uploaded; goes out 2027-01-04) |
+| opposites | Long | Ulte shabd: bada-chhota, garam-thanda (building, started 2026-12-29) |
 | balloon_static | Short | Gubbara baalon se ragdo toh chipakta kyun hai? (ready and uploaded; goes out 2027-01-04) |
 | birds_v | Short | Panchhi V shape mein kyun udte hain? (ready and uploaded; goes out 2027-01-05) |
 | parrot_talk | Short | Tota humari boli kaise bol leta hai? (ready and uploaded; goes out 2027-01-05) |
@@ -155,7 +156,6 @@ Never put other channels' or shows' names in titles or tags.
 
 | # | Slug | Title idea | Notes |
 |---|---|---|---|
-| 11 | opposites | Ulte shabd: bada-chhota, garam-thanda | Real photo pairs, Hindi + English |
 | 12 | hindi_ginti_11_20 | Gyarah se bees: Hindi ginti 11 se 20 | Real objects counted, follows hindi_ginti_1_10 |
 | 13 | days_week | Hafte ke saat din | Days in Hindi + English, named after the Sun, Moon and planets |
 | 14 | flowers_names | Phoolon ke naam: gulaab, genda, kamal | 10 flowers, real photos, Hindi + English, smell/colour quiz |

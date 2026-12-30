@@ -129,9 +129,9 @@ Each goes to the earliest free slot of its kind once it passes review:
 | batter_rise | Short | Idli ka ghol raat bhar mein kaise phoolta hai? (scheduled on YouTube; goes out 2027-01-07) |
 | milk_boil | Short | Doodh ubalkar bahar kyun aa jaata hai? (scheduled on YouTube; goes out 2027-01-07) |
 | sunset_red | Short | Shaam ko aasmaan laal kyun ho jaata hai? (ready and uploaded; goes out 2027-01-07 once keyword research is done) |
-| sweat_cool | Short | Pasina kyun aata hai? (building) |
-| snake_shed | Short | Saanp kenchul kyun utaarta hai? (building) |
-| apple_brown | Short | Seb kaatne ke baad bhoora kyun ho jaata hai? (building) |
+| sweat_cool | Short | Pasina kyun aata hai? (ready and uploaded; goes out 2027-01-07 once keyword research is done) |
+| snake_shed | Short | Saanp kenchul kyun utaarta hai? (ready and uploaded; goes out 2027-01-08 once keyword research is done) |
+| apple_brown | Short | Seb kaatne ke baad bhoora kyun ho jaata hai? (ready and uploaded; goes out 2027-01-08 once keyword research is done) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).

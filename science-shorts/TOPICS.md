@@ -115,20 +115,23 @@ and in the description. A YouTube description must not contain `<` or `>` (write
 Each goes to the earliest free slot of its kind once it passes review:
 | Slug | Format | Topic |
 |---|---|---|
-| balloon_static | Short | Gubbara baalon se ragdo toh chipakta kyun hai? (ready and uploaded; goes out 2027-01-04) |
-| birds_v | Short | Panchhi V shape mein kyun udte hain? (ready and uploaded; goes out 2027-01-05) |
-| parrot_talk | Short | Tota humari boli kaise bol leta hai? (ready and uploaded; goes out 2027-01-05) |
-| shell_sound | Short | Shankh mein samundar ki awaaz kyun aati hai? (ready and uploaded; goes out 2027-01-05) |
-| moon_day | Short | Din mein chaand kyun dikhta hai? (ready and uploaded; goes out 2027-01-05) |
-| cat_purr | Short | Billi gurgur kyun karti hai? (ready and uploaded; goes out 2027-01-06) |
-| dog_nose | Short | Kutte ki naak geeli kyun rehti hai? (ready and uploaded; goes out 2027-01-06) |
-| duck_water | Short | Batakh ke pankh geele kyun nahi hote? (ready and uploaded; goes out 2027-01-06) |
-| stars_day | Short | Din mein taare kahan chale jaate hain? (ready and uploaded; goes out 2027-01-06) |
-| leaves_yellow | Short | Patte peele kyun ho jaate hain? (ready and uploaded; goes out 2027-01-07) |
-| chilli_hot | Short | Mirchi teekhi kyun lagti hai? (ready and uploaded; goes out 2027-01-07) |
-| batter_rise | Short | Idli ka ghol raat bhar mein kaise phoolta hai? (ready and uploaded; goes out 2027-01-07) |
-| milk_boil | Short | Doodh ubalkar bahar kyun aa jaata hai? (ready and uploaded; goes out 2027-01-07) |
-| sunset_red | Short | Shaam ko aasmaan laal kyun ho jaata hai? (ready and uploaded; goes out 2027-01-08) |
+| balloon_static | Short | Gubbara baalon se ragdo toh chipakta kyun hai? (scheduled on YouTube; goes out 2027-01-04) |
+| birds_v | Short | Panchhi V shape mein kyun udte hain? (scheduled on YouTube; goes out 2027-01-04) |
+| parrot_talk | Short | Tota humari boli kaise bol leta hai? (scheduled on YouTube; goes out 2027-01-04) |
+| shell_sound | Short | Shankh mein samundar ki awaaz kyun aati hai? (scheduled on YouTube; goes out 2027-01-05) |
+| moon_day | Short | Din mein chaand kyun dikhta hai? (scheduled on YouTube; goes out 2027-01-05) |
+| cat_purr | Short | Billi gurgur kyun karti hai? (scheduled on YouTube; goes out 2027-01-05) |
+| dog_nose | Short | Kutte ki naak geeli kyun rehti hai? (scheduled on YouTube; goes out 2027-01-05) |
+| duck_water | Short | Batakh ke pankh geele kyun nahi hote? (scheduled on YouTube; goes out 2027-01-06) |
+| stars_day | Short | Din mein taare kahan chale jaate hain? (scheduled on YouTube; goes out 2027-01-06) |
+| leaves_yellow | Short | Patte peele kyun ho jaate hain? (scheduled on YouTube; goes out 2027-01-06) |
+| chilli_hot | Short | Mirchi teekhi kyun lagti hai? (scheduled on YouTube; goes out 2027-01-06) |
+| batter_rise | Short | Idli ka ghol raat bhar mein kaise phoolta hai? (scheduled on YouTube; goes out 2027-01-07) |
+| milk_boil | Short | Doodh ubalkar bahar kyun aa jaata hai? (scheduled on YouTube; goes out 2027-01-07) |
+| sunset_red | Short | Shaam ko aasmaan laal kyun ho jaata hai? (ready and uploaded; goes out 2027-01-07 once keyword research is done) |
+| sweat_cool | Short | Pasina kyun aata hai? (building) |
+| snake_shed | Short | Saanp kenchul kyun utaarta hai? (building) |
+| apple_brown | Short | Seb kaatne ke baad bhoora kyun ho jaata hai? (building) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).
@@ -140,8 +143,9 @@ From 2026-12-25 the user wants only Shorts for now: no new long-video builds unt
 
 | # | Slug | Hook (Hinglish) | Key fact to check |
 |---|---|---|---|
-| 69 | sweat_cool | Pasina kyun aata hai? | Evaporating sweat cools the body (NIH / KidsHealth) |
-| 70 | snake_shed | Saanp kenchul kyun utaarta hai? | Skin does not grow, so it sheds whole (Smithsonian / zoo). Never touch snakes |
+| 71 | rooster_crow | Murga subah subah kyun bolta hai? | An inner body clock tells it when morning comes (Nagoya University 2013 study) |
+| 72 | lizard_tail | Chhipkali apni poonchh kyun chhod deti hai? | Drops the tail to escape and grows a new one (zoo / university). Never catch lizards |
+| 73 | salt_dissolve | Namak paani mein kahan gayab ho jaata hai? | Salt breaks into tiny bits that spread in the water; boiling the water away brings it back (university / ACS) |
 
 ## Long videos, next up
 

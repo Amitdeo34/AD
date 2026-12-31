@@ -132,7 +132,7 @@ Each goes to the earliest free slot of its kind once it passes review:
 | sweat_cool | Short | Pasina kyun aata hai? (scheduled on YouTube; goes out 2027-01-07) |
 | snake_shed | Short | Saanp kenchul kyun utaarta hai? (scheduled on YouTube; goes out 2027-01-08) |
 | apple_brown | Short | Seb kaatne ke baad bhoora kyun ho jaata hai? (scheduled on YouTube; goes out 2027-01-08) |
-| rooster_crow | Short | Murga subah subah kyun bolta hai? (building) |
+| rooster_crow | Short | Murga subah subah kyun bolta hai? (scheduled on YouTube; goes out 2027-01-08) |
 | lizard_tail | Short | Chhipkali apni poonchh kyun chhod deti hai? (building) |
 | salt_dissolve | Short | Namak paani mein kahan gayab ho jaata hai? (building) |
 | moon_follow | Short | Chaand hamare saath saath kyun chalta hai? (building) |

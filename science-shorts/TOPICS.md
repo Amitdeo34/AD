@@ -133,14 +133,14 @@ Each goes to the earliest free slot of its kind once it passes review:
 | snake_shed | Short | Saanp kenchul kyun utaarta hai? (scheduled on YouTube; goes out 2027-01-08) |
 | apple_brown | Short | Seb kaatne ke baad bhoora kyun ho jaata hai? (scheduled on YouTube; goes out 2027-01-08) |
 | rooster_crow | Short | Murga subah subah kyun bolta hai? (scheduled on YouTube; goes out 2027-01-08) |
-| lizard_tail | Short | Chhipkali apni poonchh kyun chhod deti hai? (building) |
-| salt_dissolve | Short | Namak paani mein kahan gayab ho jaata hai? (building) |
-| moon_follow | Short | Chaand hamare saath saath kyun chalta hai? (building) |
-| chhuimui | Short | Chhuimui ke patte chhoone par kyun simat jaate hain? (building) |
-| pencil_bend | Short | Paani mein pencil tooti hui kyun dikhti hai? (building) |
-| dog_pant | Short | Kutta jeebh nikaal kar kyun haanfta hai? (building) |
-| tortoise_shell | Short | Kachhua apne khol mein kyun chhup jaata hai? (building) |
-| fingerprint | Short | Ungliyon ke nishaan sabke alag kyun hote hain? (building) |
+| lizard_tail | Short | Chhipkali apni poonchh kyun chhod deti hai? (scheduled on YouTube; goes out 2027-01-09) |
+| salt_dissolve | Short | Namak paani mein kahan gayab ho jaata hai? (scheduled on YouTube; goes out 2027-01-09) |
+| moon_follow | Short | Chaand hamare saath saath kyun chalta hai? (scheduled on YouTube; goes out 2027-01-08) |
+| chhuimui | Short | Chhuimui ke patte chhoone par kyun simat jaate hain? (scheduled on YouTube; goes out 2027-01-10) |
+| pencil_bend | Short | Paani mein pencil tooti hui kyun dikhti hai? (scheduled on YouTube; goes out 2027-01-09) |
+| dog_pant | Short | Kutta jeebh nikaal kar kyun haanfta hai? (scheduled on YouTube; goes out 2027-01-09) |
+| tortoise_shell | Short | Kachhua apne khol mein kyun chhup jaata hai? (scheduled on YouTube; goes out 2027-01-10) |
+| fingerprint | Short | Ungliyon ke nishaan sabke alag kyun hote hain? (scheduled on YouTube; goes out 2027-01-10) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).

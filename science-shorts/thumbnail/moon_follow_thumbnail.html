@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+@font-face{font-family:"PopXB";src:url("../engine/fonts/Poppins-ExtraBold.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1080px;height:1920px;overflow:hidden;background:#14100a;}
+/* moon_follow: a wide band with the full Moon over a city at night (Wikimedia Commons, CC BY 2.0, McKay Savage),
+   over a blurred copy of the same photo; a drawn car with an arrow, a matching arrow under the Moon, a "?" badge */
+#photo{position:absolute;left:-200px;top:-120px;width:1480px;height:2160px;background:url("../assets/moon_follow/city.jpg") 50% 40%/cover;
+  filter:blur(22px) brightness(.5) saturate(1.2);}
+#band{position:absolute;left:0;top:470px;width:1080px;height:715px;border-top:8px solid #fff;border-bottom:8px solid #fff;box-shadow:0 16px 40px rgba(0,0,0,.6);overflow:hidden;}
+#pic{position:absolute;inset:0;background:url("../assets/moon_follow/city.jpg") 50% 40%/cover;filter:saturate(1.15) contrast(1.08) brightness(1.18);}
+#lens{position:absolute;left:820px;top:395px;width:220px;height:220px;border-radius:50%;background:#FFD23F;border:12px solid #fff;box-shadow:0 14px 40px rgba(0,0,0,.65);
+  font-family:"Anton";font-size:160px;line-height:216px;text-align:center;color:#11151C;}
+#shadeTop{position:absolute;left:0;right:0;top:0;height:420px;
+  background:linear-gradient(180deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.4) 62%,rgba(0,0,0,0) 100%);}
+#shadeBot{position:absolute;left:0;right:0;bottom:0;height:1000px;
+  background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,0));}
+.brand{position:absolute;left:64px;top:70px;font-family:"PopBlack";font-size:34px;letter-spacing:3px;color:#fff;
+  border-left:8px solid #FFD60A;padding-left:16px;line-height:1.05;}
+.brand small{display:block;font-family:"PopXB";font-size:18px;letter-spacing:4px;color:#d6dde6;}
+svg{position:absolute;overflow:visible;}
+</style></head>
+<body><div id="t">
+<div id="photo"></div>
+<div id="shadeTop"></div>
+<div id="shadeBot"></div>
+<div id="band"><div id="pic"></div></div>
+<!-- a car (drawing, no brand) with an arrow, and the same arrow under the Moon: "the Moon comes along" -->
+<svg style="left:40px;top:1000px;" width="460" height="200" viewBox="0 0 460 200">
+  <g stroke="#000" stroke-width="6" stroke-linejoin="round">
+    <path d="M60 120 L60 92 Q60 78 76 76 L130 74 L170 38 L290 38 L330 74 L372 80 Q392 84 392 104 L392 120 Z" fill="#FF5A4E"/>
+    <path d="M150 74 L180 48 L226 48 L226 74 Z M240 74 L240 48 L284 48 L312 74 Z" fill="#BFE6FF"/>
+    <circle cx="125" cy="124" r="30" fill="#1A1D24" stroke="#fff" stroke-width="7"/><circle cx="330" cy="124" r="30" fill="#1A1D24" stroke="#fff" stroke-width="7"/>
+  </g>
+  <path d="M70 182 L380 182" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+  <path d="M370 162 L410 182 L370 202 Z" fill="#fff"/>
+</svg>
+<svg style="left:420px;top:740px;" width="300" height="60" viewBox="0 0 300 60">
+  <path d="M20 30 L250 30" stroke="#FFD23F" stroke-width="12" stroke-linecap="round" stroke-dasharray="26 18"/>
+  <path d="M245 8 L290 30 L245 52 Z" fill="#FFD23F"/>
+</svg>
+<div id="lens">?</div>
+<svg style="left:0;top:150px;" width="1080" height="260" viewBox="0 0 1080 260">
+  <text x="540" y="210" text-anchor="middle" font-family="Anton" font-size="150" letter-spacing="6"
+        fill="#FFFFFF" stroke="#000" stroke-width="16" stroke-linejoin="round" paint-order="stroke fill">CHAAND SAATH</text>
+</svg>
+<svg style="left:0;top:1300px;" width="1080" height="260" viewBox="0 0 1080 260">
+  <defs>
+    <linearGradient id="bt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF6C8"/><stop offset=".45" stop-color="#FFD23F"/><stop offset="1" stop-color="#FF9F1C"/>
+    </linearGradient>
+  </defs>
+  <text x="540" y="200" text-anchor="middle" font-family="Anton" font-size="230" letter-spacing="8"
+        fill="rgba(0,0,0,.5)" transform="translate(0 10)">KYUN?</text>
+  <text x="540" y="200" text-anchor="middle" font-family="Anton" font-size="230" letter-spacing="8"
+        fill="url(#bt)" stroke="#000" stroke-width="15" stroke-linejoin="round" paint-order="stroke fill">KYUN?</text>
+</svg>
+<div class="brand">MASTI LAB<small>SCIENCE EXPLAINED</small></div>
+</div></body></html>

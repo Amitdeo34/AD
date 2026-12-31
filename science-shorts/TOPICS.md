@@ -128,10 +128,19 @@ Each goes to the earliest free slot of its kind once it passes review:
 | chilli_hot | Short | Mirchi teekhi kyun lagti hai? (scheduled on YouTube; goes out 2027-01-06) |
 | batter_rise | Short | Idli ka ghol raat bhar mein kaise phoolta hai? (scheduled on YouTube; goes out 2027-01-07) |
 | milk_boil | Short | Doodh ubalkar bahar kyun aa jaata hai? (scheduled on YouTube; goes out 2027-01-07) |
-| sunset_red | Short | Shaam ko aasmaan laal kyun ho jaata hai? (ready and uploaded; goes out 2027-01-07 once keyword research is done) |
-| sweat_cool | Short | Pasina kyun aata hai? (ready and uploaded; goes out 2027-01-07 once keyword research is done) |
-| snake_shed | Short | Saanp kenchul kyun utaarta hai? (ready and uploaded; goes out 2027-01-08 once keyword research is done) |
-| apple_brown | Short | Seb kaatne ke baad bhoora kyun ho jaata hai? (ready and uploaded; goes out 2027-01-08 once keyword research is done) |
+| sunset_red | Short | Shaam ko aasmaan laal kyun ho jaata hai? (scheduled on YouTube; goes out 2027-01-07) |
+| sweat_cool | Short | Pasina kyun aata hai? (scheduled on YouTube; goes out 2027-01-07) |
+| snake_shed | Short | Saanp kenchul kyun utaarta hai? (scheduled on YouTube; goes out 2027-01-08) |
+| apple_brown | Short | Seb kaatne ke baad bhoora kyun ho jaata hai? (scheduled on YouTube; goes out 2027-01-08) |
+| rooster_crow | Short | Murga subah subah kyun bolta hai? (building) |
+| lizard_tail | Short | Chhipkali apni poonchh kyun chhod deti hai? (building) |
+| salt_dissolve | Short | Namak paani mein kahan gayab ho jaata hai? (building) |
+| moon_follow | Short | Chaand hamare saath saath kyun chalta hai? (building) |
+| chhuimui | Short | Chhuimui ke patte chhoone par kyun simat jaate hain? (building) |
+| pencil_bend | Short | Paani mein pencil tooti hui kyun dikhti hai? (building) |
+| dog_pant | Short | Kutta jeebh nikaal kar kyun haanfta hai? (building) |
+| tortoise_shell | Short | Kachhua apne khol mein kyun chhup jaata hai? (building) |
+| fingerprint | Short | Ungliyon ke nishaan sabke alag kyun hote hain? (building) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).
@@ -143,9 +152,11 @@ From 2026-12-25 the user wants only Shorts for now: no new long-video builds unt
 
 | # | Slug | Hook (Hinglish) | Key fact to check |
 |---|---|---|---|
-| 71 | rooster_crow | Murga subah subah kyun bolta hai? | An inner body clock tells it when morning comes (Nagoya University 2013 study) |
-| 72 | lizard_tail | Chhipkali apni poonchh kyun chhod deti hai? | Drops the tail to escape and grows a new one (zoo / university). Never catch lizards |
-| 73 | salt_dissolve | Namak paani mein kahan gayab ho jaata hai? | Salt breaks into tiny bits that spread in the water; boiling the water away brings it back (university / ACS) |
+| 74 | sky_clouds | Baadal hawa mein kaise tairte hain? | Cloud droplets are tiny and light; rising air holds them up (NOAA / NASA) |
+| 75 | ear_pop | Pahaad ya plane mein kaan kyun band ho jaate hain? | Air pressure changes; swallowing or yawning opens the ear tube (NIH MedlinePlus) |
+| 76 | crocodile_mouth | Magarmachh muh khol kar kyun baithta hai? | Gaping helps it cool down (zoo / university). No scary close-ups |
+| 77 | dew_drops | Subah ghaas par os ki boondein kahan se aati hain? | Water vapour in cool night air turns into drops on cold grass (NOAA / NWS) |
+| 78 | hair_cut | Baal katwane par dard kyun nahi hota? | Hair above the skin has no nerves; the living root is under the skin (NIH / university) |
 
 ## Long videos, next up
 

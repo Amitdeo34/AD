@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+@font-face{font-family:"PopXB";src:url("../engine/fonts/Poppins-ExtraBold.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,#13204a 0%,#070b1c 60%,#03050c 100%);}
+/* the full Moon (NASA, Bill Ingalls) fills the middle: its disc is 880 px wide, centred at (540, 1060) */
+#photo{position:absolute;left:-297px;top:321px;width:1690px;height:1690px;background:url("../assets/moon_face/hook.jpg") 0 0/100% 100%;
+  filter:saturate(1.1) contrast(1.12) brightness(1.06);
+  -webkit-mask-image:radial-gradient(circle 452px at 837px 739px,#000 98%,transparent 100%);}
+#halo{position:absolute;left:40px;top:560px;width:1000px;height:1000px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,240,200,.45) 40%,rgba(255,240,200,0) 70%);}
+#shadeTop{position:absolute;left:0;right:0;top:0;height:760px;
+  background:linear-gradient(180deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.35) 70%,rgba(0,0,0,0) 100%);}
+#shadeBot{position:absolute;left:0;right:0;bottom:0;height:420px;
+  background:linear-gradient(0deg,rgba(0,0,0,.75),rgba(0,0,0,0));}
+.brand{position:absolute;left:64px;top:70px;font-family:"PopBlack";font-size:34px;letter-spacing:3px;color:#fff;
+  border-left:8px solid #FFD60A;padding-left:16px;line-height:1.05;}
+.brand small{display:block;font-family:"PopXB";font-size:18px;letter-spacing:4px;color:#d6dde6;}
+.head{position:absolute;left:0;right:0;top:165px;text-align:center;font-family:"Anton";line-height:1.0;}
+.l{display:block;paint-order:stroke fill;-webkit-text-stroke:14px #000;text-shadow:0 10px 0 rgba(0,0,0,.5);}
+.l1{font-size:270px;color:#FFF3C4;letter-spacing:10px;}
+.l3{display:inline-block;font-size:86px;color:#fff;background:#E0201B;padding:6px 34px 14px;margin-top:16px;
+  -webkit-text-stroke:0;text-shadow:0 6px 0 rgba(0,0,0,.35);border-radius:14px;transform:rotate(-2deg);
+  box-shadow:0 10px 0 rgba(0,0,0,.45);}
+.pill{position:absolute;left:50%;transform:translateX(-50%);top:1730px;white-space:nowrap;
+  font-family:"PopBlack";font-size:46px;color:#111;background:#FFE08A;border:6px solid #000;border-radius:80px;
+  padding:14px 36px 10px;box-shadow:0 10px 0 rgba(0,0,0,.55);}
+.pill b{color:#1E6FD0;}
+.tag{position:absolute;font-family:"PopBlack";font-size:42px;color:#111;background:#FFD60A;border:5px solid #000;border-radius:16px;
+  padding:4px 22px 0;box-shadow:0 7px 0 rgba(0,0,0,.5);white-space:nowrap;}
+.card{position:absolute;border-radius:40px;background:rgba(10,16,28,.72);border:4px solid rgba(255,255,255,.35);
+  box-shadow:0 18px 30px rgba(0,0,0,.5);}
+#far{position:absolute;left:790px;top:1300px;width:240px;height:240px;border-radius:50%;
+  background:url("../assets/moon_face/far.jpg") center/104% 104%;filter:brightness(.55) contrast(1.1);
+  border:6px dashed rgba(255,255,255,.8);box-sizing:border-box;}
+svg{position:absolute;overflow:visible;}
+</style></head>
+<body><div id="t">
+<!-- stars -->
+<svg style="left:0;top:0;" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <g fill="#fff">
+    <circle cx="90" cy="720" r="3"/><circle cx="160" cy="880" r="2"/><circle cx="60" cy="1020" r="2.5"/><circle cx="980" cy="700" r="3"/>
+    <circle cx="1020" cy="860" r="2"/><circle cx="930" cy="1180" r="2.5"/><circle cx="120" cy="1400" r="3"/><circle cx="60" cy="1560" r="2"/>
+    <circle cx="1000" cy="1600" r="2.5"/><circle cx="880" cy="1660" r="2"/><circle cx="200" cy="1640" r="2.5"/><circle cx="40" cy="1240" r="2"/>
+  </g>
+</svg>
+<div id="halo"></div>
+<div id="photo"></div>
+<!-- cartoon eyes and a smile on the Moon -->
+<svg style="left:0;top:0;" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <g stroke="#141821" stroke-width="8">
+    <circle cx="395" cy="1010" r="74" fill="#fff"/><circle cx="685" cy="1010" r="74" fill="#fff"/>
+  </g>
+  <circle cx="405" cy="1028" r="40" fill="#141821"/><circle cx="695" cy="1028" r="40" fill="#141821"/>
+  <circle cx="420" cy="1012" r="13" fill="#fff"/><circle cx="710" cy="1012" r="13" fill="#fff"/>
+  <path d="M410 1150 Q 540 1260 670 1150" fill="none" stroke="#141821" stroke-width="18" stroke-linecap="round"/>
+  <ellipse cx="335" cy="1130" rx="34" ry="20" fill="#FF7A8A" opacity=".55"/><ellipse cx="745" cy="1130" rx="34" ry="20" fill="#FF7A8A" opacity=".55"/>
+</svg>
+<div id="shadeTop"></div>
+<div id="shadeBot"></div>
+<!-- the hidden side: a dark disc with a question mark -->
+<div id="far"></div>
+<svg style="left:790px;top:1300px;" width="240" height="240" viewBox="0 0 240 240">
+  <text x="120" y="172" text-anchor="middle" font-family="Anton" font-size="170" fill="#FFD60A" stroke="#000" stroke-width="8" paint-order="stroke">?</text>
+</svg>
+<div class="tag" style="left:700px;top:1555px;transform:rotate(3deg);">PEECHE KYA?</div>
+<div class="tag" style="left:50px;top:1440px;transform:rotate(-3deg);background:#5BE7FF;">KHUD BHI GHOOMTA!</div>
+<div class="brand">MASTI LAB<small>SCIENCE EXPLAINED</small></div>
+<div class="head">
+  <span class="l l1">CHAAND</span>
+  <span class="l l3">EK HI CHEHRA KYUN?</span>
+</div>
+<div class="pill">Raaz: <b>27 din</b> ka chakkar!</div>
+</div></body></html>

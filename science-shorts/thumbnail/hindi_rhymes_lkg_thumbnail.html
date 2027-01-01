@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- YouTube thumbnail (1280x720) for the long video "Hindi Rhymes for LKG: 5 mazedaar original chants" (Masti Lab).
+     node render_thumbnail.cjs hindi_rhymes_lkg_thumbnail.html out.png 1280 720
+     Very bright: a sunburst, big "5 HINDI RHYMES!" and a "MAZEDAAR!" pill, three real Wikimedia Commons photos in white
+     cards (an elephant spraying water, a monarch butterfly on flowers, two rhesus macaques on a branch).
+     No drawn faces, no cartoons. -->
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1280px;height:720px;overflow:hidden;
+  background:radial-gradient(circle at 24% 40%,#FFFDF0 0%,#FFF1A8 26%,#FFC94D 58%,#FF9A3C 100%);}
+#rays{position:absolute;left:-560px;top:-560px;width:1700px;height:1700px;border-radius:50%;opacity:.5;
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.8) 0deg 7deg,rgba(255,255,255,0) 7deg 18deg);
+  -webkit-mask-image:radial-gradient(circle,#000 0%,#000 30%,transparent 62%);}
+.dot{position:absolute;border-radius:50%;}
+.card{position:absolute;background-color:#fff;border:12px solid #fff;border-radius:30px;
+  box-shadow:0 14px 0 rgba(10,30,70,.28),0 22px 40px rgba(10,30,70,.35);background-repeat:no-repeat;}
+#eleph{left:676px;top:26px;width:560px;height:410px;transform:rotate(3deg);
+  background-image:url("../assets/hindi_rhymes_lkg/h_spray.jpg");background-size:780px auto;background-position:-150px -40px;}
+#titli{left:604px;top:404px;width:410px;height:262px;transform:rotate(-4deg);
+  background-image:url("../assets/hindi_rhymes_lkg/t_mon.jpg");background-size:660px auto;background-position:-58px -26px;}
+#bandar{left:1022px;top:430px;width:226px;height:250px;transform:rotate(5deg);
+  background-image:url("../assets/hindi_rhymes_lkg/m_tree.jpg");background-size:520px auto;background-position:-154px -20px;}
+/* the big words: a thick navy outline layer under a white rim and the coloured layer */
+.big{position:absolute;font-family:"Anton";line-height:1;white-space:nowrap;}
+.big.ol{color:#0B1F4A;-webkit-text-stroke:30px #0B1F4A;text-shadow:0 16px 0 rgba(10,30,70,.45);}
+.big.wl{color:#fff;-webkit-text-stroke:12px #fff;}
+.n5{left:44px;top:-6px;font-size:360px;transform:rotate(-5deg);}
+.n5.c{color:#F4364C;}
+.w1{left:270px;top:44px;font-size:200px;transform:rotate(3deg);}
+.w1.c{color:#1E88E5;}
+.w2{left:40px;top:318px;font-size:196px;transform:rotate(-2deg);}
+.w2.c{color:#E91E8C;}
+.pill{position:absolute;left:44px;top:572px;white-space:nowrap;font-family:"PopBlack";font-size:84px;color:#fff;
+  background:#2EAD4B;border:8px solid #0B1F4A;border-radius:30px;padding:0 34px;transform:rotate(-3deg);
+  box-shadow:0 12px 0 rgba(10,30,70,.45);line-height:1.3;letter-spacing:1px;}
+</style></head>
+<body><div id="t">
+<div id="rays"></div>
+<div class="dot" style="left:560px;top:560px;width:30px;height:30px;background:#9C27B0;"></div>
+<div class="dot" style="left:640px;top:350px;width:26px;height:26px;background:#2ECC40;"></div>
+<div class="card" id="eleph"></div>
+<div class="card" id="titli"></div>
+<div class="card" id="bandar"></div>
+<div class="big ol n5">5</div><div class="big wl n5">5</div><div class="big c n5">5</div>
+<div class="big ol w1">HINDI</div><div class="big wl w1">HINDI</div><div class="big c w1">HINDI</div>
+<div class="big ol w2">RHYMES!</div><div class="big wl w2">RHYMES!</div><div class="big c w2">RHYMES!</div>
+<div class="pill">MAZEDAAR!</div>
+</div></body></html>

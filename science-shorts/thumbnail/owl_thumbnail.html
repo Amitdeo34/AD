@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+@font-face{font-family:"PopXB";src:url("../engine/fonts/Poppins-ExtraBold.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0d1a08;}
+/* blurred fill behind everything */
+#blur{position:absolute;inset:-80px;background:url("../assets/owl/hook.jpg") 50% 30%/cover;filter:blur(40px) brightness(.55) saturate(1.2);}
+/* main photo: the young owl looking back over its shoulder, head fills the width */
+#photo{position:absolute;left:-523px;top:560px;width:2170px;height:1466px;background:url("../assets/owl/hook.jpg") 0 0/100% 100%;
+  filter:saturate(1.15) contrast(1.06);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 240px);}
+#shadeTop{position:absolute;left:0;right:0;top:0;height:900px;
+  background:linear-gradient(180deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.55) 60%,rgba(0,0,0,0) 100%);}
+#shadeBot{position:absolute;left:0;right:0;bottom:0;height:520px;
+  background:linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,0));}
+.brand{position:absolute;left:64px;top:70px;font-family:"PopBlack";font-size:34px;letter-spacing:3px;color:#fff;
+  border-left:8px solid #FFD60A;padding-left:16px;line-height:1.05;}
+.brand small{display:block;font-family:"PopXB";font-size:18px;letter-spacing:4px;color:#cfd6cf;}
+.head{position:absolute;left:0;right:0;top:150px;text-align:center;font-family:"Anton";line-height:1.0;}
+.l{display:block;paint-order:stroke fill;-webkit-text-stroke:14px #000;text-shadow:0 10px 0 rgba(0,0,0,.5);}
+.l1{font-size:150px;color:#fff;}
+.l2{font-size:290px;color:#FFD60A;margin-top:-10px;}
+.l3{display:inline-block;font-size:104px;color:#fff;background:#E0201B;padding:6px 34px 14px;margin-top:10px;
+  -webkit-text-stroke:0;text-shadow:0 6px 0 rgba(0,0,0,.35);border-radius:14px;transform:rotate(-2deg);
+  box-shadow:0 10px 0 rgba(0,0,0,.45);}
+svg{position:absolute;left:0;top:0;}
+.pill{position:absolute;left:50%;transform:translateX(-50%);top:1500px;white-space:nowrap;
+  font-family:"PopBlack";font-size:47px;color:#111;background:#FFD60A;border:6px solid #000;border-radius:80px;
+  padding:14px 38px 10px;box-shadow:0 10px 0 rgba(0,0,0,.55);}
+.pill b{color:#C4120F;}
+</style></head>
+<body><div id="t">
+<div id="blur"></div>
+<div id="photo"></div>
+<div id="shadeTop"></div>
+<div id="shadeBot"></div>
+<!-- a curved arrow swinging round the owl's head -->
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs><filter id="g" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="0" flood-color="#000" flood-opacity=".6"/></filter></defs>
+  <g filter="url(#g)" fill="none" stroke-linecap="round">
+    <path d="M 78 1330 A 520 520 0 0 1 150 790" stroke="#000" stroke-width="40"/>
+    <path d="M 78 1330 A 520 520 0 0 1 150 790" stroke="#FFD60A" stroke-width="24"/>
+    <polygon points="112,742 214,770 128,840" fill="#FFD60A" stroke="#000" stroke-width="8" stroke-linejoin="round"/>
+  </g>
+</svg>
+<div class="brand">MASTI LAB<small>SCIENCE EXPLAINED</small></div>
+<div class="head">
+  <span class="l l1">ULLU APNA SIR</span>
+  <span class="l l2">270°</span>
+  <span class="l l3">KAISE GHUMATA HAI?</span>
+</div>
+<div class="pill">🦉 Raaz: gardan mein <b>14</b> haddiyan!</div>
+</div></body></html>

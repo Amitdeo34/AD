@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+@font-face{font-family:"PopXB";src:url("../engine/fonts/Poppins-ExtraBold.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1080px;height:1920px;overflow:hidden;background:#06121f;}
+/* fish_sleep (Wikimedia Commons): a fish eye close-up in an aquarium (CC BY 2.0), blurred behind and sharp in a wide band;
+   a lens on a parrotfish resting on the sand at night (CC BY 4.0) */
+#photo{position:absolute;left:-200px;top:-120px;width:1480px;height:2160px;background:url("../assets/fish_sleep/fe3.jpg") 40% 46%/cover;
+  filter:blur(24px) brightness(.45) saturate(1.2);}
+#band{position:absolute;left:0;top:470px;width:1080px;height:715px;background:url("../assets/fish_sleep/fe3.jpg") 36% 46%/auto 150%;
+  filter:saturate(1.2) contrast(1.08);border-top:8px solid #fff;border-bottom:8px solid #fff;box-shadow:0 16px 40px rgba(0,0,0,.6);}
+#lens{position:absolute;left:660px;top:860px;width:360px;height:360px;border-radius:50%;background:url("../assets/fish_sleep/ifrA.jpg") 62% 42%/220% auto;border:14px solid #fff;box-shadow:0 14px 40px rgba(0,0,0,.65);filter:brightness(1.1) contrast(1.1) saturate(1.1);}
+#shadeTop{position:absolute;left:0;right:0;top:0;height:420px;
+  background:linear-gradient(180deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.4) 62%,rgba(0,0,0,0) 100%);}
+#shadeBot{position:absolute;left:0;right:0;bottom:0;height:1000px;
+  background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,0));}
+.brand{position:absolute;left:64px;top:70px;font-family:"PopBlack";font-size:34px;letter-spacing:3px;color:#fff;
+  border-left:8px solid #FFD60A;padding-left:16px;line-height:1.05;}
+.brand small{display:block;font-family:"PopXB";font-size:18px;letter-spacing:4px;color:#d6dde6;}
+.head{position:absolute;left:0;right:0;top:1420px;text-align:center;font-family:"Anton";line-height:1.0;}
+.l3{display:inline-block;font-size:130px;color:#fff;background:#E0201B;padding:6px 44px 16px;
+  text-shadow:0 6px 0 rgba(0,0,0,.35);border-radius:14px;transform:rotate(-2deg);
+  box-shadow:0 10px 0 rgba(0,0,0,.45);}
+svg{position:absolute;overflow:visible;}
+</style></head>
+<body><div id="t">
+<div id="photo"></div>
+<div id="shadeTop"></div>
+<div id="shadeBot"></div>
+<div id="band"></div>
+<!-- a crescent moon: night -->
+<svg style="left:800px;top:500px;" width="200" height="200" viewBox="0 0 200 200">
+  <defs><mask id="cm"><rect width="200" height="200" fill="#fff"/><circle cx="128" cy="72" r="66" fill="#000"/></mask>
+  <filter id="gl"><feGaussianBlur stdDeviation="8"/></filter></defs>
+  <circle cx="100" cy="100" r="76" fill="#FFF3B0" mask="url(#cm)" filter="url(#gl)" opacity=".8"/>
+  <circle cx="100" cy="100" r="76" fill="#FFF3B0" mask="url(#cm)"/>
+</svg>
+<!-- a round lens on a parrotfish resting at night -->
+<div id="lens"></div>
+<svg style="left:0;top:150px;" width="1080" height="260" viewBox="0 0 1080 260">
+  <text x="540" y="210" text-anchor="middle" font-family="Anton" font-size="165" letter-spacing="5"
+        fill="#FFFFFF" stroke="#000" stroke-width="16" stroke-linejoin="round" paint-order="stroke fill">AANKH KHOL KE</text>
+</svg>
+<svg style="left:0;top:1190px;" width="1080" height="290" viewBox="0 0 1080 290">
+  <defs>
+    <linearGradient id="bt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E6FBFF"/><stop offset=".5" stop-color="#5CE1FF"/><stop offset="1" stop-color="#1E8BFF"/>
+    </linearGradient>
+  </defs>
+  <text x="540" y="240" text-anchor="middle" font-family="Anton" font-size="210" letter-spacing="8"
+        fill="rgba(0,0,0,.5)" transform="translate(0 10)">NEEND?</text>
+  <text x="540" y="240" text-anchor="middle" font-family="Anton" font-size="210" letter-spacing="8"
+        fill="url(#bt)" stroke="#000" stroke-width="16" stroke-linejoin="round" paint-order="stroke fill">NEEND?</text>
+</svg>
+<div class="brand">MASTI LAB<small>SCIENCE EXPLAINED</small></div>
+</div></body></html>

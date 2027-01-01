@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+@font-face{font-family:"PopXB";src:url("../engine/fonts/Poppins-ExtraBold.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0d141c;}
+/* an ambulance front in Chiang Mai with AMBULANCE in mirror writing (public domain): blurred behind, sharp in a band;
+   the maker's badge is blurred and covered by a label; a rear-view mirror shows the same words flipped, reading right */
+#photo{position:absolute;left:-200px;top:-120px;width:1480px;height:2160px;background:url("../assets/mirror_flip/chiang.jpg") 25% 50%/cover;
+  filter:blur(26px) brightness(.45) saturate(1.1);}
+#band{position:absolute;left:0;top:450px;width:1080px;height:715px;overflow:hidden;
+  border-top:8px solid #fff;border-bottom:8px solid #fff;box-shadow:0 16px 40px rgba(0,0,0,.6);}
+#bandImg{position:absolute;left:-60px;top:-543px;width:2400px;height:1800px;background:url("../assets/mirror_flip/chiang.jpg") 0 0/2400px 1800px;
+  filter:saturate(1.1) contrast(1.06);}
+#logoBlur{position:absolute;left:391px;top:440px;width:140px;height:140px;border-radius:50%;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);}
+#shadeTop{position:absolute;left:0;right:0;top:0;height:420px;
+  background:linear-gradient(180deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.4) 62%,rgba(0,0,0,0) 100%);}
+#shadeBot{position:absolute;left:0;right:0;bottom:0;height:1000px;
+  background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,0));}
+.chip{position:absolute;font-family:"PopBlack";letter-spacing:2px;padding:10px 26px;border-radius:16px;
+  box-shadow:0 8px 20px rgba(0,0,0,.5);white-space:nowrap;}
+/* rear-view mirror: the photo flipped left-right */
+#mirror{position:absolute;left:470px;top:1060px;width:560px;height:230px;border-radius:115px;overflow:hidden;
+  border:14px solid #1d232b;box-shadow:0 0 0 5px #fff,0 18px 40px rgba(0,0,0,.7);transform:rotate(-4deg);}
+#mirImg{position:absolute;left:0;top:0;width:100%;height:100%;transform:scaleX(-1);}
+#mirImg div{position:absolute;left:-120px;top:-470px;width:1600px;height:1200px;
+  background:url("../assets/mirror_flip/chiang.jpg") 0 0/1600px 1200px;filter:saturate(1.1) contrast(1.08) brightness(1.05);}
+#glint{position:absolute;left:0;top:0;width:100%;height:100%;
+  background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.28) 40%,rgba(255,255,255,0) 52%);}
+.brand{position:absolute;left:64px;top:70px;font-family:"PopBlack";font-size:34px;letter-spacing:3px;color:#fff;
+  border-left:8px solid #FFD60A;padding-left:16px;line-height:1.05;}
+.brand small{display:block;font-family:"PopXB";font-size:18px;letter-spacing:4px;color:#d6dde6;}
+svg{position:absolute;overflow:visible;}
+</style></head>
+<body><div id="t">
+<div id="photo"></div>
+<div id="shadeTop"></div>
+<div id="shadeBot"></div>
+<div id="band"><div id="bandImg"></div><div id="logoBlur"></div><div style="position:absolute;left:30px;top:0px;width:200px;height:130px;border-radius:24px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);"></div></div>
+<div class="chip" style="left:250px;top:930px;font-size:44px;background:#E0201B;color:#fff;transform:rotate(-3deg);">ULTA LIKHA!</div>
+<div id="mirror"><div id="mirImg"><div></div></div><div style="position:absolute;left:283px;top:190px;width:100px;height:100px;border-radius:50%;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);"></div><div id="glint"></div></div>
+<div class="chip" style="left:500px;top:1335px;font-size:40px;background:#3DDC97;color:#0B1220;transform:rotate(-3deg);">SHEESHE MEIN SEEDHA</div>
+<svg style="left:0;top:150px;" width="1080" height="260" viewBox="0 0 1080 260">
+  <text x="540" y="210" text-anchor="middle" font-family="Anton" font-size="175" letter-spacing="6"
+        fill="#FFFFFF" stroke="#000" stroke-width="16" stroke-linejoin="round" paint-order="stroke fill">SHEESHA</text>
+</svg>
+<svg style="left:0;top:1450px;" width="1080" height="290" viewBox="0 0 1080 290">
+  <defs>
+    <linearGradient id="bt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF6C9"/><stop offset=".5" stop-color="#FFD23F"/><stop offset="1" stop-color="#FF9F1C"/>
+    </linearGradient>
+  </defs>
+  <text x="540" y="240" text-anchor="middle" font-family="Anton" font-size="190" letter-spacing="6"
+        fill="rgba(0,0,0,.5)" transform="translate(0 10)">ULTA KYUN?</text>
+  <text x="540" y="240" text-anchor="middle" font-family="Anton" font-size="190" letter-spacing="6"
+        fill="url(#bt)" stroke="#000" stroke-width="16" stroke-linejoin="round" paint-order="stroke fill">ULTA KYUN?</text>
+</svg>
+<div class="brand">MASTI LAB<small>SCIENCE EXPLAINED</small></div>
+</div></body></html>

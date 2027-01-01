@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+@font-face{font-family:"PopXB";src:url("../engine/fonts/Poppins-ExtraBold.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1080px;height:1920px;overflow:hidden;background:#140f08;}
+/* a small frog caught in mid-leap (CC BY 2.0), blurred behind and sharp in a wide band; a drawn slingshot (gulel) */
+#photo{position:absolute;left:-200px;top:-120px;width:1480px;height:2160px;background:url("../assets/frog_jump/jump.jpg") 50% 60%/cover;
+  filter:blur(24px) brightness(.5) saturate(1.2);}
+#band{position:absolute;left:0;top:470px;width:1080px;height:715px;background:url("../assets/frog_jump/jump.jpg") 46% 62%/1200px auto;
+  filter:saturate(1.15) contrast(1.06);border-top:8px solid #fff;border-bottom:8px solid #fff;box-shadow:0 16px 40px rgba(0,0,0,.6);}
+#shadeTop{position:absolute;left:0;right:0;top:0;height:420px;
+  background:linear-gradient(180deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.4) 62%,rgba(0,0,0,0) 100%);}
+#shadeBot{position:absolute;left:0;right:0;bottom:0;height:1000px;
+  background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,0));}
+.brand{position:absolute;left:64px;top:70px;font-family:"PopBlack";font-size:34px;letter-spacing:3px;color:#fff;
+  border-left:8px solid #FFD60A;padding-left:16px;line-height:1.05;}
+.brand small{display:block;font-family:"PopXB";font-size:18px;letter-spacing:4px;color:#d6dde6;}
+svg{position:absolute;overflow:visible;}
+</style></head>
+<body><div id="t">
+<div id="photo"></div>
+<div id="shadeTop"></div>
+<div id="shadeBot"></div>
+<div id="band"></div>
+<!-- the leap: a dotted arc ahead of the frog -->
+<svg style="left:0;top:470px;" width="1080" height="715" viewBox="0 0 1080 715">
+  <ellipse cx="270" cy="500" rx="285" ry="105" transform="rotate(-14 270 500)" fill="none" stroke="#FFD23F" stroke-width="10" stroke-dasharray="26 16" opacity=".95"/>
+  <path d="M 960 330 Q 1060 150 1150 250" fill="none" stroke="#FFD23F" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 26"/>
+</svg>
+<!-- slingshot (gulel), drawn -->
+<svg style="left:770px;top:1000px;" width="260" height="330" viewBox="-130 -150 260 330">
+  <circle r="150" cy="20" fill="rgba(6,14,28,.85)" stroke="#fff" stroke-width="8"/>
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M0 150 L0 30 M0 40 Q-20 -30 -80 -100 M0 40 Q20 -30 80 -100" stroke="#3B2412" stroke-width="40"/>
+    <path d="M0 150 L0 30 M0 40 Q-20 -30 -80 -100 M0 40 Q20 -30 80 -100" stroke="#A8723D" stroke-width="28"/>
+    <path d="M-80 -100 L-20 95 L20 95 L80 -100" stroke="#FFB020" stroke-width="10"/>
+  </g>
+  <rect x="-28" y="82" width="56" height="26" rx="9" fill="#5A3A22"/>
+  <circle cy="95" r="18" fill="#9AA3AD" stroke="#2A3038" stroke-width="4"/>
+</svg>
+<svg style="left:0;top:150px;" width="1080" height="260" viewBox="0 0 1080 260">
+  <text x="540" y="210" text-anchor="middle" font-family="Anton" font-size="175" letter-spacing="6"
+        fill="#FFFFFF" stroke="#000" stroke-width="16" stroke-linejoin="round" paint-order="stroke fill">GULEL WALE</text>
+</svg>
+<svg style="left:0;top:1330px;" width="1080" height="300" viewBox="0 0 1080 300">
+  <defs>
+    <linearGradient id="bt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E9FFD6"/><stop offset=".5" stop-color="#9BE86A"/><stop offset="1" stop-color="#3FBF4F"/>
+    </linearGradient>
+  </defs>
+  <text x="540" y="250" text-anchor="middle" font-family="Anton" font-size="240" letter-spacing="8"
+        fill="rgba(0,0,0,.5)" transform="translate(0 10)">PAIR!</text>
+  <text x="540" y="250" text-anchor="middle" font-family="Anton" font-size="240" letter-spacing="8"
+        fill="url(#bt)" stroke="#000" stroke-width="16" stroke-linejoin="round" paint-order="stroke fill">PAIR!</text>
+</svg>
+<div class="brand">MASTI LAB<small>SCIENCE EXPLAINED</small></div>
+</div></body></html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- YouTube thumbnail (1280x720) for the long video "Bijli hamare ghar tak kaise aati hai?".
+     node render_thumbnail.cjs electricity_thumbnail.html out.png 1280 720
+     Real photos only (Wikimedia Commons, see episodes/electricity_credits.txt): a power line tower in an Indian
+     field at dusk ("Andiarpalayam - panoramio.jpg", CC BY 3.0, raguleo) and a glowing light bulb in a disc
+     ("Illuminated Incandescent Bulb.jpg", CC0, J. M. Pearson; cropped). A drawn bolt and a dashed line join them. -->
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+@font-face{font-family:"PopXB";src:url("../engine/fonts/Poppins-ExtraBold.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1280px;height:720px;overflow:hidden;background:#06102e;}
+.bg{position:absolute;left:-10px;top:-40px;width:1300px;filter:saturate(1.25) contrast(1.1) brightness(0.95);}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,8,40,.66) 0%,rgba(2,8,40,.22) 40%,rgba(0,0,0,0) 58%,rgba(0,0,0,.6) 100%),
+  linear-gradient(90deg,rgba(2,8,40,.55) 0%,rgba(2,8,40,0) 58%),linear-gradient(270deg,rgba(2,6,30,.55) 0%,rgba(2,6,30,0) 40%);}
+.head{position:absolute;left:40px;top:16px;font-family:"Anton";line-height:.94;text-align:left;}
+.l{display:block;paint-order:stroke fill;-webkit-text-stroke:13px #000;text-shadow:0 9px 0 rgba(0,0,0,.55);}
+.l1{font-size:150px;color:#fff;letter-spacing:3px;}
+.l2{font-size:150px;color:#FFE14D;margin-top:2px;letter-spacing:2px;}
+.wire{position:absolute;left:0;top:0;width:1280px;height:720px;}
+.glow{position:absolute;right:-40px;bottom:-60px;width:520px;height:520px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,230,120,.75) 0%,rgba(255,200,60,.35) 38%,rgba(255,190,40,0) 70%);}
+.disc{position:absolute;right:58px;bottom:46px;width:300px;height:300px;border-radius:50%;overflow:hidden;
+  box-shadow:0 0 0 9px #FFE14D,0 0 60px 18px rgba(255,220,90,.75),0 12px 30px rgba(0,0,0,.7);background:#3a2a10;}
+.disc img{position:absolute;left:-87px;top:-86px;width:474px;filter:brightness(1.12) saturate(1.15);}
+.bolt{position:absolute;left:545px;top:335px;width:170px;height:250px;transform:rotate(12deg);}
+.brand{position:absolute;left:44px;bottom:26px;font-family:"PopBlack";font-size:30px;letter-spacing:3px;color:#fff;
+  border-left:7px solid #FFE14D;padding-left:14px;line-height:1.05;text-shadow:0 3px 6px rgba(0,0,0,.8);}
+.brand small{display:block;font-family:"PopXB";font-size:14px;letter-spacing:4px;color:#d9f6ff;}
+</style></head>
+<body><div id="t">
+<img class="bg" src="../assets/electricity/tower.jpg">
+<div class="shade"></div>
+<svg class="wire" viewBox="0 0 1280 720">
+  <path d="M905 128 Q 1010 250 1062 368" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-dasharray="2 34" opacity=".55"/>
+  <path d="M905 128 Q 1010 250 1062 368" fill="none" stroke="#FFE14D" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 34"/>
+</svg>
+<div class="glow"></div>
+<div class="disc"><img src="../assets/electricity/bulb.jpg"></div>
+<svg class="bolt" viewBox="0 0 120 180"><path d="M72 4 L10 98 L52 98 L34 176 L110 66 L66 66 L88 4 Z" fill="#FFE14D" stroke="#000" stroke-width="9" stroke-linejoin="round"/></svg>
+<div class="head">
+  <span class="l l1">BIJLI KAHAN</span>
+  <span class="l l2">SE AATI?</span>
+</div>
+<div class="brand">MASTI LAB<small>MAZEDAAR SCIENCE</small></div>
+</div></body></html>

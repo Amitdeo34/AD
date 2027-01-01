@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+@font-face{font-family:"PopXB";src:url("../engine/fonts/Poppins-ExtraBold.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1080px;height:1920px;overflow:hidden;background:linear-gradient(180deg,#7f97b4 0%,#b9c8d8 100%);}
+/* the camels at the trough (the 'side' photo): the one-humped camel on the left fills the middle,
+   its hump top is near (400, 900) */
+#photo{position:absolute;left:-140px;top:300px;width:2240px;height:1680px;background:url("../assets/camel_hump/side.jpg") 0 0/100% 100%;
+  filter:saturate(1.35) contrast(1.1);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 140px);}
+#shadeTop{position:absolute;left:0;right:0;top:0;height:820px;
+  background:linear-gradient(180deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.45) 66%,rgba(0,0,0,0) 100%);}
+#shadeBot{position:absolute;left:0;right:0;bottom:0;height:520px;
+  background:linear-gradient(0deg,rgba(0,0,0,.75),rgba(0,0,0,0));}
+.brand{position:absolute;left:64px;top:70px;font-family:"PopBlack";font-size:34px;letter-spacing:3px;color:#fff;
+  border-left:8px solid #FFD60A;padding-left:16px;line-height:1.05;}
+.brand small{display:block;font-family:"PopXB";font-size:18px;letter-spacing:4px;color:#d6dde6;}
+.head{position:absolute;left:0;right:0;top:430px;text-align:center;font-family:"Anton";line-height:1.0;}
+.l3{display:inline-block;font-size:96px;color:#fff;background:#E0201B;padding:6px 34px 14px;
+  text-shadow:0 6px 0 rgba(0,0,0,.35);border-radius:14px;transform:rotate(-2deg);
+  box-shadow:0 10px 0 rgba(0,0,0,.45);}
+.pill{position:absolute;left:50%;transform:translateX(-50%);top:1730px;white-space:nowrap;
+  font-family:"PopBlack";font-size:50px;color:#111;background:#FFE08A;border:6px solid #000;border-radius:80px;
+  padding:14px 38px 10px;box-shadow:0 10px 0 rgba(0,0,0,.55);}
+.pill b{color:#C0392B;}
+.tag{position:absolute;font-family:"PopBlack";font-size:46px;color:#111;background:#FFD60A;border:5px solid #000;border-radius:16px;
+  padding:4px 22px 0;box-shadow:0 7px 0 rgba(0,0,0,.5);white-space:nowrap;}
+.card{position:absolute;border-radius:40px;background:rgba(10,16,28,.66);border:4px solid rgba(255,255,255,.35);
+  box-shadow:0 18px 30px rgba(0,0,0,.5);}
+svg{position:absolute;overflow:visible;}
+</style></head>
+<body><div id="t">
+<div id="photo"></div>
+<div id="shadeTop"></div>
+<div id="shadeBot"></div>
+<!-- the big title: sand-coloured letters with a thick black outline -->
+<svg style="left:0;top:160px;" width="1080" height="280" viewBox="0 0 1080 280">
+  <defs>
+    <linearGradient id="sd" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF1C2"/><stop offset=".55" stop-color="#FFC861"/><stop offset="1" stop-color="#E8952E"/>
+    </linearGradient>
+  </defs>
+  <text x="540" y="240" text-anchor="middle" font-family="Anton" font-size="220" letter-spacing="6"
+        textLength="980" lengthAdjust="spacingAndGlyphs"
+        fill="rgba(0,0,0,.5)" transform="translate(0 10)">OONT KA KUBAD</text>
+  <text x="540" y="240" text-anchor="middle" font-family="Anton" font-size="220" letter-spacing="6"
+        textLength="980" lengthAdjust="spacingAndGlyphs"
+        fill="url(#sd)" stroke="#000" stroke-width="16" stroke-linejoin="round" paint-order="stroke fill">OONT KA KUBAD</text>
+</svg>
+<div class="head"><span class="l3">ANDAR KYA HAI?</span></div>
+<!-- an x-ray lens on the hump: fat inside, shown as yellow globules -->
+<svg style="left:0;top:0;" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <radialGradient id="ft" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#FFF6C8"/><stop offset=".5" stop-color="#FFD45E"/><stop offset="1" stop-color="#E9A21F"/></radialGradient>
+    <clipPath id="lens"><circle cx="405" cy="985" r="135"/></clipPath>
+    <filter id="gl"><feGaussianBlur stdDeviation="8"/></filter>
+  </defs>
+  <circle cx="405" cy="985" r="150" fill="#FFD45E" opacity=".45" filter="url(#gl)"/>
+  <g clip-path="url(#lens)">
+    <rect x="260" y="840" width="300" height="300" fill="#3b2410" opacity=".55"/>
+    <g fill="url(#ft)" stroke="#9A5A06" stroke-width="4">
+      <circle cx="340" cy="930" r="44"/><circle cx="425" cy="905" r="50"/><circle cx="495" cy="960" r="42"/>
+      <circle cx="320" cy="1025" r="46"/><circle cx="405" cy="1000" r="48"/><circle cx="488" cy="1045" r="44"/>
+      <circle cx="360" cy="1095" r="40"/><circle cx="445" cy="1092" r="38"/>
+    </g>
+  </g>
+  <circle cx="405" cy="985" r="135" fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="26 14"/>
+  <circle cx="405" cy="985" r="147" fill="none" stroke="#000" stroke-width="5" opacity=".6"/>
+</svg>
+<div class="tag" style="left:90px;top:1150px;transform:rotate(-3deg);background:#9CFFB8;">CHARBI &#10004;</div>
+<!-- the myth: a water drop, crossed out -->
+<div class="card" style="left:705px;top:1090px;width:310px;height:330px;"></div>
+<svg style="left:705px;top:1090px;" width="310" height="330" viewBox="0 0 310 330">
+  <defs>
+    <radialGradient id="dg" cx=".38" cy=".34" r=".78"><stop offset="0" stop-color="#F2FBFF"/><stop offset=".45" stop-color="#7CC8FF"/><stop offset="1" stop-color="#1F6FC4"/></radialGradient>
+  </defs>
+  <path d="M155 40 C 185 100 250 150 250 215 C 250 270 208 305 155 305 C 102 305 60 270 60 215 C 60 150 125 100 155 40 Z"
+        fill="url(#dg)" stroke="#000" stroke-width="8"/>
+  <ellipse cx="112" cy="200" rx="12" ry="32" fill="#fff" opacity=".6" transform="rotate(18 112 200)"/>
+  <g stroke-linecap="round">
+    <line x1="55" y1="80" x2="255" y2="290" stroke="#000" stroke-width="40"/>
+    <line x1="255" y1="80" x2="55" y2="290" stroke="#000" stroke-width="40"/>
+    <line x1="55" y1="80" x2="255" y2="290" stroke="#FF3B30" stroke-width="26"/>
+    <line x1="255" y1="80" x2="55" y2="290" stroke="#FF3B30" stroke-width="26"/>
+  </g>
+</svg>
+<div class="tag" style="left:655px;top:1440px;transform:rotate(3deg);background:#FFFFFF;">PAANI? NAHI!</div>
+<div class="brand">MASTI LAB<small>SCIENCE EXPLAINED</small></div>
+<div class="pill">Asli raaz: <b>charbi = taakat!</b></div>
+</div></body></html>

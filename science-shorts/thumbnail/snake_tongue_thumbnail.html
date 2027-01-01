@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+@font-face{font-family:"PopXB";src:url("../engine/fonts/Poppins-ExtraBold.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1080px;height:1920px;overflow:hidden;background:#1d2414;}
+/* a real garter snake, face on, tongue out (the 'garter' photo) */
+#photo{position:absolute;left:-996px;top:-117px;width:3072px;height:2312px;background:url("../assets/snake_tongue/garter.jpg") 0 0/100% 100%;
+  filter:saturate(1.2) contrast(1.1);}
+#shadeTop{position:absolute;left:0;right:0;top:0;height:700px;
+  background:linear-gradient(180deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.5) 62%,rgba(0,0,0,0) 100%);}
+#shadeBot{position:absolute;left:0;right:0;bottom:0;height:420px;
+  background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,0));}
+.brand{position:absolute;left:64px;top:70px;font-family:"PopBlack";font-size:34px;letter-spacing:3px;color:#fff;
+  border-left:8px solid #FFD60A;padding-left:16px;line-height:1.05;}
+.brand small{display:block;font-family:"PopXB";font-size:18px;letter-spacing:4px;color:#d6dde6;}
+.head{position:absolute;left:0;right:0;top:440px;text-align:center;font-family:"Anton";line-height:1.0;}
+.l3{display:inline-block;font-size:92px;color:#fff;background:#E0201B;padding:6px 34px 14px;
+  text-shadow:0 6px 0 rgba(0,0,0,.35);border-radius:14px;transform:rotate(-2deg);
+  box-shadow:0 10px 0 rgba(0,0,0,.45);}
+.pill{position:absolute;left:50%;transform:translateX(-50%);top:1730px;white-space:nowrap;
+  font-family:"PopBlack";font-size:50px;color:#111;background:#FFE08A;border:6px solid #000;border-radius:80px;
+  padding:14px 38px 10px;box-shadow:0 10px 0 rgba(0,0,0,.55);}
+.pill b{color:#1E6FD0;}
+.tag{position:absolute;font-family:"PopBlack";font-size:46px;color:#111;background:#FFD60A;border:5px solid #000;border-radius:16px;
+  padding:4px 22px 0;box-shadow:0 7px 0 rgba(0,0,0,.5);white-space:nowrap;}
+svg{position:absolute;overflow:visible;}
+</style></head>
+<body><div id="t">
+<div id="photo"></div>
+<div id="shadeTop"></div>
+<div id="shadeBot"></div>
+<!-- the big title: green letters with a thick black outline -->
+<svg style="left:0;top:160px;" width="1080" height="290" viewBox="0 0 1080 290">
+  <defs>
+    <linearGradient id="bt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F2FFE8"/><stop offset=".5" stop-color="#7CF29A"/><stop offset="1" stop-color="#16B85A"/>
+    </linearGradient>
+  </defs>
+  <text x="540" y="250" text-anchor="middle" font-family="Anton" font-size="230" letter-spacing="16"
+        fill="rgba(0,0,0,.5)" transform="translate(0 10)">SAANP</text>
+  <text x="540" y="250" text-anchor="middle" font-family="Anton" font-size="230" letter-spacing="16"
+        fill="url(#bt)" stroke="#000" stroke-width="16" stroke-linejoin="round" paint-order="stroke fill">SAANP</text>
+</svg>
+<div class="head"><span class="l3">JEEBH KYUN NIKAALTA?</span></div>
+<!-- a yellow target ring on the tongue -->
+<svg style="left:0;top:0;" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <g fill="none" stroke="#FFD60A" stroke-width="10" stroke-linecap="round" style="filter:drop-shadow(0 0 10px rgba(255,214,10,.8))">
+    <path d="M 470 1250 A 140 140 0 0 1 640 1240"/><path d="M 700 1330 A 140 140 0 0 1 690 1500"/>
+    <path d="M 640 1570 A 140 140 0 0 1 470 1580"/><path d="M 410 1500 A 140 140 0 0 1 420 1320"/>
+  </g>
+</svg>
+<div class="tag" style="left:700px;top:1150px;transform:rotate(4deg);">JEEBH!</div>
+<div class="brand">MASTI LAB<small>SCIENCE EXPLAINED</small></div>
+<div class="pill">Jeebh ka <b>asli kaam?</b></div>
+</div></body></html>

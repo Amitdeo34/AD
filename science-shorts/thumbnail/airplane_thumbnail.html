@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- YouTube thumbnail (1280x720) for the long video "Hawaai jahaaz hawa mein kaise udta hai?".
+     node render_thumbnail.cjs airplane_thumbnail.html out.png 1280 720
+     Real photos only (Wikimedia Commons, see episodes/airplane_credits.txt): NASA's 747SP lifting off the runway
+     ("SOFIA ... (AFRC2021-0096-03)", public domain, NASA / Joshua Fisher) and a close-up of a jet engine fan in a disc
+     (Commons "... plane engine, Amsterdam airport 02", CC0, WhisperToMe; cropped), with a "?". A drawn arrow shows lift. No airline is shown. -->
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+@font-face{font-family:"PopXB";src:url("../engine/fonts/Poppins-ExtraBold.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1280px;height:720px;overflow:hidden;background:#0b1830;}
+.bg{position:absolute;left:-60px;top:-30px;width:1420px;filter:saturate(1.15) contrast(1.08) brightness(1.04);}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,10,40,.62) 0%,rgba(0,10,40,.25) 34%,rgba(0,0,0,0) 52%,rgba(0,0,0,0) 74%,rgba(0,0,0,.55) 100%),
+  linear-gradient(90deg,rgba(0,10,40,.45) 0%,rgba(0,10,40,0) 55%);}
+.head{position:absolute;left:40px;top:14px;font-family:"Anton";line-height:.93;text-align:left;}
+.l{display:block;paint-order:stroke fill;-webkit-text-stroke:13px #000;text-shadow:0 9px 0 rgba(0,0,0,.55);}
+.l1{font-size:150px;color:#fff;letter-spacing:3px;}
+.l2{font-size:150px;color:#FFD23F;margin-top:2px;}
+.arrow{position:absolute;left:840px;top:150px;width:120px;height:230px;}
+.lift{position:absolute;left:960px;top:150px;font-family:"Anton";font-size:64px;line-height:1;color:#5EE6B0;letter-spacing:2px;
+  paint-order:stroke fill;-webkit-text-stroke:9px #000;text-shadow:0 5px 0 rgba(0,0,0,.5);}
+.disc{position:absolute;right:52px;bottom:40px;width:190px;height:190px;border-radius:50%;overflow:hidden;
+  box-shadow:0 0 0 7px #6EC6FF,0 10px 26px rgba(0,0,0,.7);background:#3a6db0;}
+.disc img{position:absolute;left:-127px;top:-93px;width:332px;}
+.q{position:absolute;right:240px;bottom:60px;font-family:"Anton";font-size:150px;line-height:1;color:#6EC6FF;
+  paint-order:stroke fill;-webkit-text-stroke:11px #000;text-shadow:0 7px 0 rgba(0,0,0,.5);transform:rotate(-10deg);}
+.brand{position:absolute;left:44px;bottom:26px;font-family:"PopBlack";font-size:30px;letter-spacing:3px;color:#fff;
+  border-left:7px solid #FFD23F;padding-left:14px;line-height:1.05;text-shadow:0 3px 6px rgba(0,0,0,.8);}
+.brand small{display:block;font-family:"PopXB";font-size:14px;letter-spacing:4px;color:#ffe9c4;}
+</style></head>
+<body><div id="t">
+<img class="bg" src="../assets/airplane/takeoff.jpg">
+<div class="shade"></div>
+<div class="head">
+  <span class="l l1">JAHAAZ</span>
+  <span class="l l2">KAISE UDTA?</span>
+</div>
+<svg class="arrow" viewBox="0 0 120 230"><path d="M60 6 L112 82 L80 82 L80 224 L40 224 L40 82 L8 82 Z" fill="#5EE6B0" stroke="#000" stroke-width="9" stroke-linejoin="round"/></svg>
+<div class="lift">LIFT</div>
+<div class="q">?</div>
+<div class="disc"><img src="../assets/airplane/engine.jpg"></div>
+<div class="brand">MASTI LAB<small>MAZEDAAR SCIENCE</small></div>
+</div></body></html>

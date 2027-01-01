@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+@font-face{font-family:"PopXB";src:url("../engine/fonts/Poppins-ExtraBold.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0a0f2a;}
+/* the CC0 photo of a big lightning bolt (the hook photo) fills the frame, its bolt near the centre */
+#photo{position:absolute;left:-670px;top:0;width:2880px;height:1920px;background:url("../assets/lightning/hook.jpg") 0 0/100% 100%;
+  filter:saturate(1.15) contrast(1.08) brightness(1.05);}
+#shadeTop{position:absolute;left:0;right:0;top:0;height:900px;
+  background:linear-gradient(180deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.5) 62%,rgba(0,0,0,0) 100%);}
+#shadeBot{position:absolute;left:0;right:0;bottom:0;height:420px;
+  background:linear-gradient(0deg,rgba(0,0,0,.65),rgba(0,0,0,0));}
+.brand{position:absolute;left:64px;top:70px;font-family:"PopBlack";font-size:34px;letter-spacing:3px;color:#fff;
+  border-left:8px solid #FFD60A;padding-left:16px;line-height:1.05;}
+.brand small{display:block;font-family:"PopXB";font-size:18px;letter-spacing:4px;color:#d6dde6;}
+.head{position:absolute;left:0;right:0;top:165px;text-align:center;font-family:"Anton";line-height:1.0;}
+.l{display:block;paint-order:stroke fill;-webkit-text-stroke:14px #000;text-shadow:0 10px 0 rgba(0,0,0,.5);}
+.l1{font-size:300px;color:#FFF27A;letter-spacing:10px;text-shadow:0 0 60px rgba(255,242,122,.6),0 10px 0 rgba(0,0,0,.5);}
+.l3{display:inline-block;font-size:100px;color:#fff;background:#E0201B;padding:6px 34px 14px;margin-top:16px;
+  -webkit-text-stroke:0;text-shadow:0 6px 0 rgba(0,0,0,.35);border-radius:14px;transform:rotate(-2deg);
+  box-shadow:0 10px 0 rgba(0,0,0,.45);}
+.l4{display:inline-block;font-size:66px;color:#fff;background:#1E78D9;padding:4px 28px 10px;margin-top:22px;
+  -webkit-text-stroke:0;text-shadow:0 5px 0 rgba(0,0,0,.35);border-radius:12px;transform:rotate(1.5deg);
+  box-shadow:0 8px 0 rgba(0,0,0,.45);}
+.pill{position:absolute;left:50%;transform:translateX(-50%);top:1640px;white-space:nowrap;
+  font-family:"PopBlack";font-size:46px;color:#111;background:#FFF27A;border:6px solid #000;border-radius:80px;
+  padding:14px 38px 10px;box-shadow:0 10px 0 rgba(0,0,0,.55);}
+.pill b{color:#C4120F;}
+</style></head>
+<body><div id="t">
+<div id="photo"></div>
+<div id="shadeTop"></div>
+<div id="shadeBot"></div>
+<div class="brand">MASTI LAB<small>SCIENCE EXPLAINED</small></div>
+<div class="head">
+  <span class="l l1">BIJLI</span>
+  <span class="l l3">KAISE CHAMAKTI HAI?</span><br>
+  <span class="l l4">BAADAL KYUN GARAJTA HAI?</span>
+</div>
+<div class="pill">Raaz: baadal mein <b>zabardast spark!</b></div>
+</div></body></html>

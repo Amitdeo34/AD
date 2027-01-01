@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- YouTube thumbnail (1280x720) for the long video "Pakshiyon ke naam aur awaaz: bird names and sounds in Hindi and
+     English" (Masti Lab).  node render_thumbnail.cjs birds_thumbnail.html out.png 1280 720
+     Two cards on a soft green-blue bokeh: on the left a cream field-guide card (coral band, white feather) asks
+     "KAUN SA PAKSHI?"; on the right a big white-edged photo card of a real peacock's head and crest, with sound-wave
+     rings; three real photos in round frames along the bottom (a parakeet, a tawny owl, a kingfisher). Wikimedia Commons photos, credited in episodes/birds_credits.txt.
+     No drawn faces, no cartoons. -->
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1280px;height:720px;overflow:hidden;background:#0E3B3F;}
+#bg{position:absolute;left:-40px;top:-40px;width:1360px;height:800px;background-image:url("../assets/birds/p_peacock.jpg");
+  background-repeat:no-repeat;background-size:cover;background-position:60% 40%;filter:blur(22px) saturate(1.3) brightness(.78);}
+#pc{position:absolute;left:652px;top:34px;width:590px;height:560px;border-radius:30px;border:12px solid #FFFFFF;box-sizing:border-box;
+  background-image:url("../assets/birds/p_peacock.jpg");background-repeat:no-repeat;background-size:var(--ps,182%);
+  background-position:var(--pp,58% 26%);transform:rotate(2.5deg);box-shadow:0 0 0 8px #0E7C8C,14px 20px 0 8px rgba(0,0,0,.32);
+  filter:saturate(1.12) contrast(1.04);}
+/* a soft teal shade on the left so the card stands out, and a warm glow on the fan */
+#shade{position:absolute;inset:0;background:radial-gradient(ellipse 700px 420px at 50% 100%,rgba(8,40,44,.45),rgba(8,40,44,0) 75%);}
+/* the field-guide card */
+#card{position:absolute;left:44px;top:48px;width:560px;height:452px;background:#FFF6E6;border-radius:30px;transform:rotate(-2.5deg);
+  box-shadow:14px 20px 0 rgba(0,0,0,.32);overflow:hidden;border:8px solid #FFFFFF;box-sizing:border-box;}
+#band{position:absolute;left:0;top:0;width:100%;height:92px;background:#F0643C;}
+#band .dot{position:absolute;top:30px;width:30px;height:30px;border-radius:50%;background:#FFF6E6;}
+.feather{position:absolute;left:452px;top:12px;width:60px;height:150px;transform:rotate(28deg);transform-origin:50% 100%;}
+.feather .v{position:absolute;left:6px;top:0;width:48px;height:132px;border-radius:50% 50% 46% 46% / 62% 62% 38% 38%;
+  background:linear-gradient(90deg,#FFFFFF 0 46%,#F4E6CF 46% 54%,#FFFFFF 54%);}
+.feather .q{position:absolute;left:28px;top:20px;width:4px;height:128px;background:#C9A77A;border-radius:2px;}
+#l1,#l2{position:absolute;left:0;width:100%;text-align:center;font-family:"Anton";line-height:1;}
+#l1{top:118px;font-size:120px;color:#0B4F57;letter-spacing:3px;}
+#l2{top:242px;font-size:176px;color:#F0643C;letter-spacing:2px;
+  text-shadow:-5px -5px 0 #0B4F57,5px -5px 0 #0B4F57,-5px 5px 0 #0B4F57,5px 5px 0 #0B4F57,0 7px 0 #0B4F57,8px 12px 0 rgba(0,0,0,.18);}
+/* round photos */
+.disc{position:absolute;width:200px;height:200px;border-radius:50%;background-repeat:no-repeat;background-color:#222;
+  border:10px solid #FFFFFF;box-sizing:border-box;box-shadow:0 0 0 9px var(--c),10px 16px 0 9px rgba(0,0,0,.35);}
+#a{left:300px;top:500px;--c:#2F9E52;background-image:url("../assets/birds/p_parrot.jpg");background-size:var(--as,230%);background-position:var(--ap,14% 20%);}
+#b{left:540px;top:510px;--c:#FFC23C;background-image:url("../assets/birds/p_owl.jpg");background-size:var(--bs2,260%);background-position:var(--bp2,73% 26%);}
+#c{left:780px;top:500px;--c:#0E7C8C;background-image:url("../assets/birds/q_kf.jpg");background-size:var(--cs,210%);background-position:var(--cp,36% 34%);}
+/* sound rings near the peacock */
+.ring{position:absolute;border-radius:50%;border:9px solid #FFC23C;opacity:.9;}
+#r1{left:1110px;top:440px;width:90px;height:90px;}
+#r2{left:1088px;top:418px;width:134px;height:134px;opacity:.6;}
+#r3{left:1066px;top:396px;width:178px;height:178px;opacity:.32;}
+</style></head>
+<body><div id="t">
+  <div id="bg"></div><div id="shade"></div>
+  <div id="pc"></div>
+  <div class="ring" id="r3"></div><div class="ring" id="r2"></div><div class="ring" id="r1"></div>
+  <div id="card">
+    <div id="band"><div class="dot" style="left:34px"></div><div class="dot" style="left:80px;background:#FFC23C"></div></div>
+    <div class="feather"><div class="v"></div><div class="q"></div></div>
+    <div id="l1">KAUN SA</div>
+    <div id="l2">PAKSHI?</div>
+  </div>
+  <div class="disc" id="a"></div><div class="disc" id="b"></div><div class="disc" id="c"></div>
+</div></body></html>

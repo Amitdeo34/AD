@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- YouTube thumbnail (1280x720) for the long video "Rangon ke naam: colours in Hindi and English" (Masti Lab).
+     node render_thumbnail.cjs colours_thumbnail.html out.png 1280 720
+     Six real Wikimedia Commons photos as a bright grid (a red tomato, bananas, a green parakeet, oranges, a pink lotus,
+     aubergines), each edged in its own colour; a tilted white banner with "RANGON KE NAAM!" in rainbow letters and a
+     "HINDI + ENGLISH" pill. No drawn faces, no cartoons. -->
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1280px;height:720px;overflow:hidden;background:#fff;}
+.tile{position:absolute;width:426px;height:360px;background-size:cover;background-position:center;box-sizing:border-box;
+  border:10px solid #fff;}
+.tile::after{content:"";position:absolute;inset:0;border:12px solid var(--c);}
+#a{left:0;top:0;--c:#E8232F;background-image:url("../assets/colours/laal_hero.jpg");background-size:120%;background-position:50% 38%;}
+#b{left:427px;top:0;--c:#FFC400;background-image:url("../assets/colours/peela_hero.jpg");background-color:#111;}
+#c{left:854px;top:0;--c:#22A845;background-image:url("../assets/colours/hara_hero.jpg");background-size:190%;background-position:74% 24%;}
+#d{left:0;top:360px;--c:#FF7A00;background-image:url("../assets/colours/naarangi_hero.jpg");}
+#e{left:427px;top:360px;--c:#FF3FA4;background-image:url("../assets/colours/gulaabi_kamal.jpg");background-position:50% 35%;}
+#f{left:854px;top:360px;--c:#8A2BE2;background-image:url("../assets/colours/baingani_hero.jpg");}
+#band{position:absolute;left:-60px;top:198px;width:1400px;height:300px;background:#fff;transform:rotate(-4deg);
+  box-shadow:0 16px 0 rgba(20,20,60,.30),0 26px 50px rgba(20,20,60,.35);}
+#rb{position:absolute;left:-60px;top:198px;width:1400px;height:300px;transform:rotate(-4deg);
+  background:linear-gradient(90deg,#E8232F 0 14.3%,#FF7A00 0 28.6%,#FFC400 0 42.9%,#22A845 0 57.1%,#1E6FE8 0 71.4%,#3F2B96 0 85.7%,#8A2BE2 0);
+  -webkit-mask-image:linear-gradient(#000 0 14px,transparent 14px calc(100% - 14px),#000 0);}
+.big{position:absolute;left:0;width:1280px;text-align:center;top:240px;font-family:"Anton";font-size:164px;line-height:1;
+  white-space:nowrap;transform:rotate(-4deg);letter-spacing:2px;}
+.big.ol span{color:#22223B;-webkit-text-stroke:22px #22223B;}
+.big.ol{text-shadow:0 12px 0 rgba(20,20,60,.35);}
+.big.wl span{color:#fff;-webkit-text-stroke:9px #fff;}
+.pill{position:absolute;left:50%;top:560px;transform:translateX(-50%) rotate(2deg);white-space:nowrap;font-family:"PopBlack";
+  font-size:62px;color:#fff;background:#1E6FE8;border:8px solid #fff;border-radius:60px;padding:0 40px;line-height:1.35;
+  box-shadow:0 10px 0 rgba(20,20,60,.4);letter-spacing:1px;}
+</style></head>
+<body><div id="t">
+<div class="tile" id="a"></div><div class="tile" id="b"></div><div class="tile" id="c"></div>
+<div class="tile" id="d"></div><div class="tile" id="e"></div><div class="tile" id="f"></div>
+<div id="band"></div><div id="rb"></div>
+<div class="big ol"><span>RANGON KE NAAM!</span></div>
+<div class="big wl"><span>RANGON KE NAAM!</span></div>
+<div class="big c"><span style="color:#E8232F">R</span><span style="color:#FF7A00">A</span><span style="color:#FFC400">N</span><span style="color:#22A845">G</span><span style="color:#1E6FE8">O</span><span style="color:#8A2BE2">N</span>
+<span style="color:#FF3FA4">K</span><span style="color:#E8232F">E</span>
+<span style="color:#FF7A00">N</span><span style="color:#22A845">A</span><span style="color:#1E6FE8">A</span><span style="color:#8A2BE2">M</span><span style="color:#FF3FA4">!</span></div>
+<div class="pill">HINDI + ENGLISH</div>
+</div></body></html>

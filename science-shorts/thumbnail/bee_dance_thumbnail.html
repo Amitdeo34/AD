@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+@font-face{font-family:"PopXB";src:url("../engine/fonts/Poppins-ExtraBold.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1080px;height:1920px;overflow:hidden;background:#140f08;}
+/* a honey bee on a sunflower (video still, CC BY 2.0), blurred behind and sharp in a wide band; a drawn figure-eight waggle path */
+#photo{position:absolute;left:-200px;top:-120px;width:1480px;height:2160px;background:url("../assets/bee_dance/sun_018.jpg") 60% 58%/cover;
+  filter:blur(24px) brightness(.5) saturate(1.2);}
+#band{position:absolute;left:0;top:470px;width:1080px;height:715px;background:url("../assets/bee_dance/sun_018.jpg") 62% 60%/1500px auto;
+  filter:saturate(1.15) contrast(1.06);border-top:8px solid #fff;border-bottom:8px solid #fff;box-shadow:0 16px 40px rgba(0,0,0,.6);}
+#shadeTop{position:absolute;left:0;right:0;top:0;height:420px;
+  background:linear-gradient(180deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.4) 62%,rgba(0,0,0,0) 100%);}
+#shadeBot{position:absolute;left:0;right:0;bottom:0;height:1000px;
+  background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,0));}
+.brand{position:absolute;left:64px;top:70px;font-family:"PopBlack";font-size:34px;letter-spacing:3px;color:#fff;
+  border-left:8px solid #FFD60A;padding-left:16px;line-height:1.05;}
+.brand small{display:block;font-family:"PopXB";font-size:18px;letter-spacing:4px;color:#d6dde6;}
+svg{position:absolute;overflow:visible;}
+</style></head>
+<body><div id="t">
+<div id="photo"></div>
+<div id="shadeTop"></div>
+<div id="shadeBot"></div>
+<div id="band"></div>
+<!-- the waggle dance: a figure-eight drawn on the band, and the same path in a small badge (DIAGRAM style) -->
+<svg style="left:760px;top:1000px;" width="280" height="300" viewBox="-140 -150 280 300">
+  <circle r="140" fill="rgba(6,14,28,.85)" stroke="#fff" stroke-width="8"/>
+  <path d="M 0.0 -75.0 L 7.5 -74.8 L 14.9 -74.1 L 22.2 -72.9 L 29.4 -71.3 L 36.4 -69.3 L 43.1 -66.8 L 49.6 -63.9 L 55.8 -60.7 L 61.7 -57.0 L 67.2 -53.0 L 72.2 -48.7 L 76.9 -44.1 L 81.0 -39.2 L 84.6 -34.0 L 87.8 -28.7 L 90.4 -23.2 L 92.4 -17.5 L 93.8 -11.7 L 94.7 -5.9 L 95.0 0.0 L 94.7 5.9 L 93.8 11.7 L 92.4 17.5 L 90.4 23.2 L 87.8 28.7 L 84.6 34.0 L 81.0 39.2 L 76.9 44.1 L 72.2 48.7 L 67.2 53.0 L 61.7 57.0 L 55.8 60.7 L 49.6 63.9 L 43.1 66.8 L 36.4 69.3 L 29.4 71.3 L 22.2 72.9 L 14.9 74.1 L 7.5 74.8 L 0.0 75.0" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 16"/>
+  <path d="M 0.0 -75.0 L -7.5 -74.8 L -14.9 -74.1 L -22.2 -72.9 L -29.4 -71.3 L -36.4 -69.3 L -43.1 -66.8 L -49.6 -63.9 L -55.8 -60.7 L -61.7 -57.0 L -67.2 -53.0 L -72.2 -48.7 L -76.9 -44.1 L -81.0 -39.2 L -84.6 -34.0 L -87.8 -28.7 L -90.4 -23.2 L -92.4 -17.5 L -93.8 -11.7 L -94.7 -5.9 L -95.0 -0.0 L -94.7 5.9 L -93.8 11.7 L -92.4 17.5 L -90.4 23.2 L -87.8 28.7 L -84.6 34.0 L -81.0 39.2 L -76.9 44.1 L -72.2 48.7 L -67.2 53.0 L -61.7 57.0 L -55.8 60.7 L -49.6 63.9 L -43.1 66.8 L -36.4 69.3 L -29.4 71.3 L -22.2 72.9 L -14.9 74.1 L -7.5 74.8 L -0.0 75.0" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 16"/>
+  <path d="M -0.0 75.0 L 6.4 72.5 L 10.8 70.0 L 11.9 67.5 L 9.4 65.0 L 4.0 62.5 L -2.7 60.0 L -8.5 57.5 L -11.7 55.0 L -11.3 52.5 L -7.5 50.0 L -1.3 47.5 L 5.2 45.0 L 10.2 42.5 L 12.0 40.0 L 10.2 37.5 L 5.2 35.0 L -1.3 32.5 L -7.5 30.0 L -11.3 27.5 L -11.7 25.0 L -8.5 22.5 L -2.7 20.0 L 4.0 17.5 L 9.4 15.0 L 11.9 12.5 L 10.8 10.0 L 6.4 7.5 L 0.0 5.0 L -6.4 2.5 L -10.8 -0.0 L -11.9 -2.5 L -9.4 -5.0 L -4.0 -7.5 L 2.7 -10.0 L 8.5 -12.5 L 11.7 -15.0 L 11.3 -17.5 L 7.5 -20.0 L 1.3 -22.5 L -5.2 -25.0 L -10.2 -27.5 L -12.0 -30.0 L -10.2 -32.5 L -5.2 -35.0 L 1.3 -37.5 L 7.5 -40.0 L 11.3 -42.5 L 11.7 -45.0 L 8.5 -47.5 L 2.7 -50.0 L -4.0 -52.5 L -9.4 -55.0 L -11.9 -57.5 L -10.8 -60.0 L -6.4 -62.5 L -0.0 -65.0 L 6.4 -67.5 L 10.8 -70.0 L 11.9 -72.5 L 9.4 -75.0" fill="none" stroke="#FFD23F" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 0 -98 L -18 -66 L 18 -66 Z" fill="#FFD23F"/>
+</svg>
+<svg style="left:0;top:150px;" width="1080" height="260" viewBox="0 0 1080 260">
+  <text x="540" y="210" text-anchor="middle" font-family="Anton" font-size="160" letter-spacing="4"
+        fill="#FFFFFF" stroke="#000" stroke-width="16" stroke-linejoin="round" paint-order="stroke fill">MADHUMAKKHI</text>
+</svg>
+<svg style="left:0;top:1330px;" width="1080" height="300" viewBox="0 0 1080 300">
+  <defs>
+    <linearGradient id="bt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF4C2"/><stop offset=".5" stop-color="#FFD23F"/><stop offset="1" stop-color="#FF9A3C"/>
+    </linearGradient>
+  </defs>
+  <text x="540" y="250" text-anchor="middle" font-family="Anton" font-size="200" letter-spacing="4"
+        fill="rgba(0,0,0,.5)" transform="translate(0 10)">KA NAACH!</text>
+  <text x="540" y="250" text-anchor="middle" font-family="Anton" font-size="200" letter-spacing="4"
+        fill="url(#bt)" stroke="#000" stroke-width="16" stroke-linejoin="round" paint-order="stroke fill">KA NAACH!</text>
+</svg>
+<div class="brand">MASTI LAB<small>SCIENCE EXPLAINED</small></div>
+</div></body></html>

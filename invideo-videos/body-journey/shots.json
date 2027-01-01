@@ -1,0 +1,369 @@
+{
+  "style": "Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+  "sub_reference": "hero",
+  "image_model": "seedream_5_5 (9:16, 1K) + pruna_p_image_upscale (4 MP)",
+  "clip_model": "pruna_p_video_2.frames (5 s, 720p, from the shot's image)",
+  "shots": [
+    {
+      "id": "earth_vessels",
+      "scene": "hook",
+      "prompt": "A realistic planet Earth floating in space, wrapped more than two times around by one long glowing red blood vessel like a shining ribbon, stars and a soft blue atmosphere glow. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": false,
+      "clip": "Slow cinematic orbit around the Earth while the glowing red vessel ribbon pulses gently with light, stars twinkle.",
+      "image_seq": "6.1",
+      "clip_seq": "6.3"
+    },
+    {
+      "id": "hero",
+      "scene": "hook",
+      "prompt": null,
+      "uses_sub": true,
+      "clip": "The nano-submarine's cyan lights switch on, it lifts gently off the table and hovers, sparkles of light swirl around it, camera pushes in slowly.",
+      "image_seq": "4.1",
+      "clip_seq": "4.2"
+    },
+    {
+      "id": "mouth_enter",
+      "scene": "mouth",
+      "prompt": "View from inside a human mouth looking out toward a bright opening framed by a row of clean white teeth, a smooth pink tongue below, and the tiny friendly nano-submarine from the reference image (rounded glossy white and teal hull, round glass bubble cockpit glowing softly, small propeller, cyan running lights) flying in. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": true,
+      "clip": null,
+      "image_seq": "7.1",
+      "upscaled_seq": "7.2"
+    },
+    {
+      "id": "taste_buds",
+      "scene": "mouth",
+      "prompt": "Extreme macro of the surface of a human tongue: a soft pink landscape of round bumps with tiny taste buds, glistening, like a gentle alien hillside in soft light. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": false,
+      "clip": null,
+      "image_seq": "8.1",
+      "upscaled_seq": "8.2"
+    },
+    {
+      "id": "teeth",
+      "scene": "mouth",
+      "prompt": "Close-up of healthy clean white human back teeth biting a small piece of red apple inside the mouth, a few crumbs, bright clean lighting. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": false,
+      "clip": null,
+      "image_seq": "9.1",
+      "upscaled_seq": "9.2"
+    },
+    {
+      "id": "food_pipe",
+      "scene": "stomach",
+      "prompt": "the tiny friendly nano-submarine from the reference image (rounded glossy white and teal hull, round glass bubble cockpit glowing softly, small propeller, cyan running lights) sliding down a smooth pink tunnel with soft ring-shaped folds, the food pipe, speed lines, warm glowing light at the far end. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": true,
+      "clip": "Fast forward motion down the soft pink tunnel, the walls rush past, the submarine zooms toward the glowing light.",
+      "image_seq": "10.1",
+      "clip_seq": "10.2"
+    },
+    {
+      "id": "stomach_acid",
+      "scene": "stomach",
+      "prompt": "Inside the human stomach: a large cavern with soft folded pink walls, a pool of bubbling golden-green digestive juice below, small pieces of food dissolving with fizzing bubbles. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": false,
+      "clip": "The golden-green digestive juice bubbles and fizzes, food pieces slowly dissolve, gentle camera drift.",
+      "image_seq": "11.1",
+      "clip_seq": "11.2"
+    },
+    {
+      "id": "stomach_mucus",
+      "scene": "stomach",
+      "prompt": "Close-up of the inner stomach wall coated in a thick shiny transparent protective layer of mucus, droplets of acid sliding off it harmlessly, glowing protective sheen. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": false,
+      "clip": null,
+      "image_seq": "12.1",
+      "upscaled_seq": "12.2"
+    },
+    {
+      "id": "intestine_coil",
+      "scene": "intestine",
+      "prompt": "Educational cutaway view of a child's tummy showing the long small intestine neatly coiled inside, glowing soft pink, clean and friendly anatomy render. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": false,
+      "clip": null,
+      "image_seq": "13.1",
+      "upscaled_seq": "13.2"
+    },
+    {
+      "id": "giraffe",
+      "scene": "intestine",
+      "prompt": "A tall adult giraffe standing on a sunny African savanna, full body from hooves to head, friendly look, blue sky, acacia trees. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": false,
+      "clip": null,
+      "image_seq": "14.1",
+      "upscaled_seq": "14.3"
+    },
+    {
+      "id": "villi",
+      "scene": "intestine",
+      "prompt": "Inside the small intestine: a forest of soft finger-like villi swaying like a coral reef, golden nutrient particles flowing into them, and the tiny friendly nano-submarine from the reference image (rounded glossy white and teal hull, round glass bubble cockpit glowing softly, small propeller, cyan running lights) gliding through. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": true,
+      "clip": "The finger-like villi sway softly like seaweed, golden particles drift into them, the submarine glides forward.",
+      "image_seq": "15.1",
+      "clip_seq": "15.2"
+    },
+    {
+      "id": "blood_tunnel",
+      "scene": "blood",
+      "prompt": null,
+      "uses_sub": false,
+      "clip": "Red blood cells flow steadily toward the camera through the glowing vessel, smooth forward motion.",
+      "image_seq": "5.1",
+      "clip_seq": "5.3",
+      "upscaled_seq": "5.2"
+    },
+    {
+      "id": "blood_drop",
+      "scene": "blood",
+      "prompt": "A single drop of red blood on a clean glass slide, with a round magnifying lens above it revealing countless red blood cells inside the drop. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": false,
+      "clip": null,
+      "image_seq": "16.1",
+      "upscaled_seq": "16.2"
+    },
+    {
+      "id": "rbc_oxygen",
+      "scene": "blood",
+      "prompt": "Macro of smooth red blood cells each carrying tiny glowing blue oxygen bubbles, flowing through a warm red vessel. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": false,
+      "clip": null,
+      "image_seq": "17.1",
+      "upscaled_seq": "17.2"
+    },
+    {
+      "id": "circulation",
+      "scene": "blood",
+      "prompt": "A glowing human body silhouette on a dark background showing the full network of red arteries and blue veins, the heart glowing brightly at the centre. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": false,
+      "clip": null,
+      "image_seq": "18.1",
+      "upscaled_seq": "18.2"
+    },
+    {
+      "id": "wbc_germ",
+      "scene": "blood",
+      "prompt": "A large white blood cell, soft translucent white with a wobbly surface, reaching out with arm-like edges to swallow a small spiky green germ, inside a blood vessel with red cells around. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": false,
+      "clip": "The white blood cell stretches around the spiky green germ and swallows it completely.",
+      "image_seq": "19.1",
+      "clip_seq": "19.2"
+    },
+    {
+      "id": "kidneys",
+      "scene": "kidney",
+      "prompt": "Two healthy human kidneys, bean shaped and dark red, with their blood vessels attached, glowing softly, clean educational anatomy render on a dark background. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": false,
+      "clip": null,
+      "image_seq": "20.1",
+      "upscaled_seq": "20.2"
+    },
+    {
+      "id": "kidney_beans",
+      "scene": "kidney",
+      "prompt": "A small bowl of red kidney beans (rajma) on a wooden kitchen table, macro photo, warm daylight. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": false,
+      "clip": null,
+      "image_seq": "21.1",
+      "upscaled_seq": "21.2"
+    },
+    {
+      "id": "kidney_filter",
+      "scene": "kidney",
+      "prompt": "Inside a kidney: thousands of tiny glowing filter tubes, clean water droplets flowing through them while dark waste particles are separated out. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": false,
+      "clip": null,
+      "image_seq": "22.1",
+      "upscaled_seq": "22.3"
+    },
+    {
+      "id": "heart_beat",
+      "scene": "heart",
+      "prompt": "A realistic healthy human heart glowing warm red inside the chest, ribs softly visible around it, dramatic warm light. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": false,
+      "clip": "The heart beats strongly in a steady rhythm, glow pulsing with each beat.",
+      "image_seq": "23.1",
+      "clip_seq": "23.2"
+    },
+    {
+      "id": "heart_fist",
+      "scene": "heart",
+      "prompt": "A child's clenched fist held next to an anatomical model of a human heart of the same size, on a clean white table, educational comparison. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": false,
+      "clip": null,
+      "image_seq": "24.1",
+      "upscaled_seq": "24.2"
+    },
+    {
+      "id": "heart_chambers",
+      "scene": "heart",
+      "prompt": "Cross-section of a human heart showing its four chambers, red and blue blood flowing through the valves, glowing, clean educational 3D render. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": false,
+      "clip": null,
+      "image_seq": "25.1",
+      "upscaled_seq": "25.2"
+    },
+    {
+      "id": "lungs",
+      "scene": "lungs",
+      "prompt": "A pair of healthy pink human lungs with the branching airway tree glowing inside like an upside-down tree, dark background. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": false,
+      "clip": null,
+      "image_seq": "26.1",
+      "upscaled_seq": "26.2"
+    },
+    {
+      "id": "alveoli",
+      "scene": "lungs",
+      "prompt": "Clusters of tiny translucent air sacs like bunches of balloons, wrapped in a net of fine red capillaries. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": false,
+      "clip": "The tiny air sacs gently inflate and deflate like breathing balloons.",
+      "image_seq": "27.1",
+      "clip_seq": "27.2"
+    },
+    {
+      "id": "badminton",
+      "scene": "lungs",
+      "prompt": "Aerial top-down view of an indoor badminton court with a green floor and white lines, bright even lighting. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": false,
+      "clip": null,
+      "image_seq": "28.1",
+      "upscaled_seq": "28.2"
+    },
+    {
+      "id": "gas_exchange",
+      "scene": "lungs",
+      "prompt": "Close-up of a thin capillary wall where glowing blue oxygen particles pass into red blood cells and grey carbon dioxide particles float out. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": false,
+      "clip": null,
+      "image_seq": "29.1",
+      "upscaled_seq": "29.2"
+    },
+    {
+      "id": "brain",
+      "scene": "brain",
+      "prompt": "A realistic human brain glowing with blue and purple electric light inside a transparent human head silhouette. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": false,
+      "clip": null,
+      "image_seq": "30.1",
+      "upscaled_seq": "30.3"
+    },
+    {
+      "id": "neurons",
+      "scene": "brain",
+      "prompt": "A network of neurons with long branching arms, bright electrical sparks jumping between them, glowing blue and gold, deep dark background. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": false,
+      "clip": "Bright electric signals zip along the branching neurons, sparks jump between them.",
+      "image_seq": "31.1",
+      "clip_seq": "31.2"
+    },
+    {
+      "id": "race_car",
+      "scene": "brain",
+      "prompt": "A red racing car speeding on a race track with motion blur, beside it glowing blue nerve-signal light trails racing ahead of it. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": false,
+      "clip": null,
+      "image_seq": "32.1",
+      "upscaled_seq": "32.2"
+    },
+    {
+      "id": "hot_cup",
+      "scene": "brain",
+      "prompt": "A child's hand quickly pulling away from a steaming hot cup of tea on a table, a glowing blue nerve pathway visible running from the fingertips up the arm. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": false,
+      "clip": null,
+      "image_seq": "33.1",
+      "upscaled_seq": "33.2"
+    },
+    {
+      "id": "eye",
+      "scene": "eyes",
+      "prompt": "Extreme close-up of a child's brown eye, detailed iris and eyelashes, a sparkle of light, colorful toys reflected in the pupil. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": false,
+      "clip": null,
+      "image_seq": "34.1",
+      "upscaled_seq": "34.2"
+    },
+    {
+      "id": "eye_inside",
+      "scene": "eyes",
+      "prompt": "Inside the human eye: the lens focusing light rays from a colorful park scene onto the back of the eye, light beams visible, educational 3D render. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": false,
+      "clip": null,
+      "image_seq": "35.1",
+      "upscaled_seq": "35.2"
+    },
+    {
+      "id": "colors",
+      "scene": "eyes",
+      "prompt": "Thousands of colorful paint swatches and rainbow light spreading out like a fan, vibrant colors everywhere. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": false,
+      "clip": null,
+      "image_seq": "36.1",
+      "upscaled_seq": "36.3"
+    },
+    {
+      "id": "skeleton",
+      "scene": "bones",
+      "prompt": "A friendly clean white human skeleton model standing in a bright science classroom, soft daylight, not scary. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": false,
+      "clip": null,
+      "image_seq": "37.1",
+      "upscaled_seq": "37.2"
+    },
+    {
+      "id": "xray_hands",
+      "scene": "bones",
+      "prompt": "X-ray image of a small child's hand beside an adult's hand, the child's bones showing visible gaps at the growth plates, blue x-ray glow. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": false,
+      "clip": null,
+      "image_seq": "38.1",
+      "upscaled_seq": "38.2"
+    },
+    {
+      "id": "muscles",
+      "scene": "bones",
+      "prompt": "A child jumping happily in a park, with a transparent glowing overlay showing the leg muscles in soft red. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": false,
+      "clip": null,
+      "image_seq": "39.1",
+      "upscaled_seq": "39.2"
+    },
+    {
+      "id": "skin_exit",
+      "scene": "skin",
+      "prompt": "Extreme macro of human skin surface like a landscape with pores and tiny hairs, and the tiny friendly nano-submarine from the reference image (rounded glossy white and teal hull, round glass bubble cockpit glowing softly, small propeller, cyan running lights) flying up and out of a pore into bright light. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": true,
+      "clip": "The submarine rises up out of the skin surface and flies toward the bright light.",
+      "image_seq": "40.1",
+      "clip_seq": "40.2"
+    },
+    {
+      "id": "sub_back",
+      "scene": "skin",
+      "prompt": "the tiny friendly nano-submarine from the reference image (rounded glossy white and teal hull, round glass bubble cockpit glowing softly, small propeller, cyan running lights) back on a white laboratory table at normal size, cockpit open, glowing happily, warm light, microscope in the background. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": true,
+      "clip": null,
+      "image_seq": "41.1",
+      "upscaled_seq": "41.2"
+    },
+    {
+      "id": "kids_healthy",
+      "scene": "outro",
+      "prompt": "Happy Indian kids drinking water from bottles and playing football in a sunny green park. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": false,
+      "clip": null,
+      "image_seq": "42.1",
+      "upscaled_seq": "42.2"
+    },
+    {
+      "id": "sleep",
+      "scene": "outro",
+      "prompt": "A child sleeping peacefully in a cozy bed under a warm blanket, soft moonlight through the window. Photorealistic 3D medical visualization for a children's science documentary, cinematic lighting, shallow depth of field, vivid but natural colors, beautiful and friendly, not scary, not gory, ultra detailed, vertical composition. No text, no letters, no numbers, no logos, no watermark.",
+      "uses_sub": false,
+      "clip": null,
+      "image_seq": "43.1",
+      "upscaled_seq": "43.2"
+    }
+  ]
+}

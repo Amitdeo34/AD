@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- YouTube thumbnail (1280x720) for the long video "Garmi aur sardi kyun aati hai?".
+     node render_thumbnail.cjs seasons_thumbnail.html out.png 1280 720
+     A hot summer photo (left) and a foggy winter photo (right) behind, the Earth with its tilted axis, the Sun. -->
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+@font-face{font-family:"PopXB";src:url("../engine/fonts/Poppins-ExtraBold.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1280px;height:720px;overflow:hidden;background:#0b1d3b;}
+#hot{position:absolute;inset:0;background:url("../assets/seasons/hot.jpg") 40% 55%/cover;filter:saturate(1.35) contrast(1.08) sepia(.15);
+  clip-path:polygon(0 0,62% 0,46% 100%,0 100%);}
+#cold{position:absolute;inset:0;background:url("../assets/seasons/cold.jpg") 60% 50%/cover;filter:saturate(.9) contrast(1.05) hue-rotate(-10deg) brightness(1.05);
+  clip-path:polygon(62% 0,100% 0,100% 100%,46% 100%);}
+#hottint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,170,40,.38) 0%,rgba(255,100,0,.30) 100%);clip-path:polygon(0 0,62% 0,46% 100%,0 100%);}
+#coldtint{position:absolute;inset:0;background:rgba(70,140,255,.22);clip-path:polygon(62% 0,100% 0,100% 100%,46% 100%);}
+#split{position:absolute;inset:0;background:#fff;clip-path:polygon(61.4% 0,62.6% 0,46.6% 100%,45.4% 100%);}
+#shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,8,0,.78) 0%,rgba(30,8,0,.45) 38%,rgba(30,8,0,0) 58%);}
+#sunglow{position:absolute;left:560px;top:-150px;width:440px;height:440px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,220,90,.95) 0%,rgba(255,170,30,.55) 35%,rgba(255,140,0,0) 70%);}
+#sun{position:absolute;left:660px;top:-50px;width:240px;height:240px;}
+#eglow{position:absolute;left:760px;top:150px;width:520px;height:520px;border-radius:50%;
+  background:radial-gradient(circle,rgba(120,200,255,.55) 0%,rgba(60,150,255,.2) 45%,transparent 70%);}
+#earth{position:absolute;left:845px;top:235px;width:350px;height:350px;border-radius:50%;
+  background:url("../assets/seasons/earth.jpg") 50% 50%/112%;border:7px solid #000;box-shadow:0 10px 0 rgba(0,0,0,.45);}
+#axis{position:absolute;left:820px;top:150px;width:400px;height:520px;overflow:visible;}
+.brand{position:absolute;right:34px;bottom:22px;font-family:"PopBlack";font-size:28px;letter-spacing:3px;color:#fff;
+  border-left:7px solid #FFD60A;padding-left:14px;line-height:1.05;text-shadow:0 3px 6px rgba(0,0,0,.6);}
+.brand small{display:block;font-family:"PopXB";font-size:14px;letter-spacing:4px;color:#e3ecff;}
+.head{position:absolute;left:46px;top:26px;font-family:"Anton";line-height:.98;}
+.l{display:block;paint-order:stroke fill;-webkit-text-stroke:12px #000;text-shadow:0 8px 0 rgba(0,0,0,.5);}
+.l1{font-size:96px;color:#fff;}
+.l1 .hot{color:#FF8A3D;}
+.l1 .cold{color:#8FD3FF;}
+.l2{font-size:186px;color:#FFD60A;margin-top:-2px;}
+.pill{position:absolute;left:52px;top:398px;white-space:nowrap;font-family:"PopBlack";font-size:40px;color:#fff;
+  background:#E0201B;border:5px solid #000;border-radius:16px;padding:8px 26px 4px;transform:rotate(-2deg);
+  box-shadow:0 8px 0 rgba(0,0,0,.5);}
+.bubble{position:absolute;left:52px;top:560px;white-space:nowrap;font-family:"PopBlack";font-size:36px;color:#111;
+  background:#fff;border:5px solid #000;border-radius:40px;padding:8px 26px 4px;box-shadow:0 7px 0 rgba(0,0,0,.5);}
+.bubble b{color:#E0201B;}
+.deg{position:absolute;left:1112px;top:168px;font-family:"Anton";font-size:54px;color:#111;background:#FFD60A;
+  border:5px solid #000;border-radius:14px;padding:0 16px;transform:rotate(6deg);box-shadow:0 6px 0 rgba(0,0,0,.5);}
+</style></head>
+<body><div id="t">
+<div id="hot"></div>
+<div id="cold"></div>
+<div id="hottint"></div>
+<div id="coldtint"></div>
+<div id="split"></div>
+<div id="shade"></div>
+<div id="sunglow"></div>
+<svg id="sun" viewBox="0 0 240 240">
+  <g fill="#FFC928" stroke="#000" stroke-width="5" stroke-linejoin="round">
+    <polygon points="120,0 134,40 106,40"/><polygon points="120,240 106,200 134,200"/>
+    <polygon points="0,120 40,106 40,134"/><polygon points="240,120 200,134 200,106"/>
+    <polygon points="35,35 70,55 55,70"/><polygon points="205,205 170,185 185,170"/>
+    <polygon points="205,35 185,70 170,55"/><polygon points="35,205 55,170 70,185"/>
+  </g>
+  <circle cx="120" cy="120" r="70" fill="#FFD23F" stroke="#000" stroke-width="7"/>
+  <circle cx="98" cy="112" r="9" fill="#111"/><circle cx="142" cy="112" r="9" fill="#111"/>
+  <path d="M96 140 Q 120 160 144 140" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round"/>
+</svg>
+<div id="eglow"></div>
+<div id="earth"></div>
+<!-- the tilted axis (about 23.5 degrees) through the Earth's centre (1020, 410) -->
+<svg id="axis" viewBox="0 0 400 520">
+  <g transform="rotate(23.5 200 260)">
+    <line x1="200" y1="10" x2="200" y2="510" stroke="#000" stroke-width="16" stroke-linecap="round"/>
+    <line x1="200" y1="10" x2="200" y2="510" stroke="#fff" stroke-width="8" stroke-dasharray="26 16" stroke-linecap="round"/>
+    <polygon points="200,-26 222,14 178,14" fill="#fff" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+</svg>
+<div class="deg">23.5°</div>
+<div class="head">
+  <span class="l l1"><span class="hot">GARMI</span> AUR <span class="cold">SARDI</span></span>
+  <span class="l l2">KYUN?</span>
+</div>
+<div class="pill">MAUSAM KA RAAZ!</div>
+<div class="bubble">Suraj se doori? <b>NAHI!</b></div>
+<div class="brand">MASTI LAB<small>SCIENCE EXPLAINED</small></div>
+</div></body></html>

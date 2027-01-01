@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- YouTube thumbnail (1280x720) for the long video "Ek do teen: ginti 1 se 10" (Hindi counting for kids, Masti Lab).
+     node render_thumbnail.cjs hindi_ginti_1_10_thumbnail.html out.png 1280 720
+     Very bright: a sunburst, big colourful "1 2 3" with "१ २ ३" (Baloo 2, SIL OFL, from assets/hindi_swar/fonts/),
+     two real Wikimedia Commons pictures (3 mangoes with 1 / 2 / 3 badges, the Artemis II launch) in white cards,
+     and "1 SE 10 GINO!".  No drawn faces. -->
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+@font-face{font-family:"B2";src:url("../assets/hindi_swar/fonts/baloo-2-devanagari-800-normal.woff2");font-weight:800;
+  unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+25CC,U+A830-A839,U+A8E0-A8FF;}
+@font-face{font-family:"B2";src:url("../assets/hindi_swar/fonts/baloo-2-latin-800-normal.woff2");font-weight:800;
+  unicode-range:U+0000-00FF;}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1280px;height:720px;overflow:hidden;
+  background:radial-gradient(circle at 26% 38%,#FFFDF0 0%,#FFF1A8 26%,#FFC94D 58%,#FF9A3C 100%);}
+#rays{position:absolute;left:-520px;top:-600px;width:1700px;height:1700px;border-radius:50%;opacity:.5;
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.8) 0deg 7deg,rgba(255,255,255,0) 7deg 18deg);
+  -webkit-mask-image:radial-gradient(circle,#000 0%,#000 30%,transparent 62%);}
+.dot{position:absolute;border-radius:50%;}
+.card{position:absolute;background-color:#fff;border:12px solid #fff;border-radius:30px;
+  box-shadow:0 14px 0 rgba(10,30,70,.28),0 22px 40px rgba(10,30,70,.35);background-repeat:no-repeat;}
+#aam{left:700px;top:30px;width:530px;height:300px;transform:rotate(3deg);
+  background-image:url("../assets/hindi_ginti_1_10/aam.jpg");background-size:600px auto;background-position:-36px -22px;}
+#rk{left:744px;top:360px;width:480px;height:310px;transform:rotate(-4deg);
+  background-image:url("../assets/hindi_ginti_1_10/rk_095.jpg");background-size:560px auto;background-position:-62px -2px;}
+.nb{position:absolute;width:74px;height:74px;border-radius:50%;background:#fff;border:6px solid #0B1F4A;color:#0B1F4A;
+  font-family:"PopBlack";font-size:50px;line-height:80px;text-align:center;box-shadow:0 6px 0 rgba(10,30,70,.4);}
+#b1{left:790px;top:40px;background:#F4364C;color:#fff;transform:rotate(-6deg);}
+#b2{left:950px;top:44px;background:#FF8A00;color:#fff;transform:rotate(5deg);}
+#b3{left:1108px;top:56px;background:#2EAD4B;color:#fff;transform:rotate(-4deg);}
+/* the big numbers: a thick navy outline layer under a white rim and the coloured layer */
+.big{position:absolute;font-family:"Anton";font-size:330px;line-height:1;white-space:nowrap;}
+.big span{display:inline-block;position:relative;margin-right:34px;}
+.big.ol span{color:#0B1F4A;-webkit-text-stroke:34px #0B1F4A;text-shadow:0 16px 0 rgba(10,30,70,.45);}
+.big.wl span{color:#fff;-webkit-text-stroke:14px #fff;}
+.dev{position:absolute;font-family:"B2";font-weight:800;font-size:170px;line-height:1;white-space:nowrap;}
+.dev span{display:inline-block;position:relative;margin-right:64px;}
+.dev.ol span{color:#0B1F4A;-webkit-text-stroke:26px #0B1F4A;text-shadow:0 12px 0 rgba(10,30,70,.45);}
+.dev.wl span{color:#fff;-webkit-text-stroke:10px #fff;}
+.r1{left:58px;top:8px;} .r2{left:74px;top:330px;}
+.c1{color:#F4364C;transform:rotate(-6deg);} .c2{color:#FF8A00;transform:rotate(4deg);} .c3{color:#2EAD4B;transform:rotate(-3deg);}
+.d1{color:#1E5BFF;transform:rotate(5deg);} .d2{color:#7B4DFF;transform:rotate(-4deg);} .d3{color:#E91E8C;transform:rotate(6deg);}
+.pill{position:absolute;left:34px;top:548px;white-space:nowrap;font-family:"PopBlack";font-size:92px;color:#fff;
+  background:#E0201B;border:8px solid #0B1F4A;border-radius:30px;padding:0 34px;transform:rotate(-3deg);
+  box-shadow:0 12px 0 rgba(10,30,70,.45);line-height:1.32;letter-spacing:1px;}
+.pill b{color:#FFE14D;}
+</style></head>
+<body><div id="t">
+<div id="rays"></div>
+<div class="dot" style="left:630px;top:22px;width:40px;height:40px;background:#1E88E5;"></div>
+<div class="dot" style="left:668px;top:470px;width:30px;height:30px;background:#9C27B0;"></div>
+<div class="dot" style="left:600px;top:300px;width:26px;height:26px;background:#2ECC40;"></div>
+<div class="card" id="aam"></div>
+<div class="card" id="rk"></div>
+<div class="nb" id="b1">1</div>
+<div class="nb" id="b2">2</div>
+<div class="nb" id="b3">3</div>
+<div class="big ol r1"><span class="c1">1</span><span class="c2">2</span><span class="c3">3</span></div>
+<div class="big wl r1"><span class="c1">1</span><span class="c2">2</span><span class="c3">3</span></div>
+<div class="big r1"><span class="c1">1</span><span class="c2">2</span><span class="c3">3</span></div>
+<div class="dev ol r2"><span class="d1">१</span><span class="d2">२</span><span class="d3">३</span></div>
+<div class="dev wl r2"><span class="d1">१</span><span class="d2">२</span><span class="d3">३</span></div>
+<div class="dev r2"><span class="d1">१</span><span class="d2">२</span><span class="d3">३</span></div>
+<div class="pill">1 SE 10 <b>GINO!</b></div>
+</div></body></html>

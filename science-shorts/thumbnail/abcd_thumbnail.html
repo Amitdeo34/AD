@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- YouTube thumbnail (1280x720) for the long video "A for Apple B for Ball" (ABCD for kids, Masti Lab).
+     node render_thumbnail.cjs abcd_thumbnail.html out.png 1280 720
+     Very bright: a sunburst sky, a big rainbow "A to Z", "MASTI + QUIZ!", and three real Wikimedia Commons photos
+     (apple, football, sleeping cat) in white cards with A / B / C badges. Five words in all. No drawn faces. -->
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+@font-face{font-family:"PopXB";src:url("../engine/fonts/Poppins-ExtraBold.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1280px;height:720px;overflow:hidden;
+  background:radial-gradient(circle at 30% 38%,#FFFBE0 0%,#FFE97A 22%,#7FD8FF 60%,#2FB2F5 100%);}
+#rays{position:absolute;left:-520px;top:-640px;width:1700px;height:1700px;border-radius:50%;opacity:.55;
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.75) 0deg 7deg,rgba(255,255,255,0) 7deg 18deg);
+  -webkit-mask-image:radial-gradient(circle,#000 0%,#000 30%,transparent 62%);}
+.cloud{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(255,255,255,.75) 45%,rgba(255,255,255,0) 70%);}
+.card{position:absolute;background-color:#fff;border:12px solid #fff;border-radius:30px;
+  box-shadow:0 14px 0 rgba(10,30,70,.28),0 22px 40px rgba(10,30,70,.35);background-repeat:no-repeat;}
+#apple{left:780px;top:22px;width:300px;height:270px;transform:rotate(-5deg);
+  background-image:url("../assets/abcd/apple.jpg");background-size:275px auto;background-position:50% 45%;}
+#ball{left:1010px;top:236px;width:236px;height:236px;transform:rotate(6deg);
+  background-image:url("../assets/abcd/ball.jpg");background-size:960px auto;background-position:-551px -468px;}
+#cat{left:770px;top:392px;width:330px;height:290px;transform:rotate(3deg);
+  background-image:url("../assets/abcd/cat.jpg");background-size:420px auto;background-position:-40px -70px;}
+.badge{position:absolute;width:96px;height:96px;border-radius:50%;background:#fff;border:7px solid #0B1F4A;
+  font-family:"PopBlack";font-size:66px;line-height:104px;text-align:center;box-shadow:0 7px 0 rgba(10,30,70,.4);}
+#bA{left:738px;top:200px;color:#FF2E2E;transform:rotate(-8deg);}
+#bB{left:972px;top:396px;color:#FF7A00;transform:rotate(6deg);}
+#bC{left:1040px;top:600px;color:#1FB83A;transform:rotate(-4deg);}
+/* the rainbow "A to Z": a thick navy outline layer under a rainbow-filled layer */
+.atoz{position:absolute;left:30px;top:6px;white-space:nowrap;font-family:"PopBlack";line-height:1;}
+.atoz span{display:inline-block;position:relative;}
+.atoz .L{font-size:300px;letter-spacing:-4px;}
+.atoz .s{font-size:150px;margin:0 10px 0 6px;}
+.atoz.ol span{color:#0B1F4A;-webkit-text-stroke:30px #0B1F4A;text-shadow:0 16px 0 rgba(10,30,70,.45);}
+.rb{background:linear-gradient(180deg,#FF2E2E 0%,#FF2E2E 17%,#FF8A00 17%,#FF8A00 34%,#FFD600 34%,#FFD600 51%,
+  #22C93C 51%,#22C93C 68%,#1E7BFF 68%,#1E7BFF 84%,#9B30FF 84%);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;}
+.wh{color:#fff;}
+.a1{transform:rotate(-6deg);} .t1{transform:translateY(-14px) rotate(3deg);} .z1{transform:rotate(5deg);}
+.pill{position:absolute;left:44px;top:388px;white-space:nowrap;font-family:"PopBlack";font-size:92px;color:#fff;
+  background:#E0201B;border:7px solid #0B1F4A;border-radius:26px;padding:8px 38px 0;transform:rotate(-3deg);
+  box-shadow:0 12px 0 rgba(10,30,70,.45);line-height:1.15;}
+.pill b{color:#FFE14D;}
+.q{position:absolute;font-family:"PopBlack";color:#fff;-webkit-text-stroke:9px #0B1F4A;paint-order:stroke fill;
+  text-shadow:0 8px 0 rgba(10,30,70,.4);}
+.brand{position:absolute;left:58px;bottom:36px;font-family:"Anton";font-size:40px;letter-spacing:3px;color:#fff;
+  border-left:9px solid #FFD23F;padding-left:14px;line-height:1.05;text-shadow:0 3px 8px rgba(10,30,70,.7);}
+</style></head>
+<body><div id="t">
+<div id="rays"></div>
+<div class="cloud" style="left:560px;top:-70px;width:380px;height:210px;"></div>
+<div class="cloud" style="left:960px;top:590px;width:420px;height:220px;"></div>
+<div class="cloud" style="left:-90px;top:600px;width:560px;height:240px;"></div>
+<div class="card" id="apple"></div>
+<div class="card" id="cat"></div>
+<div class="card" id="ball"></div>
+<div class="badge" id="bA">A</div>
+<div class="badge" id="bB">B</div>
+<div class="badge" id="bC">C</div>
+<div class="atoz ol"><span class="L a1">A</span><span class="s t1">to</span><span class="L z1">Z</span></div>
+<div class="atoz"><span class="L rb a1">A</span><span class="s wh t1">to</span><span class="L rb z1">Z</span></div>
+<div class="pill">MASTI <b>+</b> QUIZ!</div>
+<div class="q" style="left:668px;top:500px;font-size:150px;transform:rotate(14deg);color:#FFD600;">?</div>
+<div class="brand">MASTI LAB</div>
+</div></body></html>

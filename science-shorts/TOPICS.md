@@ -141,12 +141,12 @@ Each goes to the earliest free slot of its kind once it passes review:
 | dog_pant | Short | Kutta jeebh nikaal kar kyun haanfta hai? (scheduled on YouTube; goes out 2027-01-09) |
 | tortoise_shell | Short | Kachhua apne khol mein kyun chhup jaata hai? (scheduled on YouTube; goes out 2027-01-10) |
 | fingerprint | Short | Ungliyon ke nishaan sabke alag kyun hote hain? (scheduled on YouTube; goes out 2027-01-10) |
-| sky_clouds | Short | Baadal hawa mein kaise tairte hain? (building) |
-| ear_pop | Short | Pahaad ya plane mein kaan kyun band ho jaate hain? (building) |
-| crocodile_mouth | Short | Magarmachh muh khol kar kyun baithta hai? (building) |
-| dew_drops | Short | Subah ghaas par os ki boondein kahan se aati hain? (building) |
-| hair_cut | Short | Baal katwane par dard kyun nahi hota? (building) |
-| soap_clean | Short | Sabun se haath saaf kaise hote hain? (building) |
+| sky_clouds | Short | Baadal hawa mein kaise tairte hain? (scheduled on YouTube; goes out 2027-01-10) |
+| ear_pop | Short | Pahaad ya plane mein kaan kyun band ho jaate hain? (scheduled on YouTube; goes out 2027-01-11) |
+| crocodile_mouth | Short | Magarmachh muh khol kar kyun baithta hai? (scheduled on YouTube; goes out 2027-01-11) |
+| dew_drops | Short | Subah ghaas par os ki boondein kahan se aati hain? (scheduled on YouTube; goes out 2027-01-11) |
+| hair_cut | Short | Baal katwane par dard kyun nahi hota? (scheduled on YouTube; goes out 2027-01-11) |
+| soap_clean | Short | Sabun se haath saaf kaise hote hain? (scheduled on YouTube; goes out 2027-01-12) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).

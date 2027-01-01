@@ -141,6 +141,12 @@ Each goes to the earliest free slot of its kind once it passes review:
 | dog_pant | Short | Kutta jeebh nikaal kar kyun haanfta hai? (scheduled on YouTube; goes out 2027-01-09) |
 | tortoise_shell | Short | Kachhua apne khol mein kyun chhup jaata hai? (scheduled on YouTube; goes out 2027-01-10) |
 | fingerprint | Short | Ungliyon ke nishaan sabke alag kyun hote hain? (scheduled on YouTube; goes out 2027-01-10) |
+| sky_clouds | Short | Baadal hawa mein kaise tairte hain? (building) |
+| ear_pop | Short | Pahaad ya plane mein kaan kyun band ho jaate hain? (building) |
+| crocodile_mouth | Short | Magarmachh muh khol kar kyun baithta hai? (building) |
+| dew_drops | Short | Subah ghaas par os ki boondein kahan se aati hain? (building) |
+| hair_cut | Short | Baal katwane par dard kyun nahi hota? (building) |
+| soap_clean | Short | Sabun se haath saaf kaise hote hain? (building) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).
@@ -152,11 +158,11 @@ From 2026-12-25 the user wants only Shorts for now: no new long-video builds unt
 
 | # | Slug | Hook (Hinglish) | Key fact to check |
 |---|---|---|---|
-| 74 | sky_clouds | Baadal hawa mein kaise tairte hain? | Cloud droplets are tiny and light; rising air holds them up (NOAA / NASA) |
-| 75 | ear_pop | Pahaad ya plane mein kaan kyun band ho jaate hain? | Air pressure changes; swallowing or yawning opens the ear tube (NIH MedlinePlus) |
-| 76 | crocodile_mouth | Magarmachh muh khol kar kyun baithta hai? | Gaping helps it cool down (zoo / university). No scary close-ups |
-| 77 | dew_drops | Subah ghaas par os ki boondein kahan se aati hain? | Water vapour in cool night air turns into drops on cold grass (NOAA / NWS) |
-| 78 | hair_cut | Baal katwane par dard kyun nahi hota? | Hair above the skin has no nerves; the living root is under the skin (NIH / university) |
+| 79 | pigeon_home | Kabootar ghar ka raasta kaise dhoondh leta hai? | Homing pigeons use the sun, Earth's magnetism and landmarks (university / Smithsonian) |
+| 80 | tiger_stripes | Baagh ki dhaariyan kyun hoti hain? | Stripes break up its outline in tall grass; each tiger's stripes are unique (WWF-India / NTCA / Smithsonian) |
+| 81 | earthworm_rain | Baarish mein kenchua bahar kyun aa jaata hai? | Wet soil; several ideas, say scientists are not fully sure (university extension) |
+| 82 | echo_goonj | Pahaad ya khaali kamre mein goonj kyun sunai deti hai? | Sound bounces off hard surfaces and comes back after a delay (university physics / NASA) |
+| 83 | lemon_sour | Nimbu khatta kyun lagta hai? | Citric acid; sour taste buds sense acids (NIH / university). Do not repeat tongue_taste or chilli_hot |
 
 ## Long videos, next up
 

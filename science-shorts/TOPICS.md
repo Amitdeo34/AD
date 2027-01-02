@@ -147,12 +147,12 @@ Each goes to the earliest free slot of its kind once it passes review:
 | dew_drops | Short | Subah ghaas par os ki boondein kahan se aati hain? (scheduled on YouTube; goes out 2027-01-11) |
 | hair_cut | Short | Baal katwane par dard kyun nahi hota? (scheduled on YouTube; goes out 2027-01-11) |
 | soap_clean | Short | Sabun se haath saaf kaise hote hain? (scheduled on YouTube; goes out 2027-01-12) |
-| pigeon_home | Short | Kabootar ghar ka raasta kaise dhoondh leta hai? (building) |
-| tiger_stripes | Short | Baagh ki dhaariyan kyun hoti hain? (building) |
-| earthworm_rain | Short | Baarish mein kenchua bahar kyun aa jaata hai? (building) |
-| echo_goonj | Short | Pahaad ya khaali kamre mein goonj kyun sunai deti hai? (building) |
-| lemon_sour | Short | Nimbu khatta kyun lagta hai? (building) |
-| hiccup | Short | Hichki kyun aati hai? (building) |
+| pigeon_home | Short | Kabootar ghar ka raasta kaise dhoondh leta hai? (scheduled on YouTube; goes out 2027-01-12) |
+| tiger_stripes | Short | Baagh ki dhaariyan kyun hoti hain? (scheduled on YouTube; goes out 2027-01-12) |
+| earthworm_rain | Short | Baarish mein kenchua bahar kyun aa jaata hai? (scheduled on YouTube; goes out 2027-01-12) |
+| echo_goonj | Short | Pahaad ya khaali kamre mein goonj kyun sunai deti hai? (scheduled on YouTube; goes out 2027-01-13) |
+| lemon_sour | Short | Nimbu khatta kyun lagta hai? (scheduled on YouTube; goes out 2027-01-13) |
+| hiccup | Short | Hichki kyun aati hai? (built, held: channel already has a Hichki video) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).

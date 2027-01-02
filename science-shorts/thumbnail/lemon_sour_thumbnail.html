@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Anton";src:url("../engine/fonts/Anton-Regular.ttf");}
+@font-face{font-family:"PopBlack";src:url("../engine/fonts/Poppins-Black.ttf");}
+@font-face{font-family:"PopXB";src:url("../engine/fonts/Poppins-ExtraBold.ttf");}
+html,body{margin:0;padding:0;}
+#t{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0a1626;}
+/* lemon (Commons photos): a heap of lemons blurred behind and sharp in a wide band, acid bubbles, a lens on a cut lemon */
+#photo{position:absolute;left:-200px;top:-120px;width:1480px;height:2160px;background:url("../assets/lemon_sour/pile.jpg") 50% 50%/cover;
+  filter:blur(24px) brightness(.5) saturate(1.2);}
+#band{position:absolute;left:0;top:470px;width:1080px;height:715px;background:url("../assets/lemon_sour/pile.jpg") 45% 45%/cover;
+  filter:saturate(1.25) contrast(1.06);border-top:8px solid #fff;border-bottom:8px solid #fff;box-shadow:0 16px 40px rgba(0,0,0,.6);}
+#lens{position:absolute;left:640px;top:700px;width:360px;height:360px;border-radius:50%;background:#fff url("../assets/lemon_sour/split.jpg") 84% 50%/auto 135%;border:14px solid #fff;box-shadow:0 14px 40px rgba(0,0,0,.65);filter:brightness(1.15) contrast(1.12);}
+#sun{display:none;position:absolute;left:-160px;top:330px;width:520px;height:520px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,240,170,.85) 0%,rgba(255,220,120,.35) 40%,rgba(255,220,120,0) 70%);}
+#shadeTop{position:absolute;left:0;right:0;top:0;height:420px;
+  background:linear-gradient(180deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.4) 62%,rgba(0,0,0,0) 100%);}
+#shadeBot{position:absolute;left:0;right:0;bottom:0;height:1000px;
+  background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,0));}
+.brand{position:absolute;left:64px;top:70px;font-family:"PopBlack";font-size:34px;letter-spacing:3px;color:#fff;
+  border-left:8px solid #FFD60A;padding-left:16px;line-height:1.05;}
+.brand small{display:block;font-family:"PopXB";font-size:18px;letter-spacing:4px;color:#d6dde6;}
+.head{position:absolute;left:0;right:0;top:1420px;text-align:center;font-family:"Anton";line-height:1.0;}
+.l3{display:inline-block;font-size:110px;color:#fff;background:#E0201B;padding:6px 38px 16px;
+  text-shadow:0 6px 0 rgba(0,0,0,.35);border-radius:14px;transform:rotate(-2deg);
+  box-shadow:0 10px 0 rgba(0,0,0,.45);}
+.pill{position:absolute;left:50%;transform:translateX(-50%);top:1730px;white-space:nowrap;
+  font-family:"PopBlack";font-size:50px;color:#111;background:#F4FFD6;border:6px solid #000;border-radius:80px;
+  padding:14px 38px 10px;box-shadow:0 10px 0 rgba(0,0,0,.55);}
+.pill b{color:#3F7A00;}
+svg{position:absolute;overflow:visible;}
+</style></head>
+<body><div id="t">
+<div id="photo"></div>
+<div id="shadeTop"></div>
+<div id="shadeBot"></div>
+<div id="band"></div>
+<!-- acid bubbles rising off the lemons, and a KHATTA! stamp -->
+<svg style="left:0;top:470px;" width="1080" height="715" viewBox="0 0 1080 715">
+  <g font-family="PopXB" font-size="26" text-anchor="middle">
+    <circle cx="150" cy="560" r="52" fill="#B6F03C" stroke="#1B2A05" stroke-width="6"/><text x="150" y="569" fill="#1B2A05">ACID</text>
+    <circle cx="290" cy="420" r="44" fill="#B6F03C" stroke="#1B2A05" stroke-width="6"/><text x="290" y="429" fill="#1B2A05">ACID</text>
+    <circle cx="180" cy="300" r="38" fill="#B6F03C" stroke="#1B2A05" stroke-width="6" opacity=".9"/><text x="180" y="309" fill="#1B2A05" font-size="22">ACID</text>
+    <circle cx="420" cy="600" r="40" fill="#B6F03C" stroke="#1B2A05" stroke-width="6"/><text x="420" y="609" fill="#1B2A05" font-size="22">ACID</text>
+  </g>
+  <g transform="translate(300 150) rotate(-8)">
+    <rect x="-230" y="-80" width="460" height="160" rx="26" fill="rgba(255,255,255,.92)" stroke="#5E9E0E" stroke-width="16"/>
+    <text x="0" y="48" text-anchor="middle" font-family="Anton" font-size="128" letter-spacing="6" fill="#5E9E0E">KHATTA!</text>
+  </g>
+</svg>
+<!-- a round lens on the Gol Gumbaz dome -->
+<div id="lens"></div>
+<svg style="left:0;top:180px;" width="1080" height="220" viewBox="0 0 1080 220">
+  <text x="540" y="170" text-anchor="middle" font-family="Anton" font-size="165" letter-spacing="6"
+        fill="#FFFFFF" stroke="#000" stroke-width="14" stroke-linejoin="round" paint-order="stroke fill">NIMBU</text>
+</svg>
+<svg style="left:0;top:1190px;" width="1080" height="290" viewBox="0 0 1080 290">
+  <defs>
+    <linearGradient id="bt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF6C8"/><stop offset=".5" stop-color="#FFD23F"/><stop offset="1" stop-color="#FF8A1E"/>
+    </linearGradient>
+  </defs>
+  <text x="540" y="240" text-anchor="middle" font-family="Anton" font-size="178" letter-spacing="5"
+        fill="rgba(0,0,0,.5)" transform="translate(0 10)">KHATTA</text>
+  <text x="540" y="240" text-anchor="middle" font-family="Anton" font-size="178" letter-spacing="5"
+        fill="url(#bt)" stroke="#000" stroke-width="16" stroke-linejoin="round" paint-order="stroke fill">KHATTA</text>
+</svg>
+<div class="head" style="top:1490px;"><span class="l3">KYUN?</span></div>
+<div class="brand">MASTI LAB<small>SCIENCE EXPLAINED</small></div>
+<div class="pill">Chhupa <b>acid!</b></div>
+</div></body></html>

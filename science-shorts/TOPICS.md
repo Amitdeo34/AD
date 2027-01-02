@@ -147,6 +147,12 @@ Each goes to the earliest free slot of its kind once it passes review:
 | dew_drops | Short | Subah ghaas par os ki boondein kahan se aati hain? (scheduled on YouTube; goes out 2027-01-11) |
 | hair_cut | Short | Baal katwane par dard kyun nahi hota? (scheduled on YouTube; goes out 2027-01-11) |
 | soap_clean | Short | Sabun se haath saaf kaise hote hain? (scheduled on YouTube; goes out 2027-01-12) |
+| pigeon_home | Short | Kabootar ghar ka raasta kaise dhoondh leta hai? (building) |
+| tiger_stripes | Short | Baagh ki dhaariyan kyun hoti hain? (building) |
+| earthworm_rain | Short | Baarish mein kenchua bahar kyun aa jaata hai? (building) |
+| echo_goonj | Short | Pahaad ya khaali kamre mein goonj kyun sunai deti hai? (building) |
+| lemon_sour | Short | Nimbu khatta kyun lagta hai? (building) |
+| hiccup | Short | Hichki kyun aati hai? (building) |
 
 Other channel videos made outside this engine (do not repeat): Hichki (hiccups),
 counting video, space facts, "Sharir ke andar safar" (journey inside the body).
@@ -158,11 +164,11 @@ From 2026-12-25 the user wants only Shorts for now: no new long-video builds unt
 
 | # | Slug | Hook (Hinglish) | Key fact to check |
 |---|---|---|---|
-| 79 | pigeon_home | Kabootar ghar ka raasta kaise dhoondh leta hai? | Homing pigeons use the sun, Earth's magnetism and landmarks (university / Smithsonian) |
-| 80 | tiger_stripes | Baagh ki dhaariyan kyun hoti hain? | Stripes break up its outline in tall grass; each tiger's stripes are unique (WWF-India / NTCA / Smithsonian) |
-| 81 | earthworm_rain | Baarish mein kenchua bahar kyun aa jaata hai? | Wet soil; several ideas, say scientists are not fully sure (university extension) |
-| 82 | echo_goonj | Pahaad ya khaali kamre mein goonj kyun sunai deti hai? | Sound bounces off hard surfaces and comes back after a delay (university physics / NASA) |
-| 83 | lemon_sour | Nimbu khatta kyun lagta hai? | Citric acid; sour taste buds sense acids (NIH / university). Do not repeat tongue_taste or chilli_hot |
+| 85 | tears_salty | Aansu namkeen kyun hote hain? | Tears contain salt and water from tear glands (American Academy of Ophthalmology / NIH) |
+| 86 | mango_sweet | Kachcha aam khatta aur pakka aam meetha kyun? | Ripening turns starch into sugar and acid drops (university food science / ICAR). Do not repeat lemon_sour |
+| 87 | elephant_dust | Haathi apne upar mitti kyun udaata hai? | Dust and mud protect skin from sun and insects (WWF-India / San Diego Zoo). Do not repeat elephant_ears or elephant_trunk |
+| 88 | tummy_rumble | Bhookh lagne par pet mein gudgud kyun hoti hai? | Stomach and intestine muscles squeeze air and liquid (KidsHealth / MedlinePlus) |
+| 89 | brain_freeze | Thandi ice cream jaldi khaane se sir mein jhunjhuni kyun? | Cold on the roof of the mouth changes blood flow; it passes quickly (Cleveland Clinic / university). No brand names |
 
 ## Long videos, next up
 
